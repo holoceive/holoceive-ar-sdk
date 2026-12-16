@@ -148,12 +148,12 @@ Every file of `com/holoceive/holoceive-sdk/<v>/` (signatures only when signed fo
    archive, the target tool wheel and `RELEASE.json`.
 4. Copy `maven/` to the Maven repository host.
 5. Publish the two npm tarballs (`@holoceive/sdk`, `com.holoceive.sdk`) to registry.npmjs.org.
-6. On a Mac, generate and commit the iOS example's Xcode project: `tools/ios-xcodeproj.sh` (see below).
+6. On an Apple silicon Mac, build the iOS example against the released package: `tools/ios-xcodeproj.sh --no-commit` (see below).
 
 ## iOS example project (macOS only)
 
 `examples/ios/project.yml` is the source of the example's Xcode project. `tools/ios-xcodeproj.sh` runs on a Mac with
 Xcode and XcodeGen: it generates `examples/ios/QuickStart.xcodeproj`, resolves the Swift package (the release must
-already be on GitHub), builds the app for the iOS simulator, and commits the project so that the example opens in
-Xcode without installing a generator. `--no-commit` builds only; `--local-package <dir>` builds against a local
+already be on GitHub), builds the app for the iOS simulator (arm64 only: an Apple silicon Mac), and commits the project. The repository does
+not carry the generated project (the example's README has the `xcodegen generate` step). `--no-commit` builds only; `--local-package <dir>` builds against a local
 checkout of this repository instead of the released version.

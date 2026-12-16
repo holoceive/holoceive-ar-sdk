@@ -10,3 +10,9 @@
 [`ArSampleActivity.java`](app/src/main/java/com/example/holoceive/quickstart/ArSampleActivity.java) is the whole app:
 it runs an ARCore session, draws the camera image, and passes every ARCore camera image to `processFrame` with the
 rotation for the screen orientation. Change `applicationId` to your own before you register it.
+
+[`ImageSampleActivity.java`](app/src/main/java/com/example/holoceive/quickstart/ImageSampleActivity.java) tracks
+On-device Image Targets only and draws a plane on each tracked picture: the registered target or collection from
+`local.properties`, or else the sample picture [`holoceive_sample.png`](app/src/main/assets/holoceive_sample.png)
+printed 20 cm wide. Start it with
+`adb shell am start -n com.example.holoceive.quickstart/.ImageSampleActivity`.

@@ -149,7 +149,7 @@ export function build(site) {
   }
   out.set('api-errors.md', apiErrorsPage(readFileSync(join(site, 'lib', 'api', 'errors.ts'), 'utf8')));
   index.push('\n## Reference\n', '- [Customer API error codes](api-errors.md)');
-  out.set('README.md', `${GENERATED}\n\n# Documentation\n\nThese pages are a copy of the documentation on ${config.site_url}/docs (English). The website is the single\nsource: \`tools/sync-docs.mjs\` copies them here, and \`npm test\` fails if a page in this folder was edited by hand.\nKorean: ${config.site_url}/ko/docs.\n${index.join('\n')}\n`);
+  out.set('README.md', `${GENERATED}\n\n# Documentation\n\nThese pages are a copy of the documentation on ${config.site_url}/en/docs (English). The website is the single\nsource: \`tools/sync-docs.mjs\` copies them here, and \`npm test\` fails if a page in this folder was edited by hand.\nKorean: ${config.site_url}/ko/docs.\n${index.join('\n')}\n`);
   return out;
 }
 

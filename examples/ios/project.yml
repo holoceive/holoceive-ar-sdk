@@ -28,6 +28,7 @@ targets:
         HoloceiveCollectionId: $(HOLOCEIVE_COLLECTION_ID)
     settings:
       base:
+        "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
         PRODUCT_BUNDLE_IDENTIFIER: com.example.holoceive.quickstart
         HOLOCEIVE_KEY: YOUR_APP_KEY
         HOLOCEIVE_IMAGE_TARGET_ID: ""

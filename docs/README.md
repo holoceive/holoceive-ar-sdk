@@ -2,7 +2,7 @@
 
 # Documentation
 
-These pages are a copy of the documentation on https://sdk.holoceive.com/docs (English). The website is the single
+These pages are a copy of the documentation on https://sdk.holoceive.com/en/docs (English). The website is the single
 source: `tools/sync-docs.mjs` copies them here, and `npm test` fails if a page in this folder was edited by hand.
 Korean: https://sdk.holoceive.com/ko/docs.
 
