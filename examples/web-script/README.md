@@ -3,7 +3,11 @@
 1. In [`index.html`](index.html), replace `YOUR_DEVELOPMENT_KEY` (from the dashboard or `holoceive keys dev`) and `YOUR_OBJECT_ID` (from
    `holoceive objects add model.glb`); set `IMAGE_TARGET_ID` or `COLLECTION_ID` to track a registered image target or
    a collection.
-2. Run `node serve.mjs` and open http://localhost:8080/ on a device with a camera.
+2. Run `node serve.mjs` and open http://localhost:8080/ in the browser on the same computer (it uses the webcam).
+   A phone cannot open the camera on this server: the browser allows the camera only on HTTPS pages (or on localhost
+   of the device itself). For a phone, put the page on an HTTPS address (your own HTTPS server or a tunnel that gives
+   the local server a public `https://` address), or use the Vite example's `npm run dev:phone`
+   ([`examples/web-vite`](../web-vite/README.md)).
 
 The import map loads the package's two modules, `holoceive_sdk.js` and `holoceive_three.js`, from the npm package on
 a CDN (the files are at the package root; a copy of them on your own origin works the same). `initialize` then loads
