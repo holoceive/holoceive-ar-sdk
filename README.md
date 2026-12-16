@@ -13,11 +13,11 @@ service) and **On-device Image Targets** (pictures found on the device) on the w
 
 | Package | Install |
 |---|---|
-| Web, `@holoceive/sdk` | npm: `npm install @holoceive/sdk@1.0.0`. Until the package is on registry.npmjs.org, install the release file: `npm install https://github.com/holoceive/holoceive-ar-sdk/releases/download/v1.0.0/holoceive-sdk-1.0.0.tgz` |
+| Web, `@holoceive/sdk` | npm: `npm install @holoceive/sdk@1.0.0` |
 | Android, `com.holoceive:holoceive-sdk:1.0.0` | Maven repository `https://engine.holoceive.com/maven` (see [Android](#android)) |
 | iOS, `HoloceiveSDK` | Swift Package Manager: `https://github.com/holoceive/holoceive-ar-sdk`, exact version `1.0.0` |
-| Unity, `com.holoceive.sdk` | npm registry as a scoped registry (see [Unity](#unity)). Until the package is on registry.npmjs.org, Package Manager > + > Add package from tarball with [`com.holoceive.sdk-1.0.0.tgz`](https://github.com/holoceive/holoceive-ar-sdk/releases/download/v1.0.0/com.holoceive.sdk-1.0.0.tgz) |
-| Command-line tool `holoceive`, MCP server `holoceive-mcp` | npm; until they are on registry.npmjs.org, use the dashboard and the [customer API](https://sdk.holoceive.com/developers/api) |
+| Unity, `com.holoceive.sdk` | npm registry as a scoped registry (see [Unity](#unity)), or Package Manager > + > Add package from tarball with [`com.holoceive.sdk-1.0.0.tgz`](https://github.com/holoceive/holoceive-ar-sdk/releases/download/v1.0.0/com.holoceive.sdk-1.0.0.tgz) |
+| Command-line tool `holoceive`, MCP server `holoceive-mcp` | npm: `npm install -g holoceive`; the MCP server `holoceive-mcp` (see [AGENTS.md](AGENTS.md#cli)) |
 
 The files of the release (the xcframework zip, the npm and Unity tarballs, the web engine files, the target tool) are
 attached to the [GitHub release v1.0.0](https://github.com/holoceive/holoceive-ar-sdk/releases/tag/v1.0.0) with their
@@ -32,8 +32,7 @@ You need a key first: see [Keys](#keys). Each quick start tracks one registered 
 ### Web (script tag, no bundler)
 
 An import map points `@holoceive/sdk` and `@holoceive/sdk/three` at the package's files (here on a CDN that serves
-npm packages, once the package is on registry.npmjs.org; the files are at the package root, and a copy on your own
-origin works the same), and `initialize` loads the tracking engine
+npm packages; the files are at the package root, and a copy on your own origin works the same), and `initialize` loads the tracking engine
 from Holoceive's engine host. `createCameraLoop` feeds the camera frames with the SDK's intrinsics rule. Serve the page
 over HTTPS (`localhost` is fine). With `Cross-Origin-Opener-Policy: same-origin`
 and `Cross-Origin-Embedder-Policy: require-corp` the SDK runs its threaded engine, without them the single-thread
@@ -124,8 +123,8 @@ if !info("HoloceiveCollectionId").isEmpty { try ar.startObjectTracking(collectio
 
 In `Packages/manifest.json` add the scoped registry `{"name": "npmjs", "url": "https://registry.npmjs.org",
 "scopes": ["com.holoceive"]}` and the dependency `"com.holoceive.sdk": "1.0.0"` ([full
-manifest](examples/unity/Packages/manifest.json)); until the package is on registry.npmjs.org, install the release
-tarball instead (see [`unity/`](unity/README.md)). Then:
+manifest](examples/unity/Packages/manifest.json); or install the release tarball, see [`unity/`](unity/README.md)).
+Then:
 
 <!-- snippet: examples/unity/Assets/Scripts/HoloceiveArSample.cs#quickstart -->
 ```csharp check

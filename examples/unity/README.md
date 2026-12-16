@@ -6,8 +6,7 @@ that belongs to it, which works the same.
 
 1. Create a project from the **AR Mobile** template, or copy [`Packages/manifest.json`](Packages/manifest.json)
    into your project's `Packages` folder. It adds `com.holoceive.sdk` from the npm registry (a scoped registry for
-   `com.holoceive`) and AR Foundation. Until the package is on registry.npmjs.org, install the release tarball (below)
-   instead.
+   `com.holoceive`) and AR Foundation.
 2. Run `holoceive init` in the project folder. It registers the project's Android and iOS app IDs and writes
    `Assets/Resources/HoloceiveConfig.json` (`key`; with `--target <id>` / `--object <id>` also `imageTargetId` /
    `objectId`). To track a collection, set `collectionId` yourself.

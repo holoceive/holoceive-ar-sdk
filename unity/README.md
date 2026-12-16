@@ -22,6 +22,6 @@ Add the npm registry as a scoped registry and the package to `Packages/manifest.
 }
 ```
 
-Until the package is on registry.npmjs.org, download
+Or download
 [`com.holoceive.sdk-1.0.0.tgz`](https://github.com/holoceive/holoceive-ar-sdk/releases/download/v1.0.0/com.holoceive.sdk-1.0.0.tgz) from the release page and use Package Manager > + >
 Add package from tarball.

@@ -9,7 +9,7 @@ All notable changes to the Holoceive SDK packages are listed here. Versions foll
   Cloud Object Targets and On-device Image Targets. Engine build `holoceive-1.0.0-6`.
 - Distribution: Swift package from this repository (binary target attached to the GitHub release), Android from the
   Maven repository `https://engine.holoceive.com/maven`, npm package `@holoceive/sdk` and Unity package
-  `com.holoceive.sdk` as tarballs attached to the GitHub release (for registry.npmjs.org).
+  `com.holoceive.sdk` on registry.npmjs.org (their tarballs also attached to the GitHub release).
 - Web: the npm package carries no engine files; `initialize` loads the engine of its release from Holoceive's engine
   host and fails with `OFFLINE` when the host cannot be reached. `state().imageWorker` is declared.
 - Unity: the package depends on AR Foundation 6.0 or newer.

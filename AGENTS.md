@@ -6,7 +6,7 @@ Choose a prompt for your project and decide which tasks to give your coding agen
 
 Choose a tracking target on the home page and copy the matching prompt. Your agent inspects the project files to find the right platform guide. You approve sign-in, accept the terms and make any payments yourself.
 
-The `holoceive` command-line tool and `holoceive-mcp` server will be available on npm when the SDK ships.
+The `holoceive` command-line tool and the `holoceive-mcp` server are npm packages.
 
 <a id="site"></a>
 

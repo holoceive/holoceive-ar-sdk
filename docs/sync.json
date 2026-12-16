@@ -65,6 +65,12 @@
       "from": "### `IMAGE_TARGETS_NOT_IN_RELEASE` {#sdk-image-targets-not-in-release}\n\nThe installed SDK package does not include the image tracking feature that the app requested.\n\n- **Likely causes:** the app calls a feature outside the installed package’s scope.\n- **What to do:** Check which tracking features your package includes. To track a registered 3D object, use `startObjectTracking`.",
       "to": "### `FEATURE_NOT_IN_RELEASE` {#sdk-feature-not-in-release}\n\nThe app called a feature that is not in this release of the SDK. The message names the feature.\n\n- **Likely causes:** the app calls a feature outside the installed package’s scope.\n- **What to do:** Use the features of this release: `startImageTracking` for On-device Image Targets, `startObjectTracking` for registered 3D objects.",
       "why": "the 1.0.0 packages (on-device-images release scope) report this code as FEATURE_NOT_IN_RELEASE (api-surface, holoceive_sdk.js); the website page names the pre-scope code"
+    },
+    {
+      "page": "agents",
+      "from": "The `holoceive` command-line tool and `holoceive-mcp` server will be available on npm when the SDK ships.",
+      "to": "The `holoceive` command-line tool and the `holoceive-mcp` server are npm packages.",
+      "why": "the SDK has shipped (1.0.0); the website page still has the pre-release sentence"
     }
   ]
 }

@@ -6,8 +6,7 @@
 2. Run `node serve.mjs` and open http://localhost:8080/ on a device with a camera.
 
 The import map loads the package's two modules, `holoceive_sdk.js` and `holoceive_three.js`, from the npm package on
-a CDN, which serves them once `@holoceive/sdk` is on registry.npmjs.org (the files are at the package root of
-[`holoceive-sdk-1.0.0.tgz`](https://github.com/holoceive/holoceive-ar-sdk/releases/download/v1.0.0/holoceive-sdk-1.0.0.tgz); a copy of them on your own origin works the same). `initialize` then loads
+a CDN (the files are at the package root; a copy of them on your own origin works the same). `initialize` then loads
 the tracking engine from Holoceive's engine host. `createCameraLoop` (from `@holoceive/sdk/three`, which does not need
 three.js) opens the back camera, passes every frame to `ar.processFrame` and estimates the intrinsics with the SDK's
 rule: focal length 0.77 x the frame's long side.
