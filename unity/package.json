@@ -1,0 +1,31 @@
+{
+  "name": "com.holoceive.sdk",
+  "version": "1.0.0",
+  "displayName": "Holoceive SDK",
+  "description": "Image tracking and object tracking for Unity with the HoloceiveAR API: frames from AR Foundation (HoloceiveARFoundationCamera), image targets registered in the dashboard or local pictures, collections, and objects registered from a 3D model. The app key comes from the holoceive command-line tool (Assets/Resources/HoloceiveConfig.json).",
+  "unity": "6000.0",
+  "documentationUrl": "https://sdk.holoceive.com",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "keywords": [
+    "AR",
+    "image tracking",
+    "object tracking",
+    "AR Foundation",
+    "Holoceive SDK"
+  ],
+  "author": {
+    "name": "Holoceive",
+    "url": "https://sdk.holoceive.com"
+  },
+  "dependencies": {
+    "com.unity.modules.imageconversion": "1.0.0",
+    "com.unity.xr.arfoundation": "6.0.0"
+  },
+  "samples": [
+    {
+      "displayName": "HoloceiveAR",
+      "description": "HoloceiveAR end to end on AR Foundation: key from Resources/HoloceiveConfig.json, pass, mark, one image target (the bundled sample picture or a registered id) and one server-registered object id.",
+      "path": "Samples~/HoloceiveAR"
+    }
+  ]
+}

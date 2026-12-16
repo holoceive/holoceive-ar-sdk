@@ -1,0 +1,70 @@
+{
+  "site_url": "https://sdk.holoceive.com",
+  "exclude_pages": [
+    "api/c"
+  ],
+  "exclude_sections": [
+    {
+      "page": "image-targets",
+      "anchor": "sealed",
+      "why": "describes how target collections are protected"
+    },
+    {
+      "page": "coordinates",
+      "anchor": "display-filter",
+      "why": "uses pre-release API names that the HoloceiveAR API replaces; include again when the site page is updated"
+    }
+  ],
+  "drop_sentences": [
+    {
+      "page": "licensing",
+      "text": "; the SDK measures this and reports the share per key, and we may ask for test access to check",
+      "why": "describes how hiding the mark is detected"
+    }
+  ],
+  "internal_error_codes": [
+    "internal_auth",
+    "webhook_signature",
+    "notice_not_due",
+    "bad_origin"
+  ],
+  "release": {
+    "why": "the scopes and values of the website release this repository documents: On-device Image Targets and Cloud Object Targets released, the SDK packages published with this repository's release",
+    "scopes": {
+      "image": true,
+      "cloud": false,
+      "soon": false,
+      "session": true,
+      "packages": true
+    },
+    "sdk": {
+      "version": "1.0.0",
+      "mavenRepository": "https://engine.holoceive.com/maven",
+      "mavenCoordinates": "com.holoceive:holoceive-sdk",
+      "swiftPackageUrl": "https://github.com/holoceive/holoceive-ar-sdk",
+      "npmName": "@holoceive/sdk",
+      "unityRegistry": "https://registry.npmjs.org",
+      "unityPackage": "com.holoceive.sdk"
+    }
+  },
+  "replace_text": [
+    {
+      "page": "performance",
+      "from": " it is not published for download yet.",
+      "to": " it is attached to the GitHub release of each version of this repository.",
+      "why": "the engine files archive of 1.0.0 is a release asset of this repository"
+    },
+    {
+      "page": "agents",
+      "from": "; the archive is not published for download yet)",
+      "to": "; the archive is attached to the GitHub release of each version of this repository)",
+      "why": "the engine files archive of 1.0.0 is a release asset of this repository"
+    },
+    {
+      "page": "errors",
+      "from": "### `IMAGE_TARGETS_NOT_IN_RELEASE` {#sdk-image-targets-not-in-release}\n\nThe installed SDK package does not include the image tracking feature that the app requested.\n\n- **Likely causes:** the app calls a feature outside the installed package’s scope.\n- **What to do:** Check which tracking features your package includes. To track a registered 3D object, use `startObjectTracking`.",
+      "to": "### `FEATURE_NOT_IN_RELEASE` {#sdk-feature-not-in-release}\n\nThe app called a feature that is not in this release of the SDK. The message names the feature.\n\n- **Likely causes:** the app calls a feature outside the installed package’s scope.\n- **What to do:** Use the features of this release: `startImageTracking` for On-device Image Targets, `startObjectTracking` for registered 3D objects.",
+      "why": "the 1.0.0 packages (on-device-images release scope) report this code as FEATURE_NOT_IN_RELEASE (api-surface, holoceive_sdk.js); the website page names the pre-scope code"
+    }
+  ]
+}

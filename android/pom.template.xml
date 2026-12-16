@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <!-- do_not_remove: published-with-gradle-metadata -->
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.holoceive</groupId>
+  <artifactId>holoceive-sdk</artifactId>
+  <version>@VERSION@</version>
+  <packaging>aar</packaging>
+  <name>Holoceive SDK</name>
+  <description>Holoceive SDK for Android: image tracking and 6DoF object tracking. Free image tracking with a mark; object tracking from a textured 3D model, no training.</description>
+  <url>https://sdk.holoceive.com</url>
+  <licenses>
+    <license>
+      <name>Holoceive SDK License</name>
+      <url>https://github.com/holoceive/holoceive-ar-sdk/blob/main/LICENSE-SDK.md</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+  <developers>
+    <developer>
+      <name>Holoceive Inc.</name>
+      <email>sdk@holoceive.com</email>
+      <organization>Holoceive Inc.</organization>
+      <organizationUrl>https://sdk.holoceive.com</organizationUrl>
+    </developer>
+  </developers>
+  <scm>
+    <connection>scm:git:https://github.com/holoceive/holoceive-ar-sdk.git</connection>
+    <developerConnection>scm:git:ssh://git@github.com/holoceive/holoceive-ar-sdk.git</developerConnection>
+    <url>https://github.com/holoceive/holoceive-ar-sdk</url>
+  </scm>
+  <issueManagement>
+    <system>Holoceive requests</system>
+    <url>https://sdk.holoceive.com/requests/new</url>
+  </issueManagement>
+</project>

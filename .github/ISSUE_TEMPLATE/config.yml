@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Feature request
+    url: https://sdk.holoceive.com/requests/new
+    about: Ask for a feature of the SDK, the dashboard or the API on the request form; the answer comes by e-mail and in the dashboard.
+  - name: Bug in the SDK or a question
+    url: https://sdk.holoceive.com/requests/new
+    about: Report a bug in the SDK packages, or ask a question, on the request form.
+  - name: Security vulnerability
+    url: https://github.com/holoceive/holoceive-ar-sdk/blob/main/SECURITY.md
+    about: Do not open an issue; e-mail us as described in SECURITY.md.

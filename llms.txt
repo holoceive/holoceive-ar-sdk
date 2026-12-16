@@ -1,0 +1,52 @@
+# Holoceive SDK
+
+> Image tracking and 6DoF object tracking for the web, Android, iOS and Unity. Image tracking is free with a "Powered by Holoceive" mark. Object tracking needs only a textured 3D model: no training; the server finds the first pose from one camera frame and the device keeps tracking. One entry type on every platform: HoloceiveAR (initialize, startImageTracking, startObjectTracking, processFrame, pause, resume, setMarkCorner, state); errors are HoloceiveError with a typed code and a message that says the fix. Version 1.0.0: Cloud Object Targets and On-device Image Targets (install commands in the status table of README.md).
+
+Packages: npm @holoceive/sdk (tarball on the GitHub release v1.0.0 until it is on registry.npmjs.org) · Maven com.holoceive:holoceive-sdk (repository https://engine.holoceive.com/maven) · Swift package https://github.com/holoceive/holoceive-ar-sdk (library HoloceiveSDK) · Unity com.holoceive.sdk (tarball on the GitHub release v1.0.0 until it is on registry.npmjs.org). Command-line tool: npm holoceive. MCP server: npm holoceive-mcp (both published on registry.npmjs.org later).
+
+## Start here
+
+- [AGENTS.md](AGENTS.md): working with an AI coding agent (prompts, the command-line tool and the MCP server)
+- [README.md](README.md): status, a quick start per platform, keys, prices
+
+## Examples
+
+- [Web, script tag](examples/web-script/index.html)
+- [Web, npm and Vite](examples/web-vite/src/main.js)
+- [Android, Java and ARCore](examples/android/app/src/main/java/com/example/holoceive/quickstart/ArSampleActivity.java)
+- [iOS, SwiftUI and ARKit](examples/ios/QuickStart/ArSample.swift)
+- [Unity, AR Foundation](examples/unity/Assets/Scripts/HoloceiveArSample.cs)
+
+## API
+
+- [Declared API, web (TypeScript)](api-surface/web.d.ts) and [three.js helper](api-surface/web-three.d.ts)
+- [Declared API, Android (Java)](api-surface/android/com/holoceive/sdk/HoloceiveAR.java)
+- [Declared API, iOS (Swift)](api-surface/ios/HoloceiveAR.swift)
+- [Declared API, Unity (C#)](api-surface/unity/HoloceiveAR.cs)
+- [Customer API error codes](docs/api-errors.md)
+- [Customer API and device login](https://sdk.holoceive.com/developers/api)
+- [OpenAPI description](https://sdk.holoceive.com/api/v1/openapi.json)
+
+## Docs
+
+- [Overview](docs/index.md)
+- [Getting started: Web](docs/getting-started/web.md)
+- [Keys, passes and the licence](docs/licensing.md)
+- [Object targets](docs/object-targets.md)
+- [Image targets](docs/image-targets.md)
+- [Tracking states](docs/tracking-states.md)
+- [Poses and coordinates](docs/coordinates.md)
+- [Performance and supported platforms](docs/performance.md)
+- [Troubleshooting](docs/troubleshooting.md)
+
+## Tools
+
+- [Target tool holoceive-target](docs/target-tool.md)
+- [API check: api-surface and the examples compile](tools/README.md#api-surface)
+
+## Optional
+
+- [Price list and billing rules](https://sdk.holoceive.com/pricing)
+- [Request a feature or report a bug](https://sdk.holoceive.com/requests/new)
+- [Security](SECURITY.md)
+- [Changelog](CHANGELOG.md)

@@ -1,0 +1,21 @@
+{
+  "name": "holoceive-sdk-example-vite",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@holoceive/sdk": "1.0.0",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "7.1.12",
+    "@types/three": "0.170.0"
+  },
+  "license": "MIT"
+}

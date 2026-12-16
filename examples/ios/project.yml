@@ -1,0 +1,35 @@
+# Generate the Xcode project with XcodeGen (https://github.com/yonaskolb/XcodeGen): `xcodegen generate`
+name: QuickStart
+options:
+  bundleIdPrefix: com.example.holoceive
+  deploymentTarget:
+    iOS: "15.0"
+packages:
+  HoloceiveSDK:
+    url: https://github.com/holoceive/holoceive-ar-sdk
+    exactVersion: 1.0.0
+targets:
+  QuickStart:
+    type: application
+    platform: iOS
+    sources: [QuickStart]
+    dependencies:
+      - package: HoloceiveSDK
+    info:
+      path: QuickStart/Info.plist
+      properties:
+        NSCameraUsageDescription: The camera finds the image targets and objects you point it at.
+        UIRequiredDeviceCapabilities: [arkit]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        HoloceiveKey: $(HOLOCEIVE_KEY)
+        HoloceiveImageTargetId: $(HOLOCEIVE_IMAGE_TARGET_ID)
+        HoloceiveObjectId: $(HOLOCEIVE_OBJECT_ID)
+        HoloceiveCollectionId: $(HOLOCEIVE_COLLECTION_ID)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.holoceive.quickstart
+        HOLOCEIVE_KEY: YOUR_APP_KEY
+        HOLOCEIVE_IMAGE_TARGET_ID: ""
+        HOLOCEIVE_OBJECT_ID: ""
+        HOLOCEIVE_COLLECTION_ID: ""

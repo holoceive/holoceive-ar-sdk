@@ -1,0 +1,11 @@
+This repository contains material under two kinds of terms.
+
+1. The Holoceive SDK binaries (the npm package @holoceive/sdk, the Maven package com.holoceive:holoceive-sdk, the
+   Swift package HoloceiveSDK and the Unity package com.holoceive.sdk, and the files attached to the releases of
+   this repository) are licensed under the Holoceive SDK License in LICENSE-SDK.md.
+
+2. Everything else in this repository (the examples, the documentation, the tools and the tests) is licensed under
+   the MIT License in LICENSE-EXAMPLES, so that you can copy the example code into your own app.
+
+3. The files in notices/ are the third-party notices of the open-source components inside the SDK binaries; each
+   component is under its own licence as stated there.

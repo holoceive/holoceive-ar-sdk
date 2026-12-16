@@ -1,0 +1,14 @@
+node_modules/
+out/
+dist/
+build/
+.gradle/
+local.properties
+.env
+.env.local
+*.tgz
+.DS_Store
+tests/.work/
+tests/fixtures/dummy-aar/build/
+obj/
+bin/

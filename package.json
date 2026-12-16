@@ -1,0 +1,21 @@
+{
+  "name": "holoceive-ar-sdk-repo",
+  "private": true,
+  "description": "Checks for the Holoceive SDK public repository (not published).",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:full": "node --test tests/*.test.mjs && node tests/full.mjs",
+    "check:api": "node tools/check-api.mjs",
+    "snippets": "node tools/snippets.mjs",
+    "sync-docs": "node tools/sync-docs.mjs"
+  },
+  "devDependencies": {
+    "@types/three": "0.170.0",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

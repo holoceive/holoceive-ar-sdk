@@ -1,0 +1,60 @@
+{
+  "name": "@holoceive/sdk",
+  "version": "1.0.0",
+  "description": "Holoceive SDK for the web: image tracking and 6DoF object tracking in the browser, with a three.js helper.",
+  "keywords": [
+    "ar",
+    "augmented-reality",
+    "webar",
+    "web-ar",
+    "image-tracking",
+    "object-tracking",
+    "6dof",
+    "three.js",
+    "webassembly"
+  ],
+  "homepage": "https://sdk.holoceive.com",
+  "bugs": {
+    "url": "https://sdk.holoceive.com/requests/new"
+  },
+  "license": "SEE LICENSE IN LICENSE.md",
+  "author": "Holoceive Inc. (https://sdk.holoceive.com)",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./holoceive_sdk.js",
+  "module": "./holoceive_sdk.js",
+  "types": "./holoceive_sdk.d.ts",
+  "exports": {
+    ".": {
+      "types": "./holoceive_sdk.d.ts",
+      "import": "./holoceive_sdk.js",
+      "default": "./holoceive_sdk.js"
+    },
+    "./three": {
+      "types": "./holoceive_three.d.ts",
+      "import": "./holoceive_three.js",
+      "default": "./holoceive_three.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "holoceive_sdk.js",
+    "holoceive_sdk.d.ts",
+    "holoceive_three.js",
+    "holoceive_three.d.ts",
+    "LICENSE.md",
+    "THIRD_PARTY_NOTICES.md",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "three": ">=0.150.0"
+  },
+  "peerDependenciesMeta": {
+    "three": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

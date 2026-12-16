@@ -1,0 +1,27 @@
+name: Problem with an example or the documentation
+description: Something in this repository (an example, a page in docs/, the README or AGENTS.md) is wrong or does not run.
+labels: [examples-or-docs]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Feature requests and bugs in the SDK itself go to https://sdk.holoceive.com/requests/new.
+        Never paste an API token. SDK keys are not secret, but you do not need to include one.
+  - type: input
+    id: where
+    attributes:
+      label: File or page
+      placeholder: examples/web-vite/src/main.js
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SDK version
+      placeholder: 1.0.0
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
