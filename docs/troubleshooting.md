@@ -16,6 +16,7 @@ Check the `code` and `message` of both errors and warnings. On the web, listen t
 | A web page reports `BINDING_MISMATCH` | Check that the page’s host is registered for this key. Add it as the production host or a test host. On localhost, use the development key. |
 | The mark appears although you bought a licence | Bind the licence to the app ID and host and pass the downloaded licence file to `initialize`. `state().draw` is `licensed` when it is active; otherwise `state().licenceError` says why. See [Keys and the licence](licensing.md#outcomes). |
 | A diagonal “Holoceive AR SDK · development” watermark covers the view | The app uses the development key. That is fine while developing; a released app uses the production key of its registered app ID or host (`holoceive init --app-id …`). |
+| An iOS simulator build reports `UNKNOWN_ENGINE_BUILD` with a released SDK version | The app was built without code signing, for example with `CODE_SIGNING_ALLOWED=NO` on a build server. Sign it: “Sign to Run Locally” in Xcode, `CODE_SIGN_IDENTITY=-` on the command line. |
 | A release build shows the watermark although debug builds tracked | A release build is signed with another certificate or built with another app ID: register that app ID and use its key; with a licence, add the release signing certificate's SHA-256 to the licence. `holoceive doctor` lists the app IDs it finds in the project. |
 
 <a id="web"></a>
@@ -39,6 +40,7 @@ Check the `code` and `message` of both errors and warnings. On the web, listen t
 | Symptom | Fix |
 |---|---|
 | A picture is never found | Check its suitability score and the printed width you passed (in metres). See [On-device Image Targets](image-targets.md#good-targets). |
+| An object is never tracked in the iOS simulator, and the app reports `SEED_TOO_LATE` | Object targets are not supported in the iOS simulator. Test them on a real iPhone or iPad. |
 | Content sits in the wrong place or turns with the phone | Check `rotationDegrees` and that the intrinsics belong to the image you pass (scaled if you scale the image). Use the placement helper of your platform instead of your own matrix conversion. See [Poses and coordinates](coordinates.md#world). |
 | Content is too near or too far on the Web | Browsers report no focal length: use `estimateIntrinsics(video)` for the frames you pass. See [Intrinsics](coordinates.md#intrinsics). |
 | Content stays in the room after the print was taken away | The target is extendedTracked: it is carried by the device pose. Hide it when `held` is true, or set `holdSeconds`. See [Tracking states](tracking-states.md#hold). |

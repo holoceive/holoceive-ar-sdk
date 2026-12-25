@@ -19,6 +19,8 @@ Add the registry and the package to `Packages/manifest.json`:
 }
 ```
 
+AR Foundation comes with the package, in the version that belongs to your editor. The camera also needs the XR plug-in of the platform: in Package Manager install **Google ARCore XR Plugin** for Android and **Apple ARKit XR Plugin** for iOS, then switch them on in Project Settings → XR Plug-in Management, in the tab of each platform. Set Project Settings → Player → Active Input Handling to **Input System Package (New)** or **Both**: with the old Input Manager the AR camera does not get the pose of the phone.
+
 Supported versions, devices and what each feature needs: [Requirements](../requirements.md#unity).
 <a id="key"></a>
 
