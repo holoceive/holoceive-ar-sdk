@@ -7,6 +7,7 @@ final class ArSample: NSObject, ARSessionDelegate {
     var session: ARSession { view.session }
     var ar: HoloceiveAR!
     var nodes: [String: SCNNode] = [:]
+    var frameNumber: UInt64 = 0
 
     func start() throws {
         // #region quickstart
@@ -43,7 +44,8 @@ final class ArSample: NSObject, ARSessionDelegate {
 
     func session(_ session: ARSession, didUpdate frame: ARFrame) {
         let k = frame.camera.intrinsics, t = Int64(frame.timestamp * 1e9)
+        frameNumber += 1
         _ = ar.process(frame: .init(pixelBuffer: frame.capturedImage, fx: k[0][0], fy: k[1][1], cx: k[2][0], cy: k[2][1],
-                                    frameId: UInt64(t), timestampNs: t, rotationDegrees: 90, cameraToWorld: frame.camera.transform))
+                                    frameId: frameNumber, timestampNs: t, rotationDegrees: 90, cameraToWorld: frame.camera.transform))
     }
 }
