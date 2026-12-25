@@ -12,6 +12,8 @@ All notable changes to the Holoceive SDK packages are listed here. Versions foll
   change its `frameId` in the same way.
 - On Unity the camera component of 1.0.0, `HoloceiveARFoundationCamera`, passes the timestamp itself. The next release
   corrects both effects there.
+- iOS example: the app showed a different view from the one its cubes were added to, so it tracked but drew nothing. It
+  shows the example's own view now. If your app was made from it, change `QuickStartApp.swift` in the same way.
 
 ## 1.0.0 - 2026-12-16
 
