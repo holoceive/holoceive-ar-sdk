@@ -65,7 +65,7 @@ Module `HoloceiveSDK` (`import HoloceiveSDK`). For a first app see [Getting star
 |---|---|
 | `pixelBuffer: CVPixelBuffer` | The camera image, for example ARKit's `frame.capturedImage` |
 | `fx, fy, cx, cy: Float` | Intrinsics in pixels of that image (ARKit: `camera.intrinsics`) |
-| `frameId: UInt64`, `timestampNs: Int64` | Your frame number and the timestamp in nanoseconds |
+| `frameId: UInt64`, `timestampNs: Int64` | Your frame number and the timestamp in nanoseconds. The number goes up by one for every new camera image (1, 2, 3, …); do not pass a timestamp: SDK 1.0.0 does not find an image target when the number is a timestamp |
 | `rotationDegrees: Int = 0` | Clockwise rotation that makes the image upright (portrait: 90). See [Poses and coordinates](../coordinates.md#rotation) |
 | `cameraToWorld: simd_float4x4? = nil` | Optional device pose (ARKit: `camera.transform`); needed for extended tracking and `worldTransform` |
 

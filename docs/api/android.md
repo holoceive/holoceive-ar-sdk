@@ -69,6 +69,7 @@ Package `com.holoceive.sdk`, library `com.holoceive:holoceive-sdk`. For a first 
 | `static Frame luma(ByteBuffer y, int width, int height, int rowStride, float fx, float fy, float cx, float cy, long frameId, long timestampNs)` | A luma-only frame: enough for image tracking, not for objects |
 | `Frame(ByteBuffer y, ByteBuffer u, ByteBuffer v, int width, int height, int yRowStride, int uvRowStride, int uvPixelStride, float fx, float fy, float cx, float cy, long frameId, long timestampNs, float[] cameraToWorld)` | Any YUV 4:2:0 frame, with an optional device pose |
 | `Frame rotated(int degrees)` | Sets `rotationDegrees` |
+| `long frameId`, `long timestampNs` | Your frame number and the timestamp in nanoseconds. The number goes up by one for every new camera image (1, 2, 3, …); do not pass a timestamp: SDK 1.0.0 does not find an image target when the number is a timestamp |
 | `int rotationDegrees` | Clockwise rotation that makes the image upright. See [Poses and coordinates](../coordinates.md#rotation) |
 
 <a id="targets"></a>

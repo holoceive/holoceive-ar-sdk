@@ -34,7 +34,7 @@ Everything is in metres: poses, `physicalSizeM`, the printed width you give a pi
 |---|---|
 | Image | Android: the camera's YUV 4:2:0 `Image` (`Frame.fromImage`). iOS: ARKit's `capturedImage`. Unity: the Y plane and interleaved UV plane (`HoloceiveARFoundationCamera` fills them). Web: RGBA pixels from a canvas, or `luma` with optional `uv`. Image tracking needs only the luma; objects need colour. |
 | `fx, fy, cx, cy` | Intrinsics in pixels of **the image you pass**. See [Intrinsics](#intrinsics). |
-| `frameId`, `timestampNs` | Your frame number and the camera timestamp in nanoseconds; they come back in the updates. |
+| `frameId`, `timestampNs` | Your frame number and the camera timestamp in nanoseconds; they come back in the updates. The number goes up by one for every new camera image (1, 2, 3, …); do not pass a timestamp: SDK 1.0.0 does not find an image target when the number is a timestamp. |
 | `rotationDegrees` | See [rotationDegrees](#rotation). |
 | `cameraToWorld` (optional) | The device pose of this frame: the camera of this image to a right-handed world, OpenGL axes, column-major. ARCore `Camera.getPose()`, ARKit `camera.transform`, WebXR `XRView.transform.matrix`; `HoloceiveARFoundationCamera` passes it in Unity. With it, image targets can be carried while out of view ([Tracking states](tracking-states.md#device-pose)) and the world helpers below work. |
 
