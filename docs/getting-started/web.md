@@ -8,11 +8,11 @@ Track an image target, an object and a collection on a web page with HoloceiveAR
 
 ## Install
 
-The SDK is the npm package `@holoceive/sdk`. The package holds only the JavaScript API and its TypeScript types, no engine files: `HoloceiveAR.initialize` loads the tracking engine that fits the page from our engine host, `https://engine.holoceive.com`, or from your own server with `engineBase` (see [hosting the engine](../performance.md#self-host)). If the engine cannot be loaded, `initialize` fails with `OFFLINE` and a message that names the address it tried (see [Error codes](../errors.md#codes)). The package also has the three.js helper `@holoceive/sdk/three` (three.js is an optional peer dependency).
-
 ```sh
 npm install @holoceive/sdk@1.0.0
 ```
+
+The SDK is the npm package `@holoceive/sdk`. The package holds only the JavaScript API and its TypeScript types, no engine files: `HoloceiveAR.initialize` loads the tracking engine that fits the page from our engine host, `https://engine.holoceive.com`, or from your own server with `engineBase` (see [hosting the engine](../performance.md#self-host)). If the engine cannot be loaded, `initialize` fails with `OFFLINE` and a message that names the address it tried (see [Error codes](../errors.md#codes)). The package also has the three.js helper `@holoceive/sdk/three` (three.js is an optional peer dependency).
 
 Supported versions, devices and what each feature needs: [Requirements](../requirements.md#web).
 <a id="key"></a>

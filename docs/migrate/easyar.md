@@ -2,7 +2,7 @@
 
 # Coming from EasyAR Sense
 
-Move a Unity app with EasyAR image targets and object targets to Holoceive AR SDK: concepts, target lists and models, code, differences and a checklist.
+Migrate a Unity app from EasyAR Sense to AR Foundation with Holoceive. Import JSON image lists, register textured OBJ files separately and check scale and axes.
 
 This page is for Unity apps that use EasyAR Sense image targets and OBJ object targets. Holoceive AR SDK runs on AR Foundation, which provides the camera and the world. EasyAR names are used only to show where things go.
 

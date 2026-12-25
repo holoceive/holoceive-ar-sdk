@@ -2,9 +2,9 @@
 
 # On-device Image Targets
 
-How to choose a good picture, what the suitability score means, and the three ways to give the SDK image targets: pictures, registered ids and collections.
+Track posters and packaging on the device. Choose artwork, set the printed width and ship AR image tracking free without a logo, even in commercial apps.
 
-**On-device Image Targets** recognise and track images offline. Camera frames stay on the device. On-device Image Targets are free with the “Powered by Holoceive” mark; the commercial licence removes the mark. The free pass renews online about once a month.
+**On-device Image Targets** recognise and track images offline. Camera frames stay on the device. On-device Image Targets are free for commercial use without a logo. Use a production key and the free image-only licence. The free pass renews online about once a month.
 
 <a id="good-targets"></a>
 

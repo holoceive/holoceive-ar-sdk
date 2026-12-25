@@ -44,4 +44,4 @@ If storage is not available (a private window that refuses it), the SDK keeps th
 
 ## Limits
 
-Reverse engineering the SDK, calling the server without the SDK and using server results to train other models are not allowed by the terms.
+Reverse engineering the SDK, calling the server without the SDK, using server results to train other models, building a competing detection or tracking SDK or service, publishing benchmark comparisons without our consent and making a product that copies or closely imitates one of ours are not allowed by the terms. Building AR apps and sites of any kind for your users is not restricted.
