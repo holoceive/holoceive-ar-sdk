@@ -16,6 +16,15 @@ All notable changes to the Holoceive SDK packages are listed here. Versions foll
   corrects both effects there.
 - iOS example: the app showed a different view from the one its cubes were added to, so it tracked but drew nothing. It
   shows the example's own view now. If your app was made from it, change `QuickStartApp.swift` in the same way.
+- Unity example. If your project was made from it, take the two scripts and the manifest again.
+  - A project with its manifest did not open: it named AR Foundation, ARCore and ARKit 6.0.0, a version Unity never
+    released. It names our package only now, and Unity adds the AR Foundation of your editor. Install the ARCore and
+    ARKit plug-ins in Package Manager (see the example's README).
+  - The AR camera it built did not follow the phone. It does now, with Active Input Handling on Input System Package (New)
+    or Both; the script warns when it is off.
+  - It did nothing in a scene that already has an XR Origin. It uses that one now.
+  - With only a collection id the cube never appeared. It goes to the target that was found now.
+  - It says what to do in the Editor and when no target id is set.
 
 ## 1.0.0 - 2026-12-16
 

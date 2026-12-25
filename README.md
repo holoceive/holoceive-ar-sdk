@@ -128,13 +128,13 @@ Then:
 
 <!-- snippet: examples/unity/Assets/Scripts/HoloceiveArSample.cs#quickstart -->
 ```csharp check
-var cfg = JsonUtility.FromJson<Config>(Resources.Load<TextAsset>("HoloceiveConfig").text);
+cfg = JsonUtility.FromJson<Config>(Resources.Load<TextAsset>("HoloceiveConfig").text);
 ar = HoloceiveAR.Initialize(cfg.key);
 ar.Found += u => Debug.Log("found " + u.TargetId); ar.Lost += u => Debug.Log("lost " + u.TargetId);
 ar.Error += e => Debug.LogWarning(e.Code + ": " + e.Message);
 feed.Ar = ar;
 content.targetId = !string.IsNullOrEmpty(cfg.imageTargetId) ? cfg.imageTargetId : cfg.objectId;
-content.Bind(ar);
+content.Bind(ar); if (string.IsNullOrEmpty(content.targetId)) ar.Found += u => content.targetId = u.TargetId;
 if (!string.IsNullOrEmpty(cfg.imageTargetId)) ar.StartImageTracking(HoloceiveImageTarget.Registered(cfg.imageTargetId));
 if (!string.IsNullOrEmpty(cfg.objectId)) ar.StartObjectTracking(cfg.objectId);
 if (!string.IsNullOrEmpty(cfg.collectionId)) ar.StartObjectTracking(HoloceiveCollection.Id(cfg.collectionId));

@@ -4,6 +4,7 @@
 |---|---|
 | [`release.mjs`](release.mjs) | Stages one release from built artefacts: Swift checksum, npm tarball, engine files archive, Maven repository (and a Maven Central bundle when signed), Unity tarball and the target tool wheel. Uploads nothing. |
 | [`check-api.mjs`](check-api.mjs) | Compiles [`api-surface/`](../api-surface) and every example against it (see [API surface](#api-surface)). |
+| [`check-deps.mjs`](check-deps.mjs) | Asks the registries whether every version the packages and the examples name exists: Unity, npm, Gradle, the Swift package (`npm run check:deps`; before a release with `--own-unpublished`). |
 | [`snippets.mjs`](snippets.mjs) | Copies the quick-start regions of the examples into README.md and AGENTS.md. |
 | [`sync-docs.mjs`](sync-docs.mjs) | Copies the documentation from the website's content folder into `docs/` (rules in [`docs/sync.json`](../docs/sync.json)). |
 
@@ -145,12 +146,13 @@ Every file of `com/holoceive/holoceive-sdk/<v>/` (signatures only when signed fo
    bare version).
 1. `stage --write-package-swift --maven-index <the maven-metadata.xml served now>`, then `verify`.
 2. Commit `Package.swift` and the version in `VERSION`, `web/package.json`, `unity/package.json`, the examples and the
-   README; `npm test` must pass.
+   README; `npm test` and `node tools/check-deps.mjs --own-unpublished` must pass.
 3. Tag `v<v>`, create the GitHub release and attach the xcframework zip, the npm and Unity tarballs, the engine files
    archive, the target tool wheel and `RELEASE.json`.
 4. Copy `maven/` to the Maven repository host.
 5. Publish the two npm tarballs (`@holoceive/sdk`, `com.holoceive.sdk`) to registry.npmjs.org.
-6. On an Apple silicon Mac, build the iOS example against the released package: `tools/ios-xcodeproj.sh --no-commit` (see below).
+6. `npm run check:deps` without the option: everything published can be found.
+7. On an Apple silicon Mac, build the iOS example against the released package: `tools/ios-xcodeproj.sh --no-commit` (see below).
 
 ## iOS example project (macOS only)
 
