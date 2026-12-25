@@ -280,7 +280,8 @@ function stageMaven(input, out, version, opts) {
   // A plain Maven repository (the folder is served as it is): maven-metadata.xml of the artifact with its checksums.
   const artifactDir = dirname(dir);
   const stamp = (opts.timestamp ?? new Date().toISOString()).replace(/[-:T]/g, '').slice(0, 14);
-  writeFileSync(join(artifactDir, 'maven-metadata.xml'), mavenMetadata(version, stamp));
+  const earlier = opts['maven-index'] ? indexedVersions(readFileSync(opts['maven-index'], 'utf8')) : [];
+  writeFileSync(join(artifactDir, 'maven-metadata.xml'), mavenMetadata(version, stamp, earlier));
   for (const alg of ['md5', 'sha1', 'sha256', 'sha512']) writeFileSync(join(artifactDir, `maven-metadata.xml.${alg}`), sha(alg, readFileSync(join(artifactDir, 'maven-metadata.xml'))));
   // Maven Central takes a signed bundle of the version folder only.
   let bundle = null;
@@ -293,22 +294,33 @@ function stageMaven(input, out, version, opts) {
     rmSync(tmpRoot, {recursive: true, force: true});
   }
   log(`maven: ${relative(out, root)} (a Maven repository: ${readdirSync(dir).length} files of ${version} and maven-metadata.xml)${bundle ? `; ${relative(out, bundle)} for Maven Central, signed${sign.ephemeral ? ' with a throwaway key' : ''}` : '; not signed, no Central bundle (pass --sign-key <id> for one)'}`);
+  log(earlier.length ? `maven: the index lists ${[...earlier, version].join(', ')}` : `maven: the index lists only ${version}; when earlier versions are published, pass --maven-index <the maven-metadata.xml served now>`);
   return {bundle, repository: root, signed: !!sign, ephemeral: !!sign?.ephemeral};
 }
 
-export const mavenMetadata = (version, stamp) => `<?xml version="1.0" encoding="UTF-8"?>
+// The versions listed in a maven-metadata.xml: a release adds to the index the repository serves, it does not replace it.
+export function indexedVersions(xml) {
+  const list = [...xml.matchAll(/<version>([^<]+)<\/version>/g)].map(m => m[1]);
+  if (!xml.includes(`<artifactId>${ARTIFACT}</artifactId>`) || !list.length) throw new Error(`--maven-index: not a maven-metadata.xml of ${GROUP}:${ARTIFACT}`);
+  return list;
+}
+export function mavenMetadata(version, stamp, earlier = []) {
+  if (earlier.includes(version)) throw new Error(`--maven-index already lists ${version}: a published version is never replaced`);
+  const versions = [...earlier, version], release = versions.filter(v => !v.includes('-')).at(-1);
+  return `<?xml version="1.0" encoding="UTF-8"?>
 <metadata>
   <groupId>${GROUP}</groupId>
   <artifactId>${ARTIFACT}</artifactId>
   <versioning>
     <latest>${version}</latest>
-    ${version.includes('-') ? '' : `<release>${version}</release>\n    `}<versions>
-      <version>${version}</version>
+    ${release ? `<release>${release}</release>\n    ` : ''}<versions>
+${versions.map(v => `      <version>${v}</version>`).join('\n')}
     </versions>
     <lastUpdated>${stamp}</lastUpdated>
   </versioning>
 </metadata>
 `;
+}
 
 export const requiredMavenFiles = (version, signed = true) => {
   const base = `${ARTIFACT}-${version}`;
