@@ -100,7 +100,9 @@ Check a folder with `node tools/release.mjs check --input <release> [--only ...]
 Options: `--only swift,npm,maven,unity` stages a subset (`check` and `stage` then need only those packages' inputs, so
 npm, Maven and Unity can be staged on Linux before the xcframework exists); `--dry-run` checks the input and prints the plan without
 writing; `--write-package-swift` also rewrites the repository's root `Package.swift`; `--ephemeral-signing-key` signs
-with a throwaway key for testing (never for a real release).
+with a throwaway key for testing (never for a real release); `--maven-index <file>` adds this version to the
+`maven-metadata.xml` the repository serves now (`https://engine.holoceive.com/maven/com/holoceive/holoceive-sdk/maven-metadata.xml`),
+so that earlier versions stay listed. It refuses a version that is already in it.
 
 ### Maven repository
 
@@ -141,7 +143,7 @@ Every file of `com/holoceive/holoceive-sdk/<v>/` (signatures only when signed fo
    `UNKNOWN_ENGINE_BUILD`). The web engines are on Holoceive's engine host under `<build id>/mt/` and `<build id>/st/`
    (the npm package has no engine files; its `holoceive_sdk.js` names that id, and `check` refuses an empty id or a
    bare version).
-1. `stage --write-package-swift`, then `verify`.
+1. `stage --write-package-swift --maven-index <the maven-metadata.xml served now>`, then `verify`.
 2. Commit `Package.swift` and the version in `VERSION`, `web/package.json`, `unity/package.json`, the examples and the
    README; `npm test` must pass.
 3. Tag `v<v>`, create the GitHub release and attach the xcframework zip, the npm and Unity tarballs, the engine files
