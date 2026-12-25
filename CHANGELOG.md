@@ -10,6 +10,8 @@ All notable changes to the Holoceive SDK packages are listed here. Versions foll
   that skips, object targets are found and tracked, but their content disappears when the object is covered or leaves
   the view, instead of staying in place. The examples passed the timestamp before: if your app was made from them,
   change its `frameId` in the same way.
+- Android, iOS and Vite examples: without any target id they say what to set instead of only showing the camera.
+- Vite example: the drawing follows a phone that is turned.
 - On Unity the camera component of 1.0.0, `HoloceiveARFoundationCamera`, passes the timestamp itself. The next release
   corrects both effects there.
 - iOS example: the app showed a different view from the one its cubes were added to, so it tracked but drew nothing. It

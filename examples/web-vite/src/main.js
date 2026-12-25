@@ -11,7 +11,9 @@ ar.on('searchStopped', () => console.info('point the camera at the object'));
 // #endregion
 
 const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-renderer.setSize(innerWidth, innerHeight);
+const fit = () => renderer.setSize(innerWidth, innerHeight);
+fit();
+addEventListener('resize', fit);
 Object.assign(renderer.domElement.style, { position: 'fixed', inset: '0' });
 document.body.append(renderer.domElement);
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera();
@@ -38,6 +40,11 @@ if (env.VITE_HOLOCEIVE_COLLECTION_ID) await ar.startObjectTracking(Collection.id
 
 const video = document.querySelector('video') ?? document.body.appendChild(Object.assign(document.createElement('video'), { playsInline: true, muted: true }));
 Object.assign(video.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', objectFit: 'cover' });
+if (!env.VITE_HOLOCEIVE_IMAGE_TARGET_ID && !env.VITE_HOLOCEIVE_OBJECT_ID && !env.VITE_HOLOCEIVE_COLLECTION_ID) {
+  const hint = document.body.appendChild(document.createElement('p'));
+  hint.textContent = 'Nothing to track yet: run holoceive init --target <id> or --object <id>, then start the page again.';
+  Object.assign(hint.style, { position: 'fixed', inset: '0 0 auto 0', margin: '0', padding: '1em', background: '#000c', color: '#fff', font: '16px sans-serif' });
+}
 createCameraLoop(video, ar, {
   onFrame: (frame, K) => { setProjection(camera, K, { width: innerWidth, height: innerHeight }); renderer.render(scene, camera); },
 });
