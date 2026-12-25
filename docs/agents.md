@@ -6,7 +6,7 @@ Choose a prompt for your project and decide which tasks to give your coding agen
 
 Choose a tracking target on the home page and copy the matching prompt. Your agent inspects the project files to find the right platform guide. You approve sign-in, accept the terms and make any payments yourself.
 
-The `holoceive` command-line tool and the `holoceive-mcp` server are npm packages.
+The npm package names are `holoceive` for the command-line tool and `holoceive-mcp` for the MCP server.
 
 <a id="site"></a>
 
@@ -98,7 +98,7 @@ The npm package `holoceive` needs Node.js 18.17 or newer. Install it with `npm i
 | `holoceive targets update <id>` | A new picture, width, name or orientation; apps pick it up at their next check. |
 | `holoceive targets rm <id>` | Deletes an image target. |
 | `holoceive targets seal [<folder>]` | Seals pictures (`--picture ID=FILE:WIDTH_M`) or a folder of targets for a commercial licence into `targets.hcsks`, which the app opens offline from its first launch (`--licence`, `--key`, `--platform android\|ios\|unity\|web`, `--app-id` or `--origin`, `--sdk` or `--engine-build`). See [Keys and the licence](licensing.md#offline). |
-| `holoceive engine download` | Unpacks the engine files archive of the installed `@holoceive/sdk` into the site and prints the `engineBase` (`--from FILE`; the archive is attached to the GitHub release of each version of this repository). See [hosting the engine](performance.md#self-host). |
+| `holoceive engine download` | Downloads the engine files archive of the installed `@holoceive/sdk` from `https://engine.holoceive.com/archives`, unpacks it into the site and prints the `engineBase` (`--from FILE` for a file you have). See [hosting the engine](performance.md#self-host). |
 | `holoceive collections list` | The collections. |
 | `holoceive collections add <name>` | Creates a collection (`--targets`, `--objects`). |
 | `holoceive collections show <id>` | What an app receives for the collection. |

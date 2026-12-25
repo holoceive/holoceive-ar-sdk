@@ -17,7 +17,7 @@ Module `HoloceiveSDK` (`import HoloceiveSDK`). For a first app see [Getting star
 | `static func initialize(key: String, licence: String? = nil, options: Options = Options()) throws -> HoloceiveAR` | Starts the SDK with your key; `licence` is the text of a commercial licence file. |
 | `func startImageTracking(images: [ImageTarget]) throws` | Adds pictures with their printed width and/or registered target ids; ids already tracked keep their state. |
 | `func startImageTracking(targets: URL, ids: [String]) throws` | Adds targets by id from a sealed target file made for this app (works offline from the first launch). See [Keys and the licence](../licensing.md#offline). |
-| `func startImageTracking(collection: Collection)` | Tracks a collection's image targets and objects; dashboard changes reach the app without a release. |
+| `func startImageTracking(collection: Collection) throws` | Tracks a collection's image targets and objects; dashboard changes reach the app without a release. |
 | `func startImageTracking(group: TargetGroup) throws` | Adds a target group: several image-target parts with fixed offsets, reported as one target. See [Target groups](../image-targets.md#groups). |
 | `func startObjectTracking(ids: [String]) throws` | Adds objects: downloads each object's device bundle (once, then cached) and tracks it. |
 | `func stopImageTracking()`, `func stopImageTracking(ids: [String])` | Stops every image target (collections included) or only these. A target stopped while it had a pose gets one `.noPose` update. |

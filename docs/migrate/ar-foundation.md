@@ -2,7 +2,7 @@
 
 # Coming from AR Foundation tracked images
 
-Move a Unity app from AR Foundation's ARTrackedImageManager to Holoceive AR SDK while keeping AR Foundation for the camera and the world: concepts, reference image libraries, code, differences and a checklist.
+Replace ARTrackedImageManager in Unity. Import your reference image library and keep the AR Foundation camera and world tracking.
 
 AR Foundation stays: its XR Origin, AR Session and camera keep running. Holoceive AR SDK replaces the tracked-image manager (and adds Cloud Object Targets); its placement component uses the same axes as `ARTrackedImage`, so content can be moved over unchanged. AR Foundation names are used only to show where things go.
 

@@ -2,7 +2,7 @@
 
 # What the SDK sends
 
-Every request the SDK makes, what each one carries, the device camera profile and how to turn it off, and the answers for Apple's privacy label and Google Play's data safety form.
+Review SDK requests and camera profile settings before filling out Apple's App Privacy details or the Google Play Data safety form.
 
 The SDK talks to two services of ours: the key service (passes, licences, targets, object data) and the pose service (finding objects). The Android, iOS, Unity and web SDKs send the same requests. None of them carries a device identifier, an advertising identifier, a user account, a location or the user's own content. The legal text is the [Privacy Policy](https://sdk.holoceive.com/legal/privacy#sdk); this page lists the same facts request by request, for your own privacy notice and store forms.
 

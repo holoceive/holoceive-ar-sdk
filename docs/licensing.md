@@ -2,7 +2,7 @@
 
 # Keys and the licence
 
-Keys, the free state with its pass and mark, the commercial licence, what happens with a licence file that does not apply, automatic refresh, what works offline, and moving a licence.
+Choose a development or production key, understand the Holoceive mark and offline pass, and learn how to refresh or move a commercial licence.
 
 <a id="keys"></a>
 
@@ -10,17 +10,30 @@ Keys, the free state with its pass and mark, the commercial licence, what happen
 
 - [Create an account](https://sdk.holoceive.com/login) to get a development key. No credit card required.
 - Your **development key** is created together with the account. It is for development: it works in any app, on any device and on any web address without registering anything, finds Cloud Object Targets for free up to 100 times a day, and always shows a diagonal “Holoceive AR SDK · development” watermark across the view. Do not use it in an app or site released to the public.
-- A released app or site uses the **production key** of its registered app ID or web host: Cloud Object Targets finds are paid from the first find. On-device Image Targets are free with the “Powered by Holoceive” mark; the commercial licence removes the mark. The command-line tool registers your app IDs and writes the key where the samples read it: `holoceive init` in your project folder (see the getting-started page of your platform).
+- A released app or site uses the **production key** of its registered app ID or web host: Cloud Object Targets finds are paid from the first find. On-device Image Targets are free for commercial use without a logo. Use a production key and the free image-only licence. The command-line tool registers your app IDs and writes the key where the samples read it: `holoceive init` in your project folder (see the getting-started page of your platform).
 - For production, register each Android or iOS app ID or web host in the dashboard (or with `POST /api/v1/apps`) and use its **production key**. Up to 3 test hosts can be added to a key.
 - A command-line tool or an AI agent gets a key with one login: the [device login](https://sdk.holoceive.com/developers/api) returns an API token, and `POST /api/v1/keys/development` returns the development key. The person approves the login on this site and, for a new account, gives their country and accepts the terms there: an agent must not accept the terms for a person.
 
-The key is the only thing every app passes: `HoloceiveAR.initialize(context, key)` on Android, `HoloceiveAR.initialize(key:)` on iOS, `HoloceiveAR.Initialize(key)` in Unity, `HoloceiveAR.initialize({key})` on the Web. On a web page without a bundler the key can also sit in the page: `<meta name="holoceive-key" content="…">` is read when `initialize` gets no key (`holoceive init --static index.html` writes it).
+Every app needs a key. To start with a key alone use `HoloceiveAR.initialize(context, key)` on Android, `HoloceiveAR.initialize(key:)` on iOS, `HoloceiveAR.Initialize(key)` in Unity, `HoloceiveAR.initialize({key})` on the Web. On a web page without a bundler the key can also sit in the page: `<meta name="holoceive-key" content="…">` is read when `initialize` gets no key (`holoceive init --static index.html` writes it).
+
+<a id="image-only"></a>
+
+## Free image tracking without a logo
+
+On-device Image Targets are free for commercial use without a logo. Use a production key and the free image-only licence. This is a separate licence for one registered app build identity or HTTPS host. There is no card, subscription or quota for on-device tracking. Development keys always display a watermark.
+
+1. Register your production host or app ID in [Apps and keys](https://sdk.holoceive.com/dashboard/apps#new-key). Keep that production key.
+2. Select **Download free image licence** under the key. Web uses the registered host. For Android use the SHA-256 fingerprint of the app signing certificate (the Play app signing key for Play builds). For iOS enter the Apple Team ID. Unity uses the identity of the build platform. If both platforms share one app ID, download one file per platform.
+3. Bundle the file and pass its **text** as `licence` when initializing. On Web use `await HoloceiveAR.initialize({key, licence})`. For Android use `HoloceiveAR.initialize(context, key, licence)`, for iOS use `HoloceiveAR.initialize(key: key, licence: licence)` and for Unity use `HoloceiveAR.Initialize(key, licence)`.
+4. Verify the licensed state on the actual host or signed build. If the small logo still appears, check the file, host and signing identity. Download a fresh file when changing builds.
+
+The image-only file does not include object tracking. For a session that also tracks 3D objects, use the standard key and pass or a full commercial licence. Cloud object finds have separate charges. Use `POST /api/v1/apps/{id}/image-licence` with write access to download the file from your build system. Send `{}` for Web, `androidCertSha256` for Android or `iosTeamId` for iOS. The response is the licence text. Never put an API token in a client app.
 
 <a id="server"></a>
 
-## The free state: pass and mark
+## Using the standard pass
 
-Without a commercial licence the SDK runs in the free state: it tracks with a small “Powered by Holoceive” mark, as long as it holds a valid **pass**.
+A production key without a licence file tracks with a small “Powered by Holoceive” mark, as long as it holds a valid **pass**.
 
 - The SDK fetches the pass with your key the first time the device is online and renews it by itself. A pass works offline for up to 30 days.
 - Until it has one, `state()` reports the draw state `watermark` and the error `PASS_REQUIRED`, whose message names the reason: no pass yet, the pass expired, or it was issued for another app ID or web host. With the watermark nothing is tracked. See [Error codes](errors.md).
@@ -29,7 +42,7 @@ Without a commercial licence the SDK runs in the free state: it tracks with a sm
 
 ## The mark
 
-Without a commercial licence the SDK shows a small “Powered by Holoceive” mark in a corner you choose. The SDK draws it itself, on every platform, over the AR view; you do not add it. It must remain visible while the AR view is visible. See the [terms](https://sdk.holoceive.com/legal/terms) for what happens if it is hidden.
+With only a production key and a valid pass the SDK shows a small “Powered by Holoceive” mark in a corner you choose. The SDK draws it itself, on every platform, over the AR view; you do not add it. It must remain visible while the AR view is visible. See the [terms](https://sdk.holoceive.com/legal/terms) for what happens if it is hidden.
 
 - Where it is drawn: on Android, as a view on top of the foreground activity's window, above all of its views; on iOS, in a transparent window of its own above the app's windows; in Unity, by the SDK over the whole screen; on the Web, on the page. It takes no touches, and it covers your own controls in that corner.
 - Choose the corner with `setMarkCorner`: bottom right (the default), bottom left, top left or top right.
@@ -40,11 +53,11 @@ Without a commercial licence the SDK shows a small “Powered by Holoceive” ma
 
 ## Commercial licence
 
-- One licence covers one app ID (iOS and Android) together with one web host name, plus up to 3 test hosts for development and testing (localhost, private-network addresses and sub-domains of the licensed web host), and removes the mark from On-device Image Targets and Cloud Object Targets. $999 once, tax not included, used for ever. No device limit.
+- One licence covers one app ID (iOS and Android) together with one web host name, plus up to 3 test hosts for development and testing (localhost, private-network addresses and sub-domains of the licensed web host), and removes the mark from On-device Image Targets and Cloud Object Targets. $999 once, tax not included, used for ever unless revoked (Terms, section 6). No device limit.
 - Bind it in the dashboard (or `holoceive licence bind`) and download the signed licence file (`holoceive licence download`). An app ID needs its pins: the SHA-256 digest of each Android signing certificate (the SHA256 line of `keytool -list -v -keystore <keystore>` for debug and upload keys, and the app signing key certificate in Play Console → Test and release → App integrity → App signing) and/or your Apple Team ID (developer.apple.com → Account → Membership details). Web hosts need none.
 - Pass the text of the licence file as the second argument: `HoloceiveAR.initialize(context, key, licence)` on Android, `initialize(key:licence:)` on iOS, `Initialize(key, licence)` in Unity, `initialize({key, licence})` on the Web. The key stays: object tracking and registered targets still use it.
 - With a licence the app still passes its key, and the SDK makes one online check instead of the pass: about 30 seconds after the camera starts in each run of the app and then every 24 hours (every hour while our server does not answer), it asks whether the licence was revoked, sending only the licence file's id, the platform and the app ID or web origin. Offline, or while our server does not answer, the licence keeps working without the mark, with no time limit. If the answer is that it was revoked, the mark returns at once, also at later launches without a connection, and the app needs a free pass (fetched online) to track.
-- The licence includes every SDK version released within 12 months of purchase (the dashboard shows the date); you can keep using those versions for ever. Further years of updates are optional at $299 a year. A licence file covers the SDK builds released before you downloaded it. When you move to a newer SDK version, download the file again and ship it with that app update; until then a newer build fetches a file for itself while online (below).
+- The licence includes every SDK version released within 12 months of purchase (the dashboard shows the date); you can keep using those versions for ever unless the licence is revoked (Terms, section 6). Further years of updates are optional at $299 a year. A licence file covers the SDK builds released before you downloaded it. When you move to a newer SDK version, download the file again and ship it with that app update; until then a newer build fetches a file for itself while online (below).
 
 <a id="outcomes"></a>
 
@@ -81,6 +94,8 @@ When the file you ship does not cover the SDK build in the app (`LICENCE_BUILD`)
 - **What comes back:** a licence file with the same licence id and terms for this build. The SDK switches to it in the same run (no restart; tracked targets keep tracking) and keeps it on the device: in the app's data folder on Android, iOS and Unity (`holoceive/licences/<licence file id>@<build>.lic`), in the browser's IndexedDB on the Web. The next start uses it, offline too.
 - **When:** at once while online. Offline, rate-limited or a server error: it retries after 30 seconds, doubling up to one hour (and as the server's Retry-After says). Any other refusal stops the refresh for this run and is reported as a warning.
 - Until it succeeds, the app runs in the free state with the `LICENCE_BUILD` warning.
+
+You need an active account and key to get a licence file for a later SDK build. If you delete the account, valid files you already have continue to work on the builds they cover with the image targets the app already holds or ships as sealed target files (preparing new pictures and downloading registered targets need an active key), but you can no longer get new files.
 
 <a id="builds"></a>
 

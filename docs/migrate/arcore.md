@@ -2,7 +2,7 @@
 
 # Coming from ARCore Augmented Images
 
-Move an Android app from ARCore Augmented Images to Holoceive AR SDK while keeping ARCore for the camera and the world: concepts, image lists, code, differences and a checklist.
+Migrate ARCore Augmented Images on Android. Import the image list, adapt your tracking code and keep ARCore for the camera and world tracking.
 
 ARCore stays: it still runs the camera, the world and your rendering. Holoceive AR SDK takes over finding and tracking the pictures (and adds Cloud Object Targets), and gives each result back in ARCore's world. ARCore names are used only to show where things go.
 

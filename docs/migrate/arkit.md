@@ -2,7 +2,7 @@
 
 # Coming from ARKit image anchors
 
-Move an iOS app from ARKit image detection (and scanned objects) to Holoceive AR SDK while keeping ARKit for the camera and the world: concepts, AR Resource Groups, code, differences and a checklist.
+Move ARKit image and object detection to Holoceive on iOS. Import AR Resource Groups and keep the ARKit camera and world coordinates.
 
 ARKit stays: it still runs the camera, the world and SceneKit or RealityKit. Holoceive AR SDK finds and tracks the pictures (and adds Cloud Object Targets) and gives each result back in ARKit's world. ARKit names are used only to show where things go.
 

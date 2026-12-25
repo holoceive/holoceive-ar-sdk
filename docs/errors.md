@@ -81,7 +81,7 @@ Our service does not know this SDK build; `subject` and the message name it. The
 No object-tracking finds are left on the account.
 
 - **Likely causes:** the prepaid finds are used up; searches without a find past the account's not-found credit were counted as finds and used the last ones.
-- **What to do:** Buy a pack or turn on auto-recharge in the dashboard (Billing).
+- **What to do:** When sales are open, buy a pack manually from Billing. Auto-recharge is not available yet.
 
 <a id="sdk-daily-cap-reached"></a>
 
@@ -421,13 +421,21 @@ The tax or VAT number has the wrong format. (HTTP 400)
 
 - **What to do:** This tax or VAT number does not have the format the payment provider accepts for its country. Check it, and start it with the country code if it is from another country (for example DE123456789). You can also leave it empty and add it on the payment form.
 
+<a id="api-auto-recharge-closed"></a>
+
+### auto_recharge_closed
+
+Automatic top-ups are unavailable. (HTTP 403)
+
+- **What to do:** Auto-recharge is not available yet. You can still turn it off. When sales are open, buy a pack manually from Billing.
+
 <a id="api-no-saved-card"></a>
 
 ### no_saved_card
 
 Auto-recharge needs a saved card. (HTTP 409)
 
-- **What to do:** Auto-recharge needs a saved card. Buy a pack once with "save my card for auto-recharge" ticked, then turn auto-recharge on.
+- **What to do:** When auto-recharge is available, it requires a saved card. Check the settings on the Billing page.
 
 <a id="api-consent-missing"></a>
 
@@ -435,7 +443,7 @@ Auto-recharge needs a saved card. (HTTP 409)
 
 The auto-recharge terms box was not ticked. (HTTP 400)
 
-- **What to do:** Tick the box that confirms you have read the auto-recharge terms shown on the same screen.
+- **What to do:** Review the auto-recharge terms before opting in.
 
 <a id="api-invalid-cap"></a>
 
@@ -565,6 +573,14 @@ The licence is not bound yet. (HTTP 409)
 The licence was revoked. (HTTP 409)
 
 - **What to do:** This licence was revoked (for example after a refund). Buy a new licence to remove the mark.
+
+<a id="api-image-licence-unavailable"></a>
+
+### image_licence_unavailable
+
+The free image licence could not be prepared. Try the download again in a minute. (HTTP 503)
+
+- **What to do:** Could not prepare the free image licence. Try again in a minute.
 
 <a id="api-licence-issuer-unconfigured"></a>
 
