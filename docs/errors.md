@@ -71,8 +71,8 @@ The key is registered for another app ID or web host than the one in `subject`.
 
 Our service does not know this SDK build; `subject` and the message name it. The SDK reports its build itself, so there is nothing to set.
 
-- **Likely causes:** an SDK build that is newer or older than our service knows.
-- **What to do:** Update to a released version of the SDK. On the Web, load the SDK from the npm package and let `initialize` load the engine.
+- **Likely causes:** an SDK build that is newer or older than our service knows; an iOS simulator app built without code signing.
+- **What to do:** Update to a released version of the SDK. On the Web, load the SDK from the npm package and let `initialize` load the engine. Sign an iOS simulator app with “Sign to Run Locally” (`CODE_SIGN_IDENTITY=-`).
 
 <a id="sdk-top-up-needed"></a>
 
@@ -305,8 +305,8 @@ The app called a feature that is not in this release of the SDK. The message nam
 
 This warning is reported once per run. The SDK discarded a pose because it no longer held the original camera frame. The frame history normally spans about two seconds. Existing tracking does not stop. Android delivers this through `Listener.onError`, iOS through `ar.errors`, Unity through `Error` and Web through `on('warning')`.
 
-- **Likely causes:** a delay in preparing the image, transferring it or waiting for the pose service.
-- **What to do:** If it recurs, measure the time from capture to upload separately from the network request. On the web, include the time it takes to create the JPEG.
+- **Likely causes:** a delay in preparing the image, transferring it or waiting for the pose service; an object target in the iOS simulator, which does not support object targets.
+- **What to do:** If it recurs, measure the time from capture to upload separately from the network request. On the web, include the time it takes to create the JPEG. On iOS, test object targets on a real iPhone or iPad.
 
 <a id="sdk-seed-not-tracked"></a>
 
@@ -901,8 +901,8 @@ The key service's name for BINDING_MISMATCH: The key is registered for another a
 
 The key service's name for UNKNOWN_ENGINE_BUILD: Our service does not know this SDK build; `subject` and the message name it. The SDK reports its build itself, so there is nothing to set. Reported by the SDK as [`UNKNOWN_ENGINE_BUILD`](#sdk-unknown-engine-build).
 
-- **Likely causes:** an SDK build that is newer or older than our service knows.
-- **What to do:** Update to a released version of the SDK. On the Web, load the SDK from the npm package and let `initialize` load the engine.
+- **Likely causes:** an SDK build that is newer or older than our service knows; an iOS simulator app built without code signing.
+- **What to do:** Update to a released version of the SDK. On the Web, load the SDK from the npm package and let `initialize` load the engine. Sign an iOS simulator app with “Sign to Run Locally” (`CODE_SIGN_IDENTITY=-`).
 
 <a id="keys-build-platform-missing"></a>
 
@@ -910,8 +910,8 @@ The key service's name for UNKNOWN_ENGINE_BUILD: Our service does not know this 
 
 The key service's name for UNKNOWN_ENGINE_BUILD: Our service does not know this SDK build; `subject` and the message name it. The SDK reports its build itself, so there is nothing to set. Reported by the SDK as [`UNKNOWN_ENGINE_BUILD`](#sdk-unknown-engine-build).
 
-- **Likely causes:** an SDK build that is newer or older than our service knows.
-- **What to do:** Update to a released version of the SDK. On the Web, load the SDK from the npm package and let `initialize` load the engine.
+- **Likely causes:** an SDK build that is newer or older than our service knows; an iOS simulator app built without code signing.
+- **What to do:** Update to a released version of the SDK. On the Web, load the SDK from the npm package and let `initialize` load the engine. Sign an iOS simulator app with “Sign to Run Locally” (`CODE_SIGN_IDENTITY=-`).
 
 <a id="keys-build-has-no-sealed-targets"></a>
 
@@ -919,8 +919,8 @@ The key service's name for UNKNOWN_ENGINE_BUILD: Our service does not know this 
 
 The key service's name for UNKNOWN_ENGINE_BUILD: Our service does not know this SDK build; `subject` and the message name it. The SDK reports its build itself, so there is nothing to set. Reported by the SDK as [`UNKNOWN_ENGINE_BUILD`](#sdk-unknown-engine-build).
 
-- **Likely causes:** an SDK build that is newer or older than our service knows.
-- **What to do:** Update to a released version of the SDK. On the Web, load the SDK from the npm package and let `initialize` load the engine.
+- **Likely causes:** an SDK build that is newer or older than our service knows; an iOS simulator app built without code signing.
+- **What to do:** Update to a released version of the SDK. On the Web, load the SDK from the npm package and let `initialize` load the engine. Sign an iOS simulator app with “Sign to Run Locally” (`CODE_SIGN_IDENTITY=-`).
 
 <a id="keys-rate-limited"></a>
 

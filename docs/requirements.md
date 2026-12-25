@@ -14,7 +14,7 @@ The values on this page come from the SDK's package manifests and build scripts.
 |---|---|---|---|
 | Android | Android 8.0 (API 26) | `arm64-v8a` only | `com.holoceive:holoceive-sdk` |
 | iOS | iOS 15.0 | arm64 | Swift package `HoloceiveSDK` |
-| Unity | Unity 6000.0 with AR Foundation 6.0.0 | Android `arm64-v8a`, iOS arm64 | `com.holoceive.sdk` |
+| Unity | Unity 6000.0 with AR Foundation 6.0 | Android `arm64-v8a`, iOS arm64 | `com.holoceive.sdk` |
 | Web | A browser with WebAssembly over HTTPS; see [Web](#web) | any the browser runs on | npm `@holoceive/sdk` |
 
 <a id="android"></a>
@@ -39,6 +39,8 @@ The SDK does not need ARCore: frames from Camera2 or CameraX work too (`Holoceiv
 |---|---|
 | Minimum | iOS 15.0 (`platforms: [.iOS(.v15)]`) |
 | CPU | arm64 devices; the simulator slice is arm64 |
+| Object targets | A real iPhone or iPad. Object targets are not supported in the iOS simulator |
+| Simulator builds | The app must be code signed; “Sign to Run Locally” is enough (`CODE_SIGN_IDENTITY=-` on the command line) |
 | Swift tools | 5.9 or newer |
 | Built and tested with | Xcode 26.5, Swift 6.3, iOS 26.5 simulator |
 | Device pose (extended tracking, `worldTransform`) | ARKit (`ARWorldTrackingConfiguration`) |
@@ -50,7 +52,8 @@ The SDK does not need ARCore: frames from Camera2 or CameraX work too (`Holoceiv
 | | Value |
 |---|---|
 | Minimum | Unity 6000.0 (the package's `unity` field) |
-| Depends on | AR Foundation `com.unity.xr.arfoundation` 6.0.0 and the Image Conversion module |
+| Depends on | AR Foundation and the Image Conversion module. Unity installs the AR Foundation that belongs to your editor (6.3.2 with Unity 6000.3.7f1). The package names AR Foundation 6.0.0 (`com.unity.xr.arfoundation` 6.0.0) as the lowest, a version Unity never released: do not name it in your own manifest, the project would not open |
+| Also needed | Google ARCore XR Plugin for Android, Apple ARKit XR Plugin for iOS. See [Getting started](getting-started/unity.md#install) |
 | Targets | Android `arm64-v8a`, iOS arm64 |
 | Built and tested with | Unity 6000.3.7f1 (Android build of the sample) |
 | Device pose | AR Foundation; `HoloceiveARFoundationCamera` passes it |
