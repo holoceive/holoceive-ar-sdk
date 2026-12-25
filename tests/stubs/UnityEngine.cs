@@ -103,7 +103,7 @@ namespace UnityEngine
     public struct Quaternion { public float x, y, z, w; public Quaternion(float x, float y, float z, float w) { this.x = x; this.y = y; this.z = z; this.w = w; } public static Quaternion operator *(Quaternion a, Quaternion b) => a; public static Quaternion LookRotation(Vector3 forward, Vector3 upwards) => default; public static Quaternion identity => default; public static Quaternion Euler(float x, float y, float z) => default; }
     public enum ScreenOrientation { Portrait = 1, PortraitUpsideDown = 2, LandscapeLeft = 3, LandscapeRight = 4, AutoRotation = 5 }
     public static class Screen { public static ScreenOrientation orientation { get; set; } = ScreenOrientation.Portrait; public static int width => 0; public static int height => 0; public static float dpi => 0; public static Rect safeArea => default; }
-    public static class Application { public static string temporaryCachePath => ""; public static string persistentDataPath => ""; public static string identifier => ""; public static bool isFocused => true; }
+    public static class Application { public static bool isEditor => false; public static string temporaryCachePath => ""; public static string persistentDataPath => ""; public static string identifier => ""; public static bool isFocused => true; }
     public static class SystemInfo { public static string deviceModel => ""; public static string operatingSystem => ""; }
     public sealed class AndroidJavaClass : System.IDisposable { public AndroidJavaClass(string name) { } public T GetStatic<T>(string field) => default; public void Dispose() { } }
     public static class Debug { public static void Log(object m) { } public static void LogWarning(object m) { } public static void LogError(object m) { } }
@@ -153,6 +153,7 @@ namespace UnityEngine.XR.ARFoundation
 {
     public struct ARCameraFrameEventArgs { }
     public class ARSession : UnityEngine.MonoBehaviour { }
+    public class ARInputManager : UnityEngine.MonoBehaviour { }
     public class ARCameraBackground : UnityEngine.MonoBehaviour { }
     public class ARCameraManager : UnityEngine.MonoBehaviour
     {
@@ -163,4 +164,15 @@ namespace UnityEngine.XR.ARFoundation
         public bool TryAcquireLatestCpuImage(out UnityEngine.XR.ARSubsystems.XRCpuImage image) { image = this.image; return image.width > 0; }
         public bool TryGetIntrinsics(out UnityEngine.XR.ARSubsystems.XRCameraIntrinsics intrinsics) { intrinsics = this.intrinsics; return intrinsics.resolution.x > 0; }
     }
+}
+
+namespace UnityEngine.InputSystem
+{
+    public class InputAction { public InputAction(string name = null, int type = 0, string binding = null) { } }
+    public struct InputActionProperty { public InputActionProperty(InputAction action) { } }
+}
+
+namespace UnityEngine.InputSystem.XR
+{
+    public class TrackedPoseDriver : UnityEngine.MonoBehaviour { public InputActionProperty positionInput { get; set; } public InputActionProperty rotationInput { get; set; } }
 }
