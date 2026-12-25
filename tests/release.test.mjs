@@ -108,12 +108,12 @@ test('an incomplete input is refused with the missing files named', () => {
 });
 
 test('a release adds to the Maven index that is served and refuses a version already in it', () => {
-  const first = mavenMetadata('1.0.0', '20261216000000');
-  assert.deepEqual(indexedVersions(first), ['1.0.0']);
-  const second = mavenMetadata('1.0.1', '20261226000000', indexedVersions(first));
-  assert.deepEqual(indexedVersions(second), ['1.0.0', '1.0.1']);
-  assert.match(second, /<latest>1\.0\.1<\/latest>\s*<release>1\.0\.1<\/release>/);
-  assert.match(mavenMetadata('1.1.0-rc.1', '20261227000000', ['1.0.0', '1.0.1']), /<latest>1\.1\.0-rc\.1<\/latest>\s*<release>1\.0\.1<\/release>/);
-  assert.throws(() => mavenMetadata('1.0.0', '20261226000000', indexedVersions(first)), /never replaced/);
+  const first = mavenMetadata('9.0.0', '20261216000000');
+  assert.deepEqual(indexedVersions(first), ['9.0.0']);
+  const second = mavenMetadata('9.0.1', '20261226000000', indexedVersions(first));
+  assert.deepEqual(indexedVersions(second), ['9.0.0', '9.0.1']);
+  assert.match(second, /<latest>9\.0\.1<\/latest>\s*<release>9\.0\.1<\/release>/);
+  assert.match(mavenMetadata('9.1.0-rc.1', '20261227000000', ['9.0.0', '9.0.1']), /<latest>9\.1\.0-rc\.1<\/latest>\s*<release>9\.0\.1<\/release>/);
+  assert.throws(() => mavenMetadata('9.0.0', '20261226000000', indexedVersions(first)), /never replaced/);
   assert.throws(() => indexedVersions('<html></html>'), /not a maven-metadata/);
 });
