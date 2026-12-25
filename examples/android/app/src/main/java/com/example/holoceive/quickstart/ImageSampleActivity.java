@@ -42,6 +42,7 @@ public final class ImageSampleActivity extends Activity implements GLSurfaceView
     private boolean installRequested;
     private int sensorOrientation = 90;
     private int texture, program, cubeProgram;
+    private long frameNumber, lastFrameTime;
     private final FloatBuffer quad = floats(-1, -1, 1, -1, -1, 1, 1, 1), uv = floats(0, 0, 0, 0, 0, 0, 0, 0);
     private final FloatBuffer cube = cube();
     private final Map<String, float[]> placed = new ConcurrentHashMap<>();
@@ -97,13 +98,15 @@ public final class ImageSampleActivity extends Activity implements GLSurfaceView
     }
 
     private void track(Frame frame) {
+        if (frame.getTimestamp() == lastFrameTime) return;
+        lastFrameTime = frame.getTimestamp();
         CameraIntrinsics k = frame.getCamera().getImageIntrinsics();
         float[] cameraToWorld = new float[16];
         frame.getCamera().getPose().toMatrix(cameraToWorld, 0);
         try (Image image = frame.acquireCameraImage()) {
             int rotation = (sensorOrientation - 90 * getWindowManager().getDefaultDisplay().getRotation() + 360) % 360;
             ar.processFrame(HoloceiveAR.Frame.fromImage(image, k.getFocalLength()[0], k.getFocalLength()[1],
-                    k.getPrincipalPoint()[0], k.getPrincipalPoint()[1], frame.getTimestamp(), rotation, cameraToWorld));
+                    k.getPrincipalPoint()[0], k.getPrincipalPoint()[1], ++frameNumber, rotation, cameraToWorld));
         } catch (NotYetAvailableException e) {
             Log.d("holoceive", "no camera image yet");
         }
