@@ -1,8 +1,9 @@
 # Holoceive SDK
 
 Image tracking and 6DoF object tracking for the **web, Android, iOS and Unity**. Image tracking runs on the device
-and is free with a small "Powered by Holoceive" mark. Object tracking needs only a textured 3D model of the object:
-no training, nothing added to your app's size, and it works on every supported device, including the browser.
+and is free for commercial use without a logo, with the [free image-only licence](docs/licensing.md#image-only).
+Object tracking needs only a textured 3D model of the object: no training, nothing added to your app's size, and it
+works on every supported device, including the browser.
 
 Website and dashboard: https://sdk.holoceive.com · Using an AI coding agent? Point it at [AGENTS.md](AGENTS.md).
 
@@ -158,7 +159,7 @@ await ar.startImageTracking([{ id: 'poster', image: poster, widthMeters: 0.3 }])
 ## Keys
 
 - Your **development key** is created together with the account. It is for development: it works in any app, on any device and on any web address without registering anything, finds Cloud Object Targets for free up to 100 times a day, and always shows a diagonal “Holoceive AR SDK · development” watermark across the view. Do not use it in an app or site released to the public.
-- A released app or site uses the **production key** of its registered app ID or web host: Cloud Object Targets finds are paid from the first find. On-device Image Targets are free with the “Powered by Holoceive” mark; the commercial licence removes the mark. The command-line tool registers your app IDs and writes the key where the samples read it: `holoceive init` in your project folder (see the getting-started page of your platform).
+- A released app or site uses the **production key** of its registered app ID or web host: Cloud Object Targets finds are paid from the first find. On-device Image Targets are free for commercial use without a logo. Use a production key and the free image-only licence. The command-line tool registers your app IDs and writes the key where the samples read it: `holoceive init` in your project folder (see the getting-started page of your platform).
 - **API tokens** (customer API, command-line tool, MCP server) are secrets: never put one in an app, a page or a repository. The SDK key is not a secret.
 
 More: [Keys, passes and the licence](docs/licensing.md).
