@@ -19,8 +19,9 @@ Codes that need a person come with a link (`onboarding_url`, `acknowledge_url`):
 | `invalid_product` | 400 | Use one of the product ids finds_1k, finds_10k, finds_100k or licence. |
 | `consent_required` | 400 | Individual buyers must tick both checkout boxes (immediate supply and the withdrawal notice). If you buy for a business, set business=true instead. |
 | `invalid_tax_number` | 400 | This tax or VAT number does not have the format the payment provider accepts for its country. Check it, and start it with the country code if it is from another country (for example DE123456789). You can also leave it empty and add it on the payment form. |
-| `no_saved_card` | 409 | Auto-recharge needs a saved card. Buy a pack once with "save my card for auto-recharge" ticked, then turn auto-recharge on. |
-| `consent_missing` | 400 | Tick the box that confirms you have read the auto-recharge terms shown on the same screen. |
+| `auto_recharge_closed` | 403 | Auto-recharge is not available yet. You can still turn it off. When sales are open, buy a pack manually from Billing. |
+| `no_saved_card` | 409 | When auto-recharge is available, it requires a saved card. Check the settings on the Billing page. |
+| `consent_missing` | 400 | Review the auto-recharge terms before opting in. |
 | `invalid_cap` | 400 | Use a whole number between 1 and 1,000,000 for a daily cap, or leave it empty for no cap. |
 | `object_limit` | 409 | The account has reached its object allowance: 5 objects without a pack, 10 with a 1,000-find pack, 30 with a 10,000-find pack, 100 with a 100,000-find pack (the highest unexpired pack that was not refunded in whole or in part, charged back or withdrawn counts); 100 is the most an account can hold. Buy the pack named in the message or delete an object. Need something not listed here? Write to us. |
 | `object_capacity` | 409 | Our servers have no room right now for the objects this needs. A pack whose object allowance does not fit cannot be bought at the moment (it is shown as temporarily unavailable; smaller packs that fit can still be bought), and an account without a pack cannot register a new object. The packs you hold keep their full object allowance. Nothing was charged. Need something not listed here? Write to us. |
@@ -36,6 +37,7 @@ Codes that need a person come with a link (`onboarding_url`, `acknowledge_url`):
 | `licence_test_host` | 400 | A licence test host is localhost or a name ending in .localhost, a private or link-local address (10.x, 172.16-31.x, 192.168.x, 169.254.x, fe80::), or a sub-domain of the web host the licence is bound to (for example staging.shop.example.com for shop.example.com). Up to 3. Bind the web host first. |
 | `pins_required` | 400 | A licence for an app id must say which app builds it covers: give the SHA-256 digest of each Android signing certificate (androidCertSha256: run "keytool -list -v -keystore <your keystore>" for debug and upload keys, and copy the app signing key certificate from Play Console → Test and release → App integrity → App signing), and/or the Apple Team ID for iOS (iosTeamId: the 10-character ID on developer.apple.com → Account → Membership details). Web hosts need neither. |
 | `invalid_pin` | 400 | An Android certificate digest is 64 hexadecimal characters (with or without colons, as keytool and Play Console show it); an Apple Team ID is 10 capital letters or digits. At most 5 Android digests. |
+| `image_licence_unavailable` | 503 | Could not prepare the free image licence. Try again in a minute. |
 | `licence_unbound` | 409 | Bind the licence to an app id or a web host first (POST /api/v1/licences/{id}/bind), then download the file. |
 | `licence_revoked` | 409 | This licence was revoked (for example after a refund). Buy a new licence to remove the mark. |
 | `licence_issuer_unconfigured` | 503 | Licence files are not being issued automatically yet. Your licence is recorded; we send the file within 3 business days, or write to us. |

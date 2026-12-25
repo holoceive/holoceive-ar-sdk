@@ -6,7 +6,7 @@ Track images and objects in web, iOS, Android and Unity projects. Learn how to u
 
 Holoceive AR SDK reports 3D position and rotation (6DoF) for both **flat images** and **physical objects**.
 
-- **On-device Image Targets** track a poster or card offline. Camera frames stay on the device. On-device Image Targets are free with the “Powered by Holoceive” mark; the commercial licence removes the mark. The free pass renews online about once a month.
+- **On-device Image Targets** track a poster or card offline. Camera frames stay on the device. On-device Image Targets are free for commercial use without a logo. Use a production key and the free image-only licence. The free pass renews online about once a month.
 - **Cloud Object Targets** use a server to find an object in a camera frame. The initial lookup requires an internet connection. The device then tracks the object. You pay per find and can register new objects without updating your app.
 
 <a id="products"></a>
@@ -15,7 +15,7 @@ Holoceive AR SDK reports 3D position and rotation (6DoF) for both **flat images*
 
 | Product line | What it tracks | Price |
 |---|---|---|
-| On-device Image Targets | Printed or displayed images | Free with the “Powered by Holoceive” mark |
+| On-device Image Targets | Printed or displayed images | Free without a logo |
 | Cloud Object Targets | Real objects you have a textured 3D model of | Free for development (100 finds a day), then prepaid packs of finds |
 
 Free for development: the development key finds objects for free (100 finds a day) with a 'development' watermark across the view. In production you pay per find from the first one.
@@ -56,7 +56,7 @@ Step-by-step moves, with a concept table, what happens to your target files, cod
 
 - [Create an account](https://sdk.holoceive.com/login) to get a development key. No credit card required.
 - Your **development key** is created together with the account. It is for development: it works in any app, on any device and on any web address without registering anything, finds Cloud Object Targets for free up to 100 times a day, and always shows a diagonal “Holoceive AR SDK · development” watermark across the view. Do not use it in an app or site released to the public.
-- A released app or site uses the **production key** of its registered app ID or web host: Cloud Object Targets finds are paid from the first find. On-device Image Targets are free with the “Powered by Holoceive” mark; the commercial licence removes the mark. The command-line tool registers your app IDs and writes the key where the samples read it: `holoceive init` in your project folder.
+- A released app or site uses the **production key** of its registered app ID or web host: Cloud Object Targets finds are paid from the first find. On-device Image Targets are free for commercial use without a logo. Use a production key and the free image-only licence. The command-line tool registers your app IDs and writes the key where the samples read it: `holoceive init` in your project folder.
 - For production, register each Android or iOS app ID or web host in the dashboard (or with `POST /api/v1/apps`) and use its **production key**. Up to 3 test hosts can be added to a key.
 - A command-line tool or an AI agent gets a key with one login: the [device login](https://sdk.holoceive.com/developers/api) returns an API token, and `POST /api/v1/keys/development` returns the development key. The person approves the login on this site and, for a new account, gives their country and accepts the terms there: an agent must not accept the terms for a person. To let a coding agent write the integration, see [Build with an AI agent](agents.md).
 

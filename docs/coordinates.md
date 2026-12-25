@@ -2,7 +2,7 @@
 
 # Poses and coordinates
 
-The pose of an image or object target, the frames and intrinsics you pass in, rotationDegrees, the world placement helpers on every platform, relative poses, units, and one worked example per platform.
+Place AR content in world space using the target’s 4×4 camera pose. Check axes, units, frame rotation and camera intrinsics on Web, iOS, Android and Unity.
 
 <a id="pose"></a>
 

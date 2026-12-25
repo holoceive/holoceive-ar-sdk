@@ -2,7 +2,7 @@
 
 # Reporting problems and requests
 
-How you or your coding agent tell us about problems with the SDK, its docs and tools: when to report, what a report contains, the consent rule and the JSON shape.
+Report an SDK issue or request a feature. See which details to include, how consent works and how a coding agent can send a JSON report.
 
 Reports tell us where the SDK, its docs or its tools made you guess or work around something. They are voluntary: a report is never required to use the SDK.
 

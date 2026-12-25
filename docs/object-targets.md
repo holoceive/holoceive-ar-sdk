@@ -2,7 +2,7 @@
 
 # Cloud Object Targets
 
-Register a real object from its textured 3D model; the server finds its first pose and the device keeps tracking. No training, nothing added to your app's size.
+Register a textured GLB or OBJ at its real size. The server finds the physical object’s first pose and your device tracks it in 3D.
 
 **Cloud Object Targets** track a real object in 6DoF: our servers find its first pose and the device follows it from there, so it needs a connection for the first pose, it is billed per find, and new objects reach your app without an app update.
 

@@ -2,7 +2,7 @@
 
 # Coming from Vuforia Engine
 
-Move a Unity or native app with Vuforia image targets or model targets to Holoceive AR SDK: concepts, target assets, code, the differences that matter, and a checklist.
+Migrating from Vuforia Engine? Pair XML files with the original images, prepare textured 3D models and adapt tracking code in Unity, Android or iOS.
 
 This page is for apps built with Vuforia Engine in Unity, and for native Vuforia apps on Android and iOS: image targets from a device database, and model targets. Vuforia names are used only to show where things go; check their current documentation for details.
 
@@ -110,4 +110,4 @@ Cylinder targets, VuMarks, Guide Views and the model-target status hints (`RELOC
 7. Replace status handlers with the `Tracking` event; decide what `EXTENDED_TRACKED` shows (`hideWhenExtended`).
 8. Add a "search again" path for objects: `Resume()` or `Options.ResumeOnMotion`.
 9. Run `holoceive doctor` in the project and fix what it lists.
-10. Test on the phones your users have; buy and pass the licence file before release if the mark must go.
+10. Test on the phones your users use. To remove the mark, pass the appropriate licence file to the SDK before release.
