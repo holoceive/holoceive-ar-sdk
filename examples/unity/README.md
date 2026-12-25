@@ -8,7 +8,9 @@ belongs to your editor (6.3.2 in Unity 6000.3.7f1).
    from the npm registry (a scoped registry for `com.holoceive`).
 2. The camera needs the XR plug-in of the platform: in Package Manager install **Google ARCore XR Plugin** for Android
    and **Apple ARKit XR Plugin** for iOS (Package Manager offers the version for your editor), then switch them on in
-   Project Settings > XR Plug-in Management, in the tab of each platform.
+   Project Settings > XR Plug-in Management, in the tab of each platform. Set Project Settings > Player > Active Input
+   Handling to **Input System Package (New)** or **Both**: with the old Input Manager the AR camera does not get the pose
+   of the phone.
 3. Run `holoceive init` in the project folder. It registers the project's Android and iOS app IDs and writes
    `Assets/Resources/HoloceiveConfig.json` (`key`; with `--target <id>` / `--object <id>` also `imageTargetId` /
    `objectId`). To track a collection, set `collectionId` yourself.
@@ -27,7 +29,7 @@ With only a collection id, the cube goes to the target that was found last. To s
 `HoloceiveArSample` to a GameObject and set its `feed` (the `HoloceiveARFoundationCamera` on your AR camera, with its
 `cameraManager`) and `content`; the script then adds nothing.
 
-Tested in the Editor with Unity 6000.3.7f1 and AR Foundation, ARCore and ARKit 6.3.2.
+Tested in the Editor with Unity 6000.3.7f1 and AR Foundation, ARCore and ARKit 6.3.2 and 6.7.1.
 
 The quick start is in [`HoloceiveArSample.cs`](Assets/Scripts/HoloceiveArSample.cs).
 

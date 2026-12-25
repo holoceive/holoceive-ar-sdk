@@ -11,6 +11,9 @@ public static class HoloceiveArScene
     static void Build()
     {
         if (Object.FindAnyObjectByType<HoloceiveArSample>() != null) return;
+#if !ENABLE_INPUT_SYSTEM
+        Debug.LogWarning("The AR camera will not follow the phone: set Project Settings > Player > Active Input Handling to Input System Package (New) or Both.");
+#endif
         if (Object.FindAnyObjectByType<ARSession>() == null) new GameObject("AR Session").AddComponent<ARSession>();
         if (Object.FindAnyObjectByType<ARInputManager>() == null) Object.FindAnyObjectByType<ARSession>().gameObject.AddComponent<ARInputManager>();
         var origin = Object.FindAnyObjectByType<XROrigin>();
