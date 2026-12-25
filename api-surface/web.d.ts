@@ -1,4 +1,4 @@
-// Public API of @holoceive/sdk 1.0.0: the package's typings (holoceive_sdk.d.ts) as published.
+// Public API of @holoceive/sdk 1.0.1: the package's typings (holoceive_sdk.d.ts) as published.
 // Poses are column-major 4x4 from the target to the OpenCV camera of the frame (+X right, +Y down, +Z forward), in metres.
 
 /** Poses are column-major 4x4, metres: an image target's plane (+X right, +Y down, +Z into the picture, origin at its centre) or an

@@ -27,8 +27,7 @@ public static class HoloceiveArScene
         feed.enabled = true;
         var content = new GameObject("Content").AddComponent<HoloceiveTargetTransform>();
         content.cameraFeed = feed;
-        var cube = GameObject.CreatePrimitive(PrimitiveType.Cube).transform;
-        cube.SetParent(content.transform, false);
+        var cube = HoloceiveSampleContent.Add(PrimitiveType.Cube, content.transform, Color.white);
         cube.localScale = Vector3.one * 0.05f;
         cube.localPosition = new Vector3(0, 0.025f, 0);
         content.gameObject.SetActive(false);

@@ -5,6 +5,32 @@ All notable changes to the Holoceive SDK packages are listed here. Versions foll
 
 ## Unreleased
 
+## 1.0.1 - 2026-12-26
+
+- Image targets are found and tracked with any frame id: a counter, a counter that skips numbers, or a timestamp. With
+  SDK 1.0.0 they were not found, or found in fewer pictures, unless the id went up by exactly one for every camera image.
+- On Android and Unity, an object target that is covered or out of view also stays in place when the frame id is a
+  timestamp. In SDK 1.0.0 its content disappeared.
+- Web: a registered image target with its own printed width is held at the right place while it is covered.
+- Web: an app that passes the device pose is told that a print is covered or out of view (`extendedTracked`, `held`). In
+  1.0.0 it said `tracked`.
+- Web: `close()` now ends the worker threads the engine started, and the app gets no more events afterwards. In 1.0.0
+  they stayed after every close until the page was left, so their number grew each time AR was stopped and started again
+  in the same page, and an error could still arrive after closing.
+- Unity: `HoloceiveARFoundationCamera` numbers the camera images 1, 2, 3 by itself. In 1.0.0 it passed the timestamp.
+- Unity 6: the development and free-state mark is drawn again and no longer slows the app down. In 1.0.0 it could not
+  load its font (seen with Unity 6000.3): apps ran at a few frames a second, with a log full of font warnings.
+- Unity: content stays on the target while the phone moves. In 1.0.0 it was one camera image behind, also while the
+  target was held after it was covered or left the view.
+- Unity: a target is no longer held while ARCore or ARKit has lost its own tracking of the phone. In 1.0.0 it was drawn at
+  a wrong place. It is held again as soon as the phone is tracked.
+- Unity: updates arrive just before the frame is drawn. Code that reads a result in `Update` or `LateUpdate` sees it one
+  frame later than before; use the `Tracking` event instead.
+- Unity samples: the cube was magenta in a build. It has its own shader now. The AR camera of the sample in the package
+  follows the phone.
+- Android samples: they pass the pose of the phone only while ARCore tracks it. If your app was made from them, change
+  `track` in the same way.
+- Unity: the package asks for AR Foundation 6.0.1 or later. Unity never released the version 6.0.0 it asked for before.
 - Examples for Android and iOS and the documentation pass a frame number that goes up by exactly one for every new
   camera image. With a timestamp as the frame id, SDK 1.0.0 does not find image targets, or finds them in fewer
   pictures. With a timestamp or a number that skips, object targets are found and tracked, but their content disappears
@@ -12,8 +38,6 @@ All notable changes to the Holoceive SDK packages are listed here. Versions foll
   if your app was made from them, change its `frameId` in the same way.
 - Android, iOS and Vite examples: without any target id they say what to set instead of only showing the camera.
 - Vite example: the drawing follows a phone that is turned.
-- On Unity the camera component of 1.0.0, `HoloceiveARFoundationCamera`, passes the timestamp itself. The next release
-  corrects both effects there.
 - iOS example: the app showed a different view from the one its cubes were added to, so it tracked but drew nothing. It
   shows the example's own view now. If your app was made from it, change `QuickStartApp.swift` in the same way.
 - Unity example. If your project was made from it, take the two scripts and the manifest again.

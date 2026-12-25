@@ -1,4 +1,4 @@
-// Public API of the Holoceive SDK 1.0.0 for Unity (package com.holoceive.sdk), generated from the package's sources:
+// Public API of the Holoceive SDK 1.0.1 for Unity (package com.holoceive.sdk), generated from the package's sources:
 // every public type and member with its signature, default values and doc comments; bodies are stubs (`throw null`).
 // Poses are column-major 4x4 from the target to the OpenCV camera of the frame (+X right, +Y down, +Z forward), in metres.
 // HoloceiveARFoundationCamera is in the assembly Holoceive.AR.ARFoundation (needs AR Foundation); everything else in Holoceive.AR.
@@ -436,8 +436,11 @@ namespace Holoceive.Sdk
     }
 
     /// <summary>
-    /// Passes AR Foundation's CPU camera image to <see cref="Ar"/> on the main thread (frameReceived), with intrinsics scaled to the image,
+    /// Passes AR Foundation's CPU camera image to <see cref="Ar"/> on the main thread, with intrinsics scaled to the image,
     /// RotationDegrees from the screen orientation, and CameraToWorld from the AR camera's transform (so targets can be held in the world).
+    /// The image is copied at frameReceived and passed just before the same Unity frame is drawn (Application.onBeforeRender, order 100):
+    /// AR Foundation gives the AR camera the pose of that image only then. Tracking updates therefore arrive after Update and LateUpdate, and content
+    /// placed from them is drawn in the same frame. CameraToWorld is left out while the session does not vouch for the device pose.
     /// Keeps the AR camera pose of the last 64 frames in <see cref="Frames"/> for HoloceiveTargetTransform and <see cref="HoloceivePose"/>.
     /// </summary>
     public sealed class HoloceiveARFoundationCamera : MonoBehaviour, IHoloceiveFrameSource

@@ -5,7 +5,7 @@ import {test} from 'node:test';
 import {gradleCoordinates, near, newer, resolveUnity} from '../tools/check-deps.mjs';
 
 const world = {
-  'com.holoceive.sdk': {'1.0.0': {'com.unity.xr.arfoundation': '6.0.0', 'com.unity.modules.imageconversion': '1.0.0'}},
+  'com.holoceive.sdk': {'1.0.1': {'com.unity.xr.arfoundation': '6.0.0', 'com.unity.modules.imageconversion': '1.0.1'}},
   'com.unity.xr.arfoundation': {'6.0.0-pre.8': {}, '6.0.1': {}, '6.0.8': {'com.unity.inputsystem': '1.6.3'}, '6.1.0': {}},
   'com.unity.xr.arcore': {'6.0.8': {'com.unity.xr.arfoundation': '6.0.8'}},
   'com.unity.inputsystem': {'1.6.3': {}},
@@ -14,13 +14,13 @@ const lookup = async n => world[n] && {versions: Object.keys(world[n]), dependen
 const missing = async d => (await resolveUnity({dependencies: d}, lookup)).problems.map(p => `${p.name} ${p.version} for ${p.by}`);
 
 test('a dependency that was never released is found, also one level down', async () => {
-  assert.deepEqual(await missing({'com.holoceive.sdk': '1.0.0'}), ['com.unity.xr.arfoundation 6.0.0 for com.holoceive.sdk 1.0.0']);
+  assert.deepEqual(await missing({'com.holoceive.sdk': '1.0.1'}), ['com.unity.xr.arfoundation 6.0.0 for com.holoceive.sdk 1.0.1']);
   assert.deepEqual(await missing({'com.unity.xr.arfoundation': '6.0.0'}), ['com.unity.xr.arfoundation 6.0.0 for the project']);
-  assert.deepEqual(await missing({'com.unity.nowhere': '1.0.0'}), ['com.unity.nowhere 1.0.0 for the project']);
+  assert.deepEqual(await missing({'com.unity.nowhere': '1.0.1'}), ['com.unity.nowhere 1.0.1 for the project']);
 });
 test('the highest version asked for counts, wherever it is asked for', async () => {
-  assert.deepEqual(await missing({'com.holoceive.sdk': '1.0.0', 'com.unity.xr.arfoundation': '6.0.8'}), []);
-  assert.deepEqual(await missing({'com.holoceive.sdk': '1.0.0', 'com.unity.xr.arcore': '6.0.8'}), []);
+  assert.deepEqual(await missing({'com.holoceive.sdk': '1.0.1', 'com.unity.xr.arfoundation': '6.0.8'}), []);
+  assert.deepEqual(await missing({'com.holoceive.sdk': '1.0.1', 'com.unity.xr.arcore': '6.0.8'}), []);
   assert.equal(newer('6.0.1', '6.0.0'), true);
   assert.equal(newer('6.0.0', '6.0.0-pre.8'), true);
   assert.equal(newer('6.0.10', '6.0.9'), true);

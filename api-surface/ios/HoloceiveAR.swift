@@ -1,4 +1,4 @@
-// Public API of the Holoceive SDK 1.0.0 for iOS (Swift package HoloceiveSDK), generated from the package's sources:
+// Public API of the Holoceive SDK 1.0.1 for iOS (Swift package HoloceiveSDK), generated from the package's sources:
 // public types and members with their signatures and doc comments; bodies are stubs (`fatalError()`).
 // Poses are column-major 4x4 from the target to the OpenCV camera of the frame (+X right, +Y down, +Z forward), in metres.
 import ARKit

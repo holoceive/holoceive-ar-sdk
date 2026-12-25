@@ -7,7 +7,7 @@ options:
 packages:
   HoloceiveSDK:
     url: https://github.com/holoceive/holoceive-ar-sdk
-    exactVersion: 1.0.0
+    exactVersion: 1.0.1
 targets:
   QuickStart:
     type: application
