@@ -8,7 +8,7 @@
     "api/unity.md": "73da1492ab4eb3437a1b4e2ce4834a352ce215d01a6ff7f00a3745e1a4fc1c09",
     "api/web.md": "f1dc690c1d269b7a00424dd97cb8c6e200e2ce65600d63b8db72b6433b2f2c57",
     "changelog.md": "63135a646d6855936e4482db3c8c24d6668da0caafee43de98289ce18a8082d8",
-    "coordinates.md": "80a49670d659ae21eafaf204c0c863d59aeb4a59a5f72ed1a98e0f0e99a70848",
+    "coordinates.md": "da6d80f52eac076bba6f17e10cbe991618a01bafe903191d68de144c126af5ad",
     "errors.md": "fe8b6375abb242078d99426b5427803dc5dca8fe9d18be619c7ac6b5c1c53ff3",
     "getting-started/android.md": "d93830e4b4be77b8fa09cceb9b187d5c5fc757430c7b9d768c9656a1798e6543",
     "getting-started/ios.md": "2bbe16d91e8febc017e91ae01a544aba667020ffe5f4fb455dc7fa1a721b3673",
@@ -33,7 +33,7 @@
     "target-tool.md": "d33fe314830459c718260fa7439b77f22305512ba7d7f86932996695b69a8065",
     "third-party-notices.md": "a0d066d2873917829f0d82639a2344018f6dd78c0a8cb9035e049e8ff79606b8",
     "tracking-states.md": "ce63155b2658ff18fb376b329085107b811f9427e0cfc767e1d13fd71a9a08bd",
-    "troubleshooting.md": "cca441bdbd8d1ef59e2b2c6c7508db6c0f5a58e6c488aef24def1bf6de8aeef2",
+    "troubleshooting.md": "dafb81aa762f97edaa77dd62aca9fce3c528b8993f690aed18b5eb3b6b07638f",
     "what-the-sdk-sends.md": "a6e6b00597376f8e25bd29e768cb37fd7ba32b5ddf4d3673902d2b031ca4a489"
   }
 }

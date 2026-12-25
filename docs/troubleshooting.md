@@ -70,4 +70,5 @@ If an object is “failed”, read `failureReason` and the message on the Object
 | `OBJECT_NOT_READY` | The object is still being registered; the SDK retries by itself. |
 | `OBJECT_NOT_FOUND` | The id is not on this account. Copy it from the dashboard (Objects). |
 | `OBJECT_BUNDLE_TOO_LARGE` | Raise `maxObjectBundleBytes` or register a lighter model. |
+| An object is found but never tracked, and there is no error | Check the time you pass with each camera image (`timestampNs`): it must be the image's own time in nanoseconds and advance with every image. With a constant time SDK 1.0 does not track objects, with whole seconds almost never. `Frame.fromImage` on Android, `HoloceiveARFoundationCamera` on Unity and `createCameraLoop` on the Web pass it for you; on iOS pass `Int64(frame.timestamp * 1e9)`. |
 | The object is found but drifts or jumps | Check the real size you gave at upload and that you pass colour frames with the right intrinsics. See also [Performance](performance.md#object). |
