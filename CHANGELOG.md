@@ -6,10 +6,10 @@ All notable changes to the Holoceive SDK packages are listed here. Versions foll
 ## Unreleased
 
 - Examples for Android and iOS and the documentation pass a frame number that goes up by exactly one for every new
-  camera image. With a timestamp as the frame id, SDK 1.0.0 does not find image targets. With a timestamp or a number
-  that skips, object targets are found and tracked, but their content disappears when the object is covered or leaves
-  the view, instead of staying in place. The examples passed the timestamp before: if your app was made from them,
-  change its `frameId` in the same way.
+  camera image. With a timestamp as the frame id, SDK 1.0.0 does not find image targets, or finds them in fewer
+  pictures. With a timestamp or a number that skips, object targets are found and tracked, but their content disappears
+  when the object is covered or leaves the view, instead of staying in place. The examples passed the timestamp before:
+  if your app was made from them, change its `frameId` in the same way.
 - Android, iOS and Vite examples: without any target id they say what to set instead of only showing the camera.
 - Vite example: the drawing follows a phone that is turned.
 - On Unity the camera component of 1.0.0, `HoloceiveARFoundationCamera`, passes the timestamp itself. The next release
