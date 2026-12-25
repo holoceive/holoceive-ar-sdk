@@ -38,7 +38,7 @@ Run `holoceive init` in the Unity project folder. It registers the project's And
 
 ## Track
 
-**Image targets on Unity need the next release.** `HoloceiveARFoundationCamera` in 1.0.0 passes the camera timestamp as the frame id, and with a timestamp SDK 1.0.0 does not find an image target. Object targets are found and tracked, but their content disappears when the object is covered or leaves the view, instead of staying in place. The next release corrects both.
+**Image targets on Unity need SDK 1.0.1 or later.** `HoloceiveARFoundationCamera` in 1.0.0 passes the camera timestamp as the frame id, and with a timestamp SDK 1.0.0 does not find an image target. Object targets are found and tracked, but their content disappears when the object is covered or leaves the view, instead of staying in place. SDK 1.0.1 corrects both.
 
 In your own scene: add `HoloceiveARFoundationCamera` to the AR Camera of the XR Origin and set its `cameraManager`; put `HoloceiveTargetTransform` on the content that should sit on the target. Then add this component to a GameObject and set its `feed` and `content`:
 
@@ -51,17 +51,18 @@ public sealed class HoloceiveArSample : MonoBehaviour
     public HoloceiveARFoundationCamera feed;
     public HoloceiveTargetTransform content;
     HoloceiveAR ar;
+    Config cfg;
     [System.Serializable] sealed class Config { public string key, imageTargetId, objectId, collectionId; }
 
     void Start()
     {
-        var cfg = JsonUtility.FromJson<Config>(Resources.Load<TextAsset>("HoloceiveConfig").text);
+        cfg = JsonUtility.FromJson<Config>(Resources.Load<TextAsset>("HoloceiveConfig").text);
         ar = HoloceiveAR.Initialize(cfg.key);
         ar.Tracking += u => Debug.Log(u.Kind + " " + u.TargetId + " " + u.Status + " " + u.StatusInfo);
         ar.Error += e => Debug.LogWarning(e.Code + ": " + e.Message);
         feed.Ar = ar;
         content.targetId = !string.IsNullOrEmpty(cfg.imageTargetId) ? cfg.imageTargetId : cfg.objectId;
-        content.Bind(ar);
+        content.Bind(ar); if (string.IsNullOrEmpty(content.targetId)) ar.Found += u => content.targetId = u.TargetId;
         if (!string.IsNullOrEmpty(cfg.imageTargetId)) ar.StartImageTracking(HoloceiveImageTarget.Registered(cfg.imageTargetId));
         if (!string.IsNullOrEmpty(cfg.objectId)) ar.StartObjectTracking(cfg.objectId);
         if (!string.IsNullOrEmpty(cfg.collectionId)) ar.StartObjectTracking(HoloceiveCollection.Id(cfg.collectionId));
@@ -74,6 +75,7 @@ public sealed class HoloceiveArSample : MonoBehaviour
 - `HoloceiveARFoundationCamera` passes every AR Foundation camera image to `ar.ProcessFrame` on the main thread, with intrinsics scaled to the image it passes, `RotationDegrees` from the screen orientation (90 in portrait, 270 upside down, 180 in landscape right, 0 in landscape left) and the AR camera's pose as `CameraToWorld` (`passCameraToWorld`, on by default). With the device pose a print that leaves the view stays extendedTracked at its place in the world. See [Tracking states](../tracking-states.md#hold).
 - `HoloceiveTargetTransform` places its GameObject on the target named by `targetId`, in the target axes of AR Foundation's tracked image (+Y the normal toward the viewer, +Z toward the top edge): content made for an `ARTrackedImage` can be parented unchanged, and a point 5 cm above the print is `localPosition = (0, 0.05, 0)`. It keeps the content while the target is extendedTracked unless `hideWhenExtended` is set, and hides it when the target is lost (`hideWhenLost`). How long a target stays extendedTracked is `HoloceiveAR.Options.HoldSeconds`; the component's `holdSeconds` is obsolete. See [Poses and coordinates](../coordinates.md#unity).
 - To place content yourself, listen to `ar.Tracking` and use `feed.TryGetUnityWorldPose(u, out var position, out var rotation)` (world, the same placement as `HoloceiveTargetTransform`; `feed.Frames.UnityWorldMatrix(u)` as a matrix) or `HoloceivePose.ToUnityTarget(u, feed.RotationDegrees, out position, out rotation)` (camera space).
+- Updates arrive just before the frame is drawn, after `Update` and `LateUpdate`, because AR Foundation gives the AR camera the pose of the new image only then. Content you place in a handler of `ar.Tracking` is drawn in the same frame. A script that reads a result in `Update` or `LateUpdate` sees the one of the frame before. If it needs the newest one, do the work in `ar.Tracking`, or in `Application.onBeforeRender` with `[BeforeRenderOrder(200)]` (the SDK uses 100). A script of your own that passes frames must read the camera pose at that moment too, not in `frameReceived`.
 - `ar.Found` and `ar.Lost` tell when a target is found and lost (the same rule as the Web's `found` / `lost`); `ar.TargetReady` comes once per start of a target with its size. `HoloceiveTargetTransform.hideWhenOccluded` hides content only while the target is covered. See [Events](../tracking-states.md#events).
 - `Initialize` and the `Start…` calls throw `HoloceiveError` for a wrong argument; everything that happens later (no network, an unknown object id) arrives in `ar.Error`, which can be raised on a thread-pool thread: hand it to the main thread before touching Unity objects.
 - `Initialize` also adds the mark to the scene; you do not draw it yourself.

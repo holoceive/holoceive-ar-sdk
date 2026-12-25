@@ -13,7 +13,7 @@ namespace UnityEngine
     }
     public enum FindObjectsSortMode { None = 0, InstanceID = 1 }
     public static class Time { public static float time => 0; public static float unscaledTime => 0; public static double realtimeSinceStartupAsDouble => 0; }
-    public struct Rect { public float x, y, width, height; public Rect(float x, float y, float width, float height) { this.x = x; this.y = y; this.width = width; this.height = height; } public float xMin => x; public float yMin => y; public float xMax => x + width; public float yMax => y + height; }
+    public struct Rect { public float x, y, width, height; public Rect(float x, float y, float width, float height) { this.x = x; this.y = y; this.width = width; this.height = height; } public Vector2 center => new Vector2(x + width / 2, y + height / 2); public float xMin => x; public float yMin => y; public float xMax => x + width; public float yMax => y + height; }
     public enum TextAnchor { UpperLeft, UpperCenter, UpperRight, MiddleLeft, MiddleCenter, MiddleRight, LowerLeft, LowerCenter, LowerRight }
     public enum FontStyle { Normal, Bold, Italic, BoldAndItalic }
     public class GUIStyleState { public Color textColor; }
@@ -35,8 +35,20 @@ namespace UnityEngine
     public enum TextClipping { Overflow, Clip }
     public class RectOffset { public RectOffset(int left, int right, int top, int bottom) { } }
     public class Font { public static Font CreateDynamicFontFromOSFont(string[] fontnames, int size) => new Font(); }
-    public class Texture { }
-    public class Texture2D : Texture { public static Texture2D whiteTexture => new Texture2D(); }
+    public enum TextureFormat { RGBA32 = 4 }
+    public enum TextureWrapMode { Repeat, Clamp }
+    public enum FilterMode { Point, Bilinear }
+    public class Texture : Object { public TextureWrapMode wrapMode; public FilterMode filterMode; }
+    public class Texture2D : Texture
+    {
+        public static Texture2D whiteTexture => new Texture2D(1, 1, TextureFormat.RGBA32, false);
+        public Texture2D(int width, int height, TextureFormat textureFormat, bool mipChain) { }
+        public void LoadRawTextureData(byte[] data) { }
+        public void Apply(bool updateMipmaps, bool makeNoLongerReadable) { }
+    }
+    public class Shader : Object { }
+    public class Material : Object { public Material(Shader shader) { } public Color color; }
+    public class Renderer : Component { public Material material; }
     public enum ScaleMode { StretchToFill, ScaleAndCrop, ScaleToFit }
     public enum EventType { MouseDown, MouseUp, MouseMove, MouseDrag, KeyDown, KeyUp, ScrollWheel, Repaint, Layout }
     public class Event { public static Event current => new Event(); public EventType type => EventType.Repaint; }
@@ -46,6 +58,8 @@ namespace UnityEngine
     public static class GUI
     {
         public static int depth;
+        public static Color color;
+        public static void DrawTextureWithTexCoords(Rect position, Texture image, Rect texCoords, bool alphaBlend) { }
         public static GUISkin skin => new GUISkin();
         public static void Label(Rect position, string text) { }
         public static void Label(Rect position, string text, GUIStyle style) { }
@@ -58,7 +72,7 @@ namespace UnityEngine
     [System.AttributeUsage(System.AttributeTargets.Field)] public sealed class SerializeField : System.Attribute { }
     [System.AttributeUsage(System.AttributeTargets.Field)] public sealed class HideInInspector : System.Attribute { }
     public struct Vector2Int { public int x, y; }
-    public enum HideFlags { None = 0, HideInHierarchy = 1, DontSave = 52 }
+    public enum HideFlags { None = 0, HideInHierarchy = 1, DontSave = 52, HideAndDontSave = 61 }
     public class Component : Object
     {
         Transform own;
@@ -67,7 +81,7 @@ namespace UnityEngine
         public T GetComponent<T>() where T : Component => null;
     }
     public class Behaviour : Component { public bool enabled; }
-    public class MonoBehaviour : Behaviour { }
+    public class MonoBehaviour : Behaviour { public bool useGUILayout; }
     public class Transform : Component
     {
         public Vector3 localScale, position, localPosition;
@@ -103,7 +117,11 @@ namespace UnityEngine
     public struct Quaternion { public float x, y, z, w; public Quaternion(float x, float y, float z, float w) { this.x = x; this.y = y; this.z = z; this.w = w; } public static Quaternion operator *(Quaternion a, Quaternion b) => a; public static Quaternion LookRotation(Vector3 forward, Vector3 upwards) => default; public static Quaternion identity => default; public static Quaternion Euler(float x, float y, float z) => default; }
     public enum ScreenOrientation { Portrait = 1, PortraitUpsideDown = 2, LandscapeLeft = 3, LandscapeRight = 4, AutoRotation = 5 }
     public static class Screen { public static ScreenOrientation orientation { get; set; } = ScreenOrientation.Portrait; public static int width => 0; public static int height => 0; public static float dpi => 0; public static Rect safeArea => default; }
-    public static class Application { public static bool isEditor => false; public static string temporaryCachePath => ""; public static string persistentDataPath => ""; public static string identifier => ""; public static bool isFocused => true; }
+    public static class SubsystemManager { public static void GetSubsystems<T>(System.Collections.Generic.List<T> subsystems) where T : XR.ARSubsystems.XRSessionSubsystem { subsystems.Clear(); subsystems.Add((T)XR.ARSubsystems.XRSessionSubsystem.Session); } }
+    public delegate void UnityAction();
+    public enum RuntimePlatform { IPhonePlayer = 8, Android = 11 }
+    [System.AttributeUsage(System.AttributeTargets.Method)] public class BeforeRenderOrderAttribute : System.Attribute { public int order { get; } public BeforeRenderOrderAttribute(int order) { this.order = order; } }
+    public static class Application { public static event UnityAction onBeforeRender; public static void BeforeRender() => onBeforeRender?.Invoke(); public static RuntimePlatform platform { get; set; } = RuntimePlatform.Android; public static bool isEditor => false; public static string temporaryCachePath => ""; public static string persistentDataPath => ""; public static string identifier => ""; public static bool isFocused => true; }
     public static class SystemInfo { public static string deviceModel => ""; public static string operatingSystem => ""; }
     public sealed class AndroidJavaClass : System.IDisposable { public AndroidJavaClass(string name) { } public T GetStatic<T>(string field) => default; public void Dispose() { } }
     public static class Debug { public static void Log(object m) { } public static void LogWarning(object m) { } public static void LogError(object m) { } }
@@ -137,6 +155,9 @@ namespace Unity.XR.CoreUtils
 
 namespace UnityEngine.XR.ARSubsystems
 {
+    public enum TrackingState { None, Limited, Tracking }
+    public class XRSessionSubsystem { public static XRSessionSubsystem Session = new XRSessionSubsystem(); public bool running => true; public TrackingState trackingState { get; set; } = TrackingState.Tracking; public NotTrackingReason notTrackingReason { get; set; } }
+    public enum NotTrackingReason { None, Initializing, Relocalizing, InsufficientLight, InsufficientFeatures, ExcessiveMotion, Unsupported, CameraUnavailable }
     public struct XRCameraIntrinsics { public UnityEngine.Vector2 focalLength, principalPoint; public UnityEngine.Vector2Int resolution; }
     public struct XRCpuImage : System.IDisposable
     {

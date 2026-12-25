@@ -15,7 +15,9 @@ belongs to your editor (6.3.2 in Unity 6000.3.7f1).
    `Assets/Resources/HoloceiveConfig.json` (`key`; with `--target <id>` / `--object <id>` also `imageTargetId` /
    `objectId`). To track a collection, set `collectionId` yourself.
    [`Assets/Resources/HoloceiveConfig.json`](Assets/Resources/HoloceiveConfig.json) shows the format.
-4. Copy [`Assets/Scripts`](Assets/Scripts) into `Assets`.
+4. Copy [`Assets/Scripts`](Assets/Scripts) into `Assets`, and
+   [`HoloceiveSampleContent.shader`](Assets/Resources/HoloceiveSampleContent.shader), the material of the cube, into
+   `Assets/Resources`.
 5. Build for Android (ARM64) or iOS and run on a device. Pressing Play in the Editor only prints a message: the SDK runs
    on a phone.
 
@@ -34,4 +36,4 @@ Tested in the Editor with Unity 6000.3.7f1 and AR Foundation, ARCore and ARKit 6
 The quick start is in [`HoloceiveArSample.cs`](Assets/Scripts/HoloceiveArSample.cs).
 
 To install from a downloaded tarball instead of the registry, use Package Manager > + > Add package from tarball
-and pick [`com.holoceive.sdk-1.0.0.tgz`](https://github.com/holoceive/holoceive-ar-sdk/releases/download/v1.0.0/com.holoceive.sdk-1.0.0.tgz) from the release page.
+and pick [`com.holoceive.sdk-1.0.1.tgz`](https://github.com/holoceive/holoceive-ar-sdk/releases/download/v1.0.1/com.holoceive.sdk-1.0.1.tgz) from the release page.

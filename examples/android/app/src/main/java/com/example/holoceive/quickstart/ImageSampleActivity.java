@@ -19,6 +19,7 @@ import com.google.ar.core.CameraIntrinsics;
 import com.google.ar.core.Coordinates2d;
 import com.google.ar.core.Frame;
 import com.google.ar.core.Session;
+import com.google.ar.core.TrackingState;
 import com.google.ar.core.exceptions.NotYetAvailableException;
 import com.holoceive.sdk.HoloceiveAR;
 import com.holoceive.sdk.HoloceiveError;
@@ -101,8 +102,8 @@ public final class ImageSampleActivity extends Activity implements GLSurfaceView
         if (frame.getTimestamp() == lastFrameTime) return;
         lastFrameTime = frame.getTimestamp();
         CameraIntrinsics k = frame.getCamera().getImageIntrinsics();
-        float[] cameraToWorld = new float[16];
-        frame.getCamera().getPose().toMatrix(cameraToWorld, 0);
+        float[] cameraToWorld = frame.getCamera().getTrackingState() == TrackingState.TRACKING ? new float[16] : null;
+        if (cameraToWorld != null) frame.getCamera().getPose().toMatrix(cameraToWorld, 0);
         try (Image image = frame.acquireCameraImage()) {
             int rotation = (sensorOrientation - 90 * getWindowManager().getDefaultDisplay().getRotation() + 360) % 360;
             ar.processFrame(HoloceiveAR.Frame.fromImage(image, k.getFocalLength()[0], k.getFocalLength()[1],
@@ -211,7 +212,7 @@ public final class ImageSampleActivity extends Activity implements GLSurfaceView
     }
 
     private void drawCubes(Frame frame) {
-        if (placed.isEmpty() || frame.getCamera().getTrackingState() != com.google.ar.core.TrackingState.TRACKING) return;
+        if (placed.isEmpty() || frame.getCamera().getTrackingState() != TrackingState.TRACKING) return;
         float[] proj = new float[16], view = new float[16], vp = new float[16], model = new float[16], mvp = new float[16];
         frame.getCamera().getProjectionMatrix(proj, 0, 0.05f, 100f);
         frame.getCamera().getViewMatrix(view, 0);

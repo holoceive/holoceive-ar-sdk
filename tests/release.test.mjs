@@ -30,7 +30,7 @@ test('the web wrapper must name its engine build (the engine host folder)', () =
   const line = id => `  const ENDPOINTS = { keyService: 'https://k', poseService: 'https://p', engine: 'https://e/', engineBuild: '${id}' };\n`;
   assert.equal(engineBuildOf(line('example-build-1')).id, 'example-build-1');
   assert.match(engineBuildOf(line('')).error, /empty/);
-  assert.match(engineBuildOf(line('1.0.0')).error, /bare version/);
+  assert.match(engineBuildOf(line('1.0.1')).error, /bare version/);
   assert.match(engineBuildOf('const x = 1;').error, /found 0 times/);
   assert.match(engineBuildOf(line('a') + line('b')).error, /found 2 times/);
 });

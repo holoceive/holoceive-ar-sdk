@@ -3,8 +3,8 @@
 // tools/release.mjs writes `version` and `checksum` below when a release is made.
 import PackageDescription
 
-let version = "1.0.0"
-let checksum = "1a1968b77fe22aaab9593b3bb73556489442d5b3dd8466e2d9da55f1c6607c2c"
+let version = "1.0.1"
+let checksum = "e7e41aadee4bd2c47b9a6226900c0e091d0a9984c6b868de1ffd9c3523475b57"
 
 let package = Package(
     name: "HoloceiveSDK",

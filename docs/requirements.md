@@ -52,7 +52,7 @@ The SDK does not need ARCore: frames from Camera2 or CameraX work too (`Holoceiv
 | | Value |
 |---|---|
 | Minimum | Unity 6000.0 (the package's `unity` field) |
-| Depends on | AR Foundation and the Image Conversion module. Unity installs the AR Foundation that belongs to your editor (6.3.2 with Unity 6000.3.7f1). The package names AR Foundation 6.0.0 (`com.unity.xr.arfoundation` 6.0.0) as the lowest, a version Unity never released: do not name it in your own manifest, the project would not open |
+| Depends on | AR Foundation and the Image Conversion module. Unity installs the AR Foundation that belongs to your editor (6.3.2 with Unity 6000.3.7f1). The package names AR Foundation 6.0.1 (`com.unity.xr.arfoundation` 6.0.1) as the lowest |
 | Also needed | Google ARCore XR Plugin for Android, Apple ARKit XR Plugin for iOS. See [Getting started](getting-started/unity.md#install) |
 | Targets | Android `arm64-v8a`, iOS arm64 |
 | Built and tested with | Unity 6000.3.7f1 (Android build of the sample) |

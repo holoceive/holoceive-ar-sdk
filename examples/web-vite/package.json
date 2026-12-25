@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@holoceive/sdk": "1.0.0",
+    "@holoceive/sdk": "1.0.1",
     "three": "0.170.0"
   },
   "devDependencies": {

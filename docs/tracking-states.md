@@ -51,9 +51,9 @@ A pose can only be carried while the target is out of sight when the SDK knows h
 
 | Platform | Where the device pose comes from |
 |---|---|
-| Android with ARCore | `frame.getCamera().getPose().toMatrix(m, 0)`, passed to `HoloceiveAR.Frame.fromImage(…, rotationDegrees, cameraToWorld)`. Use `getPose()`, the pose of the CPU camera image, not `getDisplayOrientedPose()`. |
+| Android with ARCore | `frame.getCamera().getPose().toMatrix(m, 0)`, passed to `HoloceiveAR.Frame.fromImage(…, rotationDegrees, cameraToWorld)`. Use `getPose()`, the pose of the CPU camera image, not `getDisplayOrientedPose()`. Pass `null` while `getTrackingState()` is not `TRACKING`: ARCore does not know where the phone is then |
 | iOS with ARKit | `frame.camera.transform`, passed as `cameraToWorld:` to `HoloceiveAR.Frame` |
-| Unity with AR Foundation | `HoloceiveARFoundationCamera` passes it for you (`passCameraToWorld`, on by default) |
+| Unity with AR Foundation | `HoloceiveARFoundationCamera` passes it for you (`passCameraToWorld`, on by default), except while ARCore or ARKit does not know where the phone is: a target that is not seen has no pose then |
 | Web with WebXR | `XRView.transform.matrix` of the camera's view, as `cameraToWorld` in `processFrame` |
 | Web page with a plain camera (`getUserMedia`), Android Camera2 / CameraX without ARCore, iOS AVCaptureSession without ARKit | None. Nothing is carried: a target that is not seen is limited or noPose. On the Web, `holdMs` keeps the last pose for a short time instead (below). |
 

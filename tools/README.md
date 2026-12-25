@@ -53,7 +53,7 @@ The build produces one folder per version. File names are exact; `<v>` is the ve
 
 ```text
 <release>/
-  VERSION                                  the version, e.g. 1.0.0 (one line)
+  VERSION                                  the version, e.g. 1.0.1 (one line)
   THIRD_PARTY_NOTICES.md                   licences of the open-source parts, copied into every package
   web/holoceive-sdk-<v>.tgz                the npm package @holoceive/sdk as the SDK build packs it: entries
                                            "." (holoceive_sdk.js/.d.ts) and "./three" (holoceive_three.js/.d.ts)

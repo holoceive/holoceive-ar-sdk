@@ -71,8 +71,8 @@ private long frameNumber, lastFrameTime;
 
 if (frame.getTimestamp() == lastFrameTime) return;
 lastFrameTime = frame.getTimestamp();
-float[] cameraToWorld = new float[16];
-frame.getCamera().getPose().toMatrix(cameraToWorld, 0);
+float[] cameraToWorld = frame.getCamera().getTrackingState() == TrackingState.TRACKING ? new float[16] : null;
+if (cameraToWorld != null) frame.getCamera().getPose().toMatrix(cameraToWorld, 0);
 CameraIntrinsics k = frame.getCamera().getImageIntrinsics();
 try (Image image = frame.acquireCameraImage()) {
     ar.processFrame(HoloceiveAR.Frame.fromImage(image, k.getFocalLength()[0], k.getFocalLength()[1],

@@ -112,8 +112,8 @@ For every ARCore frame, on the thread that updates the ARCore session (the GL th
         if (frame.getTimestamp() == lastFrameTime) return;
         lastFrameTime = frame.getTimestamp();
         CameraIntrinsics k = frame.getCamera().getImageIntrinsics();
-        float[] cameraToWorld = new float[16];
-        frame.getCamera().getPose().toMatrix(cameraToWorld, 0);
+        float[] cameraToWorld = frame.getCamera().getTrackingState() == TrackingState.TRACKING ? new float[16] : null;
+        if (cameraToWorld != null) frame.getCamera().getPose().toMatrix(cameraToWorld, 0);
         try (Image image = frame.acquireCameraImage()) {
             int rotation = (sensorOrientation - 90 * getWindowManager().getDefaultDisplay().getRotation() + 360) % 360;
             ar.processFrame(HoloceiveAR.Frame.fromImage(image, k.getFocalLength()[0], k.getFocalLength()[1],

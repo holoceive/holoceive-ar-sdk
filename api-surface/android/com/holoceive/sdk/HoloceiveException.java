@@ -1,4 +1,4 @@
-// Public API of the Holoceive SDK 1.0.0 for Android (com.holoceive:holoceive-sdk), generated from the AAR's sources:
+// Public API of the Holoceive SDK 1.0.1 for Android (com.holoceive:holoceive-sdk), generated from the AAR's sources:
 // public types and members with their signatures and doc comments; bodies are stubs.
 package com.holoceive.sdk;
 

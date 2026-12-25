@@ -39,7 +39,9 @@ ar.on('warning', (w) => console.info(w.code, w.message));
 ar.on('searchStopped', () => console.info('point the camera at the object'));
 
 const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-renderer.setSize(innerWidth, innerHeight);
+const fit = () => renderer.setSize(innerWidth, innerHeight);
+fit();
+addEventListener('resize', fit);
 Object.assign(renderer.domElement.style, { position: 'fixed', inset: '0' });
 document.body.append(renderer.domElement);
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera();

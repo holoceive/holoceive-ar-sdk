@@ -158,6 +158,8 @@ marker.localScale = Vector3.one * 0.01f;
 marker.localPosition = new Vector3(0, 0.05f, 0);
 ```
 
+Give the sphere a material of your project. Unity can leave the shader of its own default material out of a build; an object made by a script is magenta then.
+
 **Web (three.js)**
 
 ```js

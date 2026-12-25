@@ -17,11 +17,11 @@ Add the npm registry as a scoped registry and the package to `Packages/manifest.
     {"name": "npmjs", "url": "https://registry.npmjs.org", "scopes": ["com.holoceive"]}
   ],
   "dependencies": {
-    "com.holoceive.sdk": "1.0.0"
+    "com.holoceive.sdk": "1.0.1"
   }
 }
 ```
 
 Or download
-[`com.holoceive.sdk-1.0.0.tgz`](https://github.com/holoceive/holoceive-ar-sdk/releases/download/v1.0.0/com.holoceive.sdk-1.0.0.tgz) from the release page and use Package Manager > + >
+[`com.holoceive.sdk-1.0.1.tgz`](https://github.com/holoceive/holoceive-ar-sdk/releases/download/v1.0.1/com.holoceive.sdk-1.0.1.tgz) from the release page and use Package Manager > + >
 Add package from tarball.

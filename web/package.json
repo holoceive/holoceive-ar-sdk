@@ -1,6 +1,6 @@
 {
   "name": "@holoceive/sdk",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Holoceive SDK for the web: image tracking and 6DoF object tracking in the browser, with a three.js helper.",
   "keywords": [
     "ar",
