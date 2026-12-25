@@ -21,6 +21,7 @@ final class ArSample: NSObject, ARSessionDelegate {
         // #endregion
         session.delegate = self
         session.run(ARWorldTrackingConfiguration())
+        if (info("HoloceiveImageTargetId") + info("HoloceiveObjectId") + info("HoloceiveCollectionId")).isEmpty { print("Nothing to track yet: run holoceive init --target <id> or --object <id>, then build again.") }
     }
 
     @MainActor func place(_ u: HoloceiveAR.Update) {

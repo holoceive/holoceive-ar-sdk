@@ -12,6 +12,7 @@ import android.opengl.GLSurfaceView;
 import android.opengl.Matrix;
 import android.os.Bundle;
 import android.util.Log;
+import android.widget.Toast;
 import android.view.Surface;
 
 import com.google.ar.core.ArCoreApk;
@@ -74,6 +75,7 @@ public final class ArSampleActivity extends Activity implements GLSurfaceView.Re
         if (!BuildConfig.HOLOCEIVE_IMAGE_TARGET_ID.isEmpty()) ar.startImageTracking(HoloceiveAR.ImageTarget.registered(BuildConfig.HOLOCEIVE_IMAGE_TARGET_ID));
         if (!BuildConfig.HOLOCEIVE_OBJECT_ID.isEmpty()) ar.startObjectTracking(BuildConfig.HOLOCEIVE_OBJECT_ID);
         if (!BuildConfig.HOLOCEIVE_COLLECTION_ID.isEmpty()) ar.startObjectTracking(HoloceiveAR.Collection.id(BuildConfig.HOLOCEIVE_COLLECTION_ID));
+        if ((BuildConfig.HOLOCEIVE_IMAGE_TARGET_ID + BuildConfig.HOLOCEIVE_OBJECT_ID + BuildConfig.HOLOCEIVE_COLLECTION_ID).isEmpty()) Toast.makeText(this, "Nothing to track yet: run holoceive init --target <id> or --object <id>, then build again.", Toast.LENGTH_LONG).show();
     }
 
     private void track(Frame frame) {
