@@ -7,6 +7,7 @@
     "test": "node --test tests/*.test.mjs",
     "test:full": "node --test tests/*.test.mjs && node tests/full.mjs",
     "check:api": "node tools/check-api.mjs",
+    "check:deps": "node tools/check-deps.mjs",
     "snippets": "node tools/snippets.mjs",
     "sync-docs": "node tools/sync-docs.mjs"
   },
