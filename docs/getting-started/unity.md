@@ -36,7 +36,7 @@ Run `holoceive init` in the Unity project folder. It registers the project's And
 
 ## Track
 
-**Image targets on Unity need the next release.** `HoloceiveARFoundationCamera` in 1.0.0 passes the camera timestamp as the frame id, and SDK 1.0.0 does not find an image target when the frame id is a timestamp. Object targets are not affected.
+**Image targets on Unity need the next release.** `HoloceiveARFoundationCamera` in 1.0.0 passes the camera timestamp as the frame id, and with a timestamp SDK 1.0.0 does not find an image target. Object targets are found and tracked, but their content disappears when the object is covered or leaves the view, instead of staying in place. The next release corrects both.
 
 In your own scene: add `HoloceiveARFoundationCamera` to the AR Camera of the XR Origin and set its `cameraManager`; put `HoloceiveTargetTransform` on the content that should sit on the target. Then add this component to a GameObject and set its `feed` and `content`:
 

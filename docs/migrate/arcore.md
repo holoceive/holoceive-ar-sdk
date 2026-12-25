@@ -92,7 +92,7 @@ try (Image image = frame.acquireCameraImage()) {
 - **Reset:** to find everything again, stop and start the SDK's tracking. See [Starting over](../tracking-states.md#reset).
 - **Which ARCore pose and intrinsics:** `getPose()` (the CPU image's camera), not `getDisplayOrientedPose()`; `getImageIntrinsics()`, not the texture intrinsics. `holoceive doctor` flags both mistakes.
 - **rotation:** `(sensorOrientation − display rotation + 360) % 360`. See [Poses and coordinates](../coordinates.md#rotation).
-- **Frame id:** pass a number that goes up by one for every new camera image (1, 2, 3, …), not a timestamp: SDK 1.0.0 does not find an image target when the id is a timestamp. Skip an ARCore frame whose `getTimestamp()` is the same as the last one: it holds the same camera image.
+- **Frame id:** pass a number that goes up by exactly one for every new camera image you pass (1, 2, 3, …), not a timestamp: with one, SDK 1.0.0 does not find an image target and does not hold an object target that is covered or out of view. Skip an ARCore frame whose `getTimestamp()` is the same as the last one: it holds the same camera image.
 - **Hold per target:** every update says whether its pose is carried (`u.held`), so one print can stay in the world while another disappears.
 - **Devices:** Android 8.0 (API 26) or later on `arm64-v8a` only, where ARCore itself also runs on Android 7.0 (API 24) and 32-bit devices: raise `minSdk` to 26 and keep only `arm64-v8a` in `abiFilters`. See [Requirements](../requirements.md#android).
 - **Connection:** ARCore images work without a network. Here the free pass and the preparation of pictures need a connection once; after that tracking runs offline. See [Keys and the licence](../licensing.md#offline).
