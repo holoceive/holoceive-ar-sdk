@@ -71,10 +71,13 @@ Task { @MainActor in
     }
 }
 
+var frameNumber: UInt64 = 0
+
 func session(_ arSession: ARSession, didUpdate frame: ARFrame) {
     let k = frame.camera.intrinsics, t = Int64(frame.timestamp * 1e9)
+    frameNumber += 1
     _ = ar.process(frame: .init(pixelBuffer: frame.capturedImage, fx: k[0][0], fy: k[1][1], cx: k[2][0], cy: k[2][1],
-                                frameId: UInt64(t), timestampNs: t, rotationDegrees: 90, cameraToWorld: frame.camera.transform))
+                                frameId: frameNumber, timestampNs: t, rotationDegrees: 90, cameraToWorld: frame.camera.transform))
 }
 ```
 
@@ -91,6 +94,7 @@ Content made for an `ARImageAnchor` node keeps its local position under a node p
 - **Cards in the hand:** register a hand-held card with `--orientation any` (`holoceive import … --orientation card=any`); ARKit had no such setting. See [Orientation](../image-targets.md#orientation).
 - **Objects:** the frame is the registered model's origin and axes, not the scan origin of the `.arobject`. See [The object's frame](../object-targets.md#frame).
 - **Every frame goes through `process(frame:)`**, with the intrinsics of `capturedImage`, the rotation for the interface orientation (portrait 90) and `camera.transform`. See [Poses and coordinates](../coordinates.md#rotation).
+- **Frame id:** pass a number that goes up by exactly one for every new camera image you pass (1, 2, 3, …), not a timestamp: with one, SDK 1.0.0 does not find an image target and does not hold an object target that is covered or out of view.
 - **Hold:** ARKit keeps an image anchor where it was last seen. Here a target out of view stays `.extendedTracked` for as long as frames carry the device pose; `Options.holdSeconds` limits it and `u.held` lets you hide one target and keep another.
 - **Updates arrive inside `process(frame:)`**; read `ar.updates` on the main actor to touch SceneKit.
 - **Objects** come from a registered textured model and need a connection for their first pose in each app run, billed by [the find rule](../object-targets.md#how); the search stops after 20 seconds without a find (`onSearchStopped`) until `resume()` or `Options.resumeOnMotion`.

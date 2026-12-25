@@ -61,7 +61,7 @@ Package `@holoceive/sdk` (JavaScript with TypeScript types): `import { Holoceive
 | `luma`, `uv` | The luma plane and the chroma plane (U and V interleaved at half resolution, NV12). Image tracking needs only `luma`; for object tracking pass `rgba`, or `luma` together with `uv` |
 | `width`, `height` | Image size in pixels |
 | `fx`, `fy`, `cx`, `cy` | Intrinsics in pixels of that image |
-| `frameId`, `timestampNs` | Your frame number and the timestamp in nanoseconds |
+| `frameId`, `timestampNs` | Your frame number and the timestamp in nanoseconds. The number goes up by exactly one for every new camera image you pass (1, 2, 3, …); do not pass a timestamp |
 | `rotationDegrees` | 0, 90, 180 or 270; browser frames are upright, so leave it 0. See [Poses and coordinates](../coordinates.md#rotation) |
 | `cameraToWorld` | Optional device pose of this frame (WebXR `XRView.transform.matrix`): OpenGL camera to a right-handed world, column-major. Needed for extended tracking |
 

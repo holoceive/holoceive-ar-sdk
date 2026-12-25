@@ -64,7 +64,7 @@ Namespace `Holoceive.Sdk`, package `com.holoceive.sdk`. For a first scene see [G
 | `byte[] UV`, `int UVRowStride` | The chroma plane, U and V interleaved at half resolution (needed for objects) |
 | `int Width`, `int Height` | Image size in pixels |
 | `float Fx, Fy, Cx, Cy` | Intrinsics in pixels of that image |
-| `long FrameId`, `long TimestampNs` | Your frame number and the timestamp in nanoseconds |
+| `long FrameId`, `long TimestampNs` | Your frame number and the timestamp in nanoseconds. The number goes up by exactly one for every new camera image you pass (1, 2, 3, …); do not pass a timestamp: with one, SDK 1.0.0 does not find an image target and does not hold an object target that is covered or out of view. `HoloceiveARFoundationCamera` in 1.0.0 passes the timestamp itself; the next release corrects this |
 | `int RotationDegrees` | Clockwise rotation that makes the image upright. See [Poses and coordinates](../coordinates.md#rotation) |
 | `float[] CameraToWorld` | Optional device pose: the camera of this image to a right-handed world, OpenGL axes, column-major (`HoloceivePose.CameraToWorld` makes it from the Unity camera pose) |
 

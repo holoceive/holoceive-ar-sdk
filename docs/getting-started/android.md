@@ -106,14 +106,18 @@ private fun startTracking() {
 For every ARCore frame, on the thread that updates the ARCore session (the GL thread), it passes the camera image with its intrinsics and the device pose:
 
 ```java
+    private long frameNumber, lastFrameTime;
+
     private void track(Frame frame) {
+        if (frame.getTimestamp() == lastFrameTime) return;
+        lastFrameTime = frame.getTimestamp();
         CameraIntrinsics k = frame.getCamera().getImageIntrinsics();
         float[] cameraToWorld = new float[16];
         frame.getCamera().getPose().toMatrix(cameraToWorld, 0);
         try (Image image = frame.acquireCameraImage()) {
             int rotation = (sensorOrientation - 90 * getWindowManager().getDefaultDisplay().getRotation() + 360) % 360;
             ar.processFrame(HoloceiveAR.Frame.fromImage(image, k.getFocalLength()[0], k.getFocalLength()[1],
-                    k.getPrincipalPoint()[0], k.getPrincipalPoint()[1], frame.getTimestamp(), rotation, cameraToWorld));
+                    k.getPrincipalPoint()[0], k.getPrincipalPoint()[1], ++frameNumber, rotation, cameraToWorld));
         } catch (NotYetAvailableException e) {
             Log.d("holoceive", "no camera image yet");
         }
@@ -140,7 +144,7 @@ and draws the cube on each placed target with ARCore's camera:
 - Call `ar.close()` when the activity is destroyed.
 - **One way to place image targets when you come from ARCore:** `ar.imageAnchorPose(u)` is the target in ARCore's world with the axes of `AugmentedImage.getCenterPose()` (+X right, +Y the normal toward the viewer, +Z toward the bottom edge), so content made for ARCore keeps its offsets. `holoceive init` prints this form and the [ARCore page](../migrate/arcore.md#code) uses it. `ar.worldPose(u)` (above) keeps the SDK's target axes; for an object it is the frame of the model you uploaded. For an ARCore `Pose` (for example to make an `Anchor`): `float[] p = ar.arCorePose(u)`, then `new Pose(new float[]{p[0], p[1], p[2]}, new float[]{p[3], p[4], p[5], p[6]})`.
 - `Listener.onTargetReady(ready)` comes once per start of a target with its size (`ready.physicalSizeM`).
-- `fromImage` takes a frame id: any number that differs from frame to frame; the example passes ARCore's `frame.getTimestamp()`. The SDK keeps the device pose under that id for `ar.worldPose(u)` and `ar.imageAnchorPose(u)` and returns it as `u.frameId`; `u.timestampNs` is the camera image's own timestamp (`Image.getTimestamp()`).
+- `fromImage` takes a frame id: a number that goes up by exactly one for every new camera image you pass (1, 2, 3, …), as in the example. Do not pass a timestamp: with one, SDK 1.0.0 does not find an image target and does not hold an object target that is covered or out of view. Skip an ARCore frame whose `getTimestamp()` is the same as the last one: it holds the same camera image. The SDK keeps the device pose under that id for `ar.worldPose(u)` and `ar.imageAnchorPose(u)` and returns it as `u.frameId`; `u.timestampNs` is the camera image's own timestamp (`Image.getTimestamp()`).
 - The mark is a view the SDK adds on top of the foreground activity's window, above all of its views; it takes no touches. Keep your own controls out of its corner, or move it with `setMarkCorner`. See [The mark](../licensing.md#mark).
 - A picture that ships in the app works too: `HoloceiveAR.ImageTarget.fromFile("poster", file, 0.30f)` with its printed width in metres. See [On-device Image Targets](../image-targets.md#three-ways).
 
