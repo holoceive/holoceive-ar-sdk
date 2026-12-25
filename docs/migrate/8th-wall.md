@@ -2,7 +2,7 @@
 
 # Coming from 8th Wall
 
-Move a web page with 8th Wall image targets to Holoceive AR SDK: concepts, image-target files, code, differences, our measurements and a checklist.
+Migrate 8th Wall image targets to WebAR with three.js. Check crop regions, convert units and adapt your code for tracking events.
 
 8th Wall's hosted platform stopped taking new projects: according to its own migration FAQ (8thwall.org), platform access ended on 28 February 2026 and hosting is decommissioned after 28 February 2027; its engine framework with image targets is open source. This page is for image-target pages moving to Holoceive AR SDK. 8th Wall names are used only to show where things go.
 

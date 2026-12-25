@@ -2,6 +2,20 @@
 
 # Changelog
 
-Release notes of Holoceive AR SDK.
+Read Holoceive AR SDK release notes for Web, Unity, iOS and Android. Find platform setup guides, sample projects and the release files on GitHub.
 
-Release notes start with the public release of Holoceive AR SDK. Earlier pre-release builds were given to partners for evaluation and are not supported.
+<a id="v1-0-0"></a>
+
+## 1.0.0 · 2026-12-16 (UTC)
+
+The first public release brings `HoloceiveAR` to four platforms. With [3D object tracking](object-targets.md), the server estimates the first pose and the device tracks the object as it moves.
+
+- [Web](getting-started/web.md) exposes the JavaScript API and TypeScript types through `@holoceive/sdk`. The engine loads on initialization.
+- [Unity](getting-started/unity.md) uses `com.holoceive.sdk` with AR Foundation 6.0 or later.
+- [iOS](getting-started/ios.md) uses Swift Package Manager. [Android](getting-started/android.md) uses Maven.
+
+[Download the 1.0.0 release](https://github.com/holoceive/holoceive-ar-sdk/releases/tag/v1.0.0) or [browse sample projects](https://github.com/holoceive/holoceive-ar-sdk/tree/v1.0.0/examples).
+
+For printed artwork, [on-device image tracking](image-targets.md) uses the image and its physical width. The [target tool](target-tool.md) checks the artwork before you use it in an app.
+
+Earlier evaluation builds supplied to partners are unsupported.

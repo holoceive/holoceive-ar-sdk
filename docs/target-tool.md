@@ -2,7 +2,7 @@
 
 # Target tool
 
-Make On-device Image Targets on your computer with the holoceive-target tool: create a target from your artwork and its printed size, score it, and seal it for a licensed app.
+Use holoceive-target to build an image target from artwork and its printed size, check its suitability and seal it for a licensed app.
 
 `holoceive-target` is a command-line tool for your computer. It turns your artwork into an image target, scores it from the picture alone, and seals a set of targets into one file for an app with a commercial licence. It runs on Windows, macOS and Linux with Python 3.9 or later.
 

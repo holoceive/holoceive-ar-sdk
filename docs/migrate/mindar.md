@@ -2,7 +2,7 @@
 
 # Coming from MindAR
 
-Move a web page from MindAR image tracking (three.js or A-Frame) to Holoceive AR SDK: concepts, .mind files and pictures, code, differences, our measurements and a checklist.
+Move a MindAR page to Holoceive WebAR. Match .mind entries to original images, set printed widths and update your three.js anchors.
 
 This page is for pages that use MindAR's image tracking with three.js (`MindARThree`) or A-Frame. Holoceive AR SDK has a small three.js helper that plays the part of `MindARThree`; it has no A-Frame components. MindAR names are used only to show where things go.
 

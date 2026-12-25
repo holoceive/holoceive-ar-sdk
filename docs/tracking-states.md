@@ -2,7 +2,7 @@
 
 # Tracking states
 
-The status of every target (tracked, extended tracked, limited, no pose), statusInfo, held, holdSeconds, the device pose, the events, and how this maps to the SDK you come from.
+Decide when to show, hold or hide AR content. Use tracking status, statusInfo and holdSeconds to handle occlusion and lost targets.
 
 Every result (an *update*) carries the status of one target in one camera frame. The model is the same on Android, iOS, Unity and the Web.
 
