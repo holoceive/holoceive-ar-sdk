@@ -72,6 +72,7 @@ The SDK checks for each feature at run time and picks what the browser supports.
 | Checking the engine files, preparing pictures | `crypto.subtle`, which browsers offer only on HTTPS pages (and localhost) | all of the above |
 | Cloud Object Targets | `DecompressionStream` with `deflate-raw` for the object bundle | Chrome / Edge 103+, Firefox 113+, Safari 16.4+ |
 | Keeping prepared targets between visits | IndexedDB and localStorage; without them the SDK keeps everything in memory for the visit | all of the above |
+| On-device world tracking | Camera and motion sensors, HTTPS, cross-origin isolation and `SharedArrayBuffer` | Supported phones with the multithreaded Web engine. WebXR is optional. |
 | Device pose (extended tracking) | WebXR (`XRView.transform.matrix` as `cameraToWorld`) | browsers with WebXR AR; a plain camera page has none |
 
 `state().engine` says which engine runs; `holoceive doctor --url https://your.site/page` tells which one a served page gets.
