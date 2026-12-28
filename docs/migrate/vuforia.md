@@ -6,6 +6,8 @@ Migrating from Vuforia Engine? Pair XML files with the original images, prepare 
 
 This page is for apps built with Vuforia Engine in Unity, and for native Vuforia apps on Android and iOS: image targets from a device database, and model targets. Vuforia names are used only to show where things go; check their current documentation for details.
 
+Moving a picture library off Vuforia's Cloud Image Recognition, which PTC retires on May 2, 2027: see [Coming from Vuforia Cloud Image Recognition](vuforia-cloud.md).
+
 <a id="concepts"></a>
 
 ## Concepts

@@ -24,7 +24,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.holoceive:holoceive-sdk:1.0.0")
+    implementation("com.holoceive:holoceive-sdk:1.1.0")
 }
 ```
 

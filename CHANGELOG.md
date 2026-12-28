@@ -5,6 +5,13 @@ All notable changes to the Holoceive SDK packages are listed here. Versions foll
 
 ## Unreleased
 
+## 1.1.0
+
+- Track the camera in the browser with `startWorldTracking` and receive a pose for each processed frame.
+- Look up a picture in a cloud collection, then track it on the device.
+- Use a project pass for commercial apps. The SDK checks the app or website and the engine build before accepting a pass.
+- Run web image tracking with the single-thread engine on pages without cross-origin isolation.
+
 ## 1.0.1 - 2026-12-26
 
 - Image targets are found and tracked with any frame id: a counter, a counter that skips numbers, or a timestamp. With

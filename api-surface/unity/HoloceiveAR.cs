@@ -1,4 +1,4 @@
-// Public API of the Holoceive SDK 1.0.1 for Unity (package com.holoceive.sdk), generated from the package's sources:
+// Public API of the Holoceive SDK 1.1.0 for Unity (package com.holoceive.sdk), generated from the package's sources:
 // every public type and member with its signature, default values and doc comments; bodies are stubs (`throw null`).
 // Poses are column-major 4x4 from the target to the OpenCV camera of the frame (+X right, +Y down, +Z forward), in metres.
 // HoloceiveARFoundationCamera is in the assembly Holoceive.AR.ARFoundation (needs AR Foundation); everything else in Holoceive.AR.
@@ -98,6 +98,10 @@ namespace Holoceive.Sdk
         /// again by themselves, re-finds of an object found in this session go on.</summary>
         public event Action<string> SearchStopped;
         public event Action<HoloceiveSearchStopped> ObjectSearchStopped;
+        public event Action<HoloceiveCloudAmbiguous> CloudAmbiguous;
+        public event Action<HoloceiveCloudSearchStopped> CloudSearchStopped;
+        public void StartCloudImageTracking(HoloceiveCloudCollection collection) => throw null;
+        public void StopCloudImageTracking() => throw null;
         public event Action<HoloceiveUpdate> Found;
         public event Action<HoloceiveUpdate> Lost;
         public event Action<HoloceiveTargetReady> TargetReady;
@@ -181,6 +185,31 @@ namespace Holoceive.Sdk
     }
 
     /// <summary>An image-target / object collection of the account, by id ("all": every image target of the account).</summary>
+    public sealed class HoloceiveCloudCollection
+    {
+        public string CollectionId { get; }
+        public static HoloceiveCloudCollection Id(string collectionId) => throw null;
+        private HoloceiveCloudCollection() => throw null;
+    }
+    public readonly struct HoloceiveCloudCandidate
+    {
+        public readonly string TargetId, Name;
+        public HoloceiveCloudCandidate(string targetId, string name) => throw null;
+        public override string ToString() => throw null;
+    }
+    public readonly struct HoloceiveCloudAmbiguous
+    {
+        public readonly string CollectionId;
+        public readonly IReadOnlyList<HoloceiveCloudCandidate> Candidates;
+        public HoloceiveCloudAmbiguous(string collectionId, IReadOnlyList<HoloceiveCloudCandidate> candidates) => throw null;
+        public override string ToString() => throw null;
+    }
+    public readonly struct HoloceiveCloudSearchStopped
+    {
+        public readonly string CollectionId, Reason;
+        public HoloceiveCloudSearchStopped(string collectionId, string reason) => throw null;
+        public override string ToString() => throw null;
+    }
     public sealed class HoloceiveCollection
     {
         public string CollectionId { get; }
@@ -240,6 +269,7 @@ namespace Holoceive.Sdk
         public HoloceiveCorner MarkCorner;
         public long PassExpiresUnix;
         public HoloceiveSearch Search;
+        public HoloceiveSearch CloudSearch;
         public HoloceiveError LastError;
         public bool ImageReady;
         public int ObjectsReady;
@@ -269,6 +299,7 @@ namespace Holoceive.Sdk
             /// without a device pose are never carried.</summary>
             public float HoldSeconds = float.PositiveInfinity;
             public bool GroupPartUpdates;
+            public int CloudKeptTargets = 8;
             public bool ShareDeviceProfile = true;
             public string BundledPass;
             /// <summary>After the object search stopped (no object found for 20 s; <see cref="SearchStopped"/>), resume it by itself once the
@@ -310,7 +341,7 @@ namespace Holoceive.Sdk
     {
         PassRequired, InvalidKey, KeyBlocked, BindingMismatch, UnknownEngineBuild, TopUpNeeded, DailyCapReached,
         ObjectNotFound, ObjectNotReady, ObjectBundleTooLarge, DailyBundleCap, TargetLimit, CollectionNotFound, TargetNotFound, CollectionLimit, Offline, ServiceError, Engine, InvalidArgument,
-        LicenceInvalid, LicenceExpired, LicenceNotYetValid, LicenceAppMismatch, LicenceBuild, LicenceSdkVersion, LicenceRevoked, ObjectNeedsColour, FeatureNotInRelease, SeedTooLate, TooManyObjects
+        LicenceInvalid, LicenceExpired, LicenceNotYetValid, LicenceAppMismatch, LicenceBuild, LicenceSdkVersion, LicenceRevoked, ObjectNeedsColour, ImageTargetsNotInRelease, SeedTooLate, TooManyObjects
     }
 
     public sealed class HoloceiveError : Exception

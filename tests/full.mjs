@@ -8,8 +8,12 @@ import {join} from 'node:path';
 import {checkAll, fetchArcore} from '../tools/check-api.mjs';
 import {stage, verify} from '../tools/release.mjs';
 import {repo} from './lib.mjs';
+import {mkdtempSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 
-const work = join(repo, 'tests', '.work');
+// Use a short, per-run directory so gpg-agent can open its local socket.
+const work = mkdtempSync(join(process.platform === 'darwin' ? '/tmp' : tmpdir(), 'hc-verify-'));
+process.on('exit', () => rmSync(work, {recursive: true, force: true}));
 const step = (label, fn) => { process.stdout.write(`${label} ... `); fn(); console.log('ok'); };
 
 await fetchArcore();

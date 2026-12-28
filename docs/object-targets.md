@@ -15,7 +15,7 @@ Register a textured GLB or OBJ at its real size. The server finds the physical o
 Object tracking needs only a textured 3D model of the object. There is no training step and nothing is added to your app's size, so every supported device can use it, including the browser.
 
 1. You register the object by uploading its 3D model with its real size. Registration takes about a minute.
-2. When your app starts tracking the object, the SDK downloads a small device bundle for it from our service and keeps it on the device. It downloads it again only when the object changes, for example after you correct its size.
+2. When your app starts tracking the object, the SDK downloads a small device bundle for it from our service. On Android, iOS and Unity it keeps the bundle on the device and downloads it again only when the object changes, for example after you correct its size, or after you update the SDK. On the Web it downloads the bundle once per page visit.
 3. While the SDK is searching, it sends one camera frame to our server. The server compares the frame with the registered model and returns where the object is and how it is turned.
 4. The device then keeps tracking the object by itself, with nothing billed; the SDK sends a free periodic re-check while tracking.
 
@@ -86,6 +86,8 @@ With a device pose, an object out of view or lost is held at its last place in t
 <a id="frame"></a>
 
 ## The object's frame
+
+For SDK 1.0.0 and 1.0.1, keep the model origin close to the object when you export it, for example at its centre or base.
 
 An object's pose is in the coordinates of the model you uploaded: its origin and its axes, in metres after the size you gave. Content placed in that frame lands on the object (in Unity as Unity imports the model, X negated; on the Web `space: 'sdk'`, the default for objects). So the origin is wherever the exported model has it:
 

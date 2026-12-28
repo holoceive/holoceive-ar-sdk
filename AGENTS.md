@@ -1,5 +1,4 @@
-<!-- Generated from the website page docs/agents.md by the repository sync. Edit the website, not this file. -->
-
+<!-- Generated from docs/agents.md and docs/errors.md by the repository sync. Edit the website to update the guide. -->
 # Build with an AI agent
 
 Choose a prompt for your project and decide which tasks to give your coding agent.
@@ -33,12 +32,13 @@ Open the project in your coding agent and paste one of these prompts. You can al
 ```text
 Add Holoceive AR SDK to this project.
 Read https://sdk.holoceive.com/llms.txt and https://sdk.holoceive.com/en/docs/object-targets.md. Detect the platform and read https://sdk.holoceive.com/en/docs/getting-started/<web|android|ios|unity>.md for it.
-If SDK packages are unavailable, list the required files and setup steps, then stop before installation.
+If packages are unavailable, list prerequisites and stop before installation.
+For a new web app, start with the matching example in llms.txt.
 Use Cloud Object Targets. Ask for the object ID or a textured model and real dimensions. Anchor a label to the tracked object.
 Ask before uploading files. Hide the label when tracking stops.
 Use the documented placement helper or https://sdk.holoceive.com/en/docs/coordinates.md. Do not write your own matrix or axis conversions.
 Use the intrinsics of the image you actually hand to the SDK.
-Keep keys and IDs in configuration. Do not ship the development key or any test key. Never put an API token in the project.
+Configure keys and IDs separately. Do not ship the development key or any test key. Never put an API token in the project.
 Build and report what you verified.
 Docs wrong or silent? Draft a report (https://sdk.holoceive.com/en/docs/reports.md); send it only if I agree.
 ```
@@ -50,12 +50,13 @@ Docs wrong or silent? Draft a report (https://sdk.holoceive.com/en/docs/reports.
 ```text
 Add Holoceive AR SDK to this project.
 Read https://sdk.holoceive.com/llms.txt and https://sdk.holoceive.com/en/docs/image-targets.md. Detect the platform and read https://sdk.holoceive.com/en/docs/getting-started/<web|android|ios|unity>.md for it.
-If SDK packages are unavailable, list the required files and setup steps, then stop before installation.
+If packages are unavailable, list prerequisites and stop before installation.
+For a new web app, start with the matching example in llms.txt.
 Use On-device Image Targets. Ask for the image and its printed width or its target ID. Anchor a label to the tracked image.
 Ask before uploading files. Hide the label when tracking stops.
 Use the documented placement helper or https://sdk.holoceive.com/en/docs/coordinates.md. Do not write your own matrix or axis conversions.
 Use the intrinsics of the image you actually hand to the SDK.
-Keep keys and IDs in configuration. Do not ship the development key or any test key. Never put an API token in the project.
+Configure keys and IDs separately. Do not ship the development key or any test key. Never put an API token in the project.
 Build and report what you verified.
 Docs wrong or silent? Draft a report (https://sdk.holoceive.com/en/docs/reports.md); send it only if I agree.
 ```
@@ -81,8 +82,8 @@ The npm package `holoceive` needs Node.js 18.17 or newer. Install it with `npm i
 | Command | What it does |
 |---|---|
 | `holoceive create <dir> --platform web\|android\|ios\|unity` | Writes a small working project from the public example of that platform, with a sample picture tracked as an image target (20 cm wide) and the development key (when signed in), and prints the next commands. |
-| `holoceive init [dir]` | Registers the project's app ID and writes the SDK key (and `--target`, `--object`, `--collection` ids) where the samples read them, and prints code to start from. `--platform`, `--app-id` when the project does not show it, `--static page.html` for a site without a bundler, `--dev` to write the development key instead of the production key (production keys bill object finds from the first one). In Unity one registration of an app ID serves the Android and the iOS build with that ID; the output says what it registered. For iOS it also adds the `HoloceiveKey`, `HoloceiveImageTargetId`, `HoloceiveObjectId` and `HoloceiveCollectionId` entries to the app's `Info.plist`. |
-| `holoceive doctor [dir]` | The app IDs and web hosts found in a project and whether they are registered, and integration mistakes in its files: `requireThreads` without the cross-origin isolation headers, a guessed (field of view, 0.9 × width) or unscaled focal length, the ARCore display pose or texture intrinsics, the development key or another app's key in an app config, a build type whose app ID suffix is not registered, image or object tracking of another SDK still in the project (Vuforia, EasyAR, AR Foundation's tracked image or object managers, ARCore Augmented Images, ARKit reference images or objects, MindAR, 8th Wall). Exit code 1 when it finds one; it also lists what it cannot check. It names the app ID or web host of each SDK key in the project (also the key in a page's `<meta name="holoceive-key">`), and notes, for information, a site that serves the SDK itself but loads the engine from our engine host. `--url https://…` also checks a served page (HTTPS, cross-origin isolation); `--register` registers the IDs and writes the key as `init` does. |
+| `holoceive init [dir]` | Registers the project's app ID and writes the SDK key (and `--target`, `--object`, `--collection` ids) where the samples read them, and prints code to start from. `--platform`, `--app-id` when the project does not show it, `--static page.html` for a site without a bundler, `--dev` to write the development key instead of the production key. For Unity release builds, use `--unity-target android` or `--unity-target ios`. Use a separate key per platform even when the IDs match. One Pro project covers both. For iOS it also adds the `HoloceiveKey`, `HoloceiveImageTargetId`, `HoloceiveObjectId` and `HoloceiveCollectionId` entries to the app's `Info.plist`. |
+| `holoceive doctor [dir]` | For Unity pass `--unity-target android` or `--unity-target ios` to check the build key. The app IDs and web hosts found in a project and whether they are registered, and integration mistakes in its files: `requireThreads` without the cross-origin isolation headers, a guessed (field of view, 0.9 × width) or unscaled focal length, the ARCore display pose or texture intrinsics, the development key or another app's key in an app config, a build type whose app ID suffix is not registered, image or object tracking of another SDK still in the project (Vuforia, EasyAR, AR Foundation's tracked image or object managers, ARCore Augmented Images, ARKit reference images or objects, MindAR, 8th Wall). Exit code 1 when it finds one; it also lists what it cannot check. It names the app ID or web host of each SDK key in the project (also the key in a page's `<meta name="holoceive-key">`), and notes, for information, a site that serves the SDK itself but loads the engine from our engine host. `--url https://…` also checks a served page (HTTPS, cross-origin isolation); `--register` registers the IDs and writes the key as `init` does. |
 | `holoceive import <path>` | Image targets from a project made with another AR SDK; see [below](#import). |
 | `holoceive login` | Device login; see above. |
 | `holoceive logout` | Revokes this tool's token and forgets it. |
@@ -104,6 +105,11 @@ The npm package `holoceive` needs Node.js 18.17 or newer. Install it with `npm i
 | `holoceive collections show <id>` | What an app receives for the collection. |
 | `holoceive collections set <id>` | Replaces, adds or removes members (`--targets`, `--objects`, `--add`, `--remove`). |
 | `holoceive collections rm <id>` | Deletes a collection; its targets stay. |
+| `holoceive cloud collections list` | Cloud Image Targets: the cloud collections (also `add <name>`, `show <id>`, `rm <id>`). |
+| `holoceive cloud upload <collection> <folder|zip|files>` | Uploads pictures in batches (`--csv`, `--width-cm`) and prints the per-picture report. |
+| `holoceive cloud pictures <collection>` | The pictures of a cloud collection (`--status`); `holoceive cloud job <id>` shows an upload report. |
+| `holoceive cloud set <picture id>` | Changes a picture (`--name`, `--width-cm`, `--metadata`); `holoceive cloud rm <collection> <ids>` deletes pictures. |
+| `holoceive cloud stats <collection>` | Recognitions per day and the top pictures (`--from`, `--to`, `--top`). |
 | `holoceive objects add <files...>` | Uploads a textured 3D model with its real size (`--unit` or `--longest-side-cm`) and an optional `--name` (default: the file name). Prints what it understood: format, texture, size and the model frame (bounding box in file units and where the origin sits). |
 | `holoceive objects status <id>` | Registration state, real size and the model frame (`--wait` waits until ready or failed). |
 | `holoceive objects resize <id>` | Corrects the real size. |
@@ -167,9 +173,9 @@ Arguments marked `?` are optional; the names are exactly as listed.
 | `whoami` | — | The signed-in account and its balance. |
 | `logout` | — | Revokes the stored token and forgets it. |
 | `create_project` | `dir`, `platform`, `purpose?`, `purpose_text?` | Runs `holoceive create`: a small working project with a sample picture and the development key. |
-| `init_project` | `dir`, `platform?`, `app_id?`, `static_html?`, `object_id?`, `target_id?`, `collection_id?`, `dev?`, `purpose?`, `purpose_text?` | Runs `holoceive init` in a project: registers its app ID and writes the key and ids into its config. |
+| `init_project` | `dir`, `platform?`, `unity_target?`, `app_id?`, `static_html?`, `object_id?`, `target_id?`, `collection_id?`, `dev?`, `purpose?`, `purpose_text?` | Runs `holoceive init` in a project: registers its app ID and writes the key and ids into its config. |
 | `import_targets` | `path`, `dry_run?`, `platform?`, `collection?`, `widths_cm?`, `sizes_files?`, `static_html?`, `app_id?`, `orientations?`, `production?` | Runs `holoceive import` on a project from another AR SDK; a dry run unless `dry_run` is false. |
-| `doctor` | `dir`, `url?`, `register?` | Runs `holoceive doctor` on a project: its app IDs, whether they are registered, and integration mistakes in its files (with `url`, also a served page). |
+| `doctor` | `dir`, `unity_target?`, `url?`, `register?` | Runs `holoceive doctor` on a project: its app IDs, whether they are registered, and integration mistakes in its files (with `url`, also a served page). |
 | `check_image_target` | `file`, `width?`, `unit?` | How suitable a picture is as an image target; nothing is stored. |
 | `add_image_target` | `file`, `width`, `unit`, `name?`, `orientation?`, `collection?` | Registers a picture with its printed width and returns the target id. |
 | `list_image_targets` | — | The registered image targets and the account limits. |
@@ -179,6 +185,15 @@ Arguments marked `?` are optional; the names are exactly as listed.
 | `show_collection` | `collection_id` | The manifest an app receives for a collection. |
 | `save_collection` | `collection_id?`, `name?`, `target_ids?`, `object_ids?`, `add?`, `remove?` | Creates a collection or changes its name and members. |
 | `delete_collection` | `collection_id` | Deletes a collection (ask the person first). |
+| `list_cloud_collections` | — | Cloud Image Targets: the cloud collections and their limits. |
+| `create_cloud_collection` | `name` | Creates a cloud collection; returns its id for the SDK. |
+| `delete_cloud_collection` | `collection_id` | Deletes a cloud collection with its pictures (ask the person first). |
+| `upload_cloud_pictures` | `collection_id`, `sources`, `csv?`, `width_cm?` | Uploads pictures (folder, zip or files, optional CSV list) and returns the per-picture report with look-alike warnings. |
+| `cloud_job` | `job_id` | The per-picture report of an upload. |
+| `list_cloud_pictures` | `collection_id`, `status?`, `after?` | The pictures of a cloud collection. |
+| `update_cloud_picture` | `picture_id`, `name?`, `width_cm?`, `metadata?` | Changes a picture's name, printed width or metadata. |
+| `delete_cloud_pictures` | `collection_id`, `picture_ids` | Deletes pictures (ask the person first). |
+| `cloud_stats` | `collection_id`, `from?`, `to?`, `top?` | Recognitions per day and the most recognised pictures. |
 | `register_object` | `files`, `name?`, `unit?`, `longest_side_cm?` | Uploads a textured 3D model with its real size. |
 | `object_status` | `object_id` | Registration state, real size and check of an object. |
 | `resize_object` | `object_id`, `unit?`, `longest_side_cm?` | Corrects the real size of an object. |
@@ -187,7 +202,7 @@ Arguments marked `?` are optional; the names are exactly as listed.
 | `delete_object` | `object_id` | Deletes an object (ask the person first). |
 | `usage` | `from?`, `to?` | Finds, free re-finds in an object's session, searches without a find and debited finds per day and key, with the finds counted for searches without a find (`notFoundConverted`) and the counter toward the next one (`notFoundPending`, 0 to 9). |
 | `balance` | — | Prepaid finds and today's development finds. |
-| `start_checkout` | `product` | The checkout link for a pack or the licence; only a person pays. |
+| `start_checkout` | `product` | The checkout link for a cloud pack. A person pays and manages Pro in [Projects](https://sdk.holoceive.com/dashboard/projects). |
 | `list_licences` | — | The commercial licences, what each is bound to and the date up to which its SDK versions are included. |
 | `bind_licence` | `licence_id`, `app_id?`, `web_host?`, `test_hosts?`, `android_cert_sha256?`, `ios_team_id?` | Binds a licence to an app ID and/or web host with its pins (ask the person before moving one). |
 | `download_licence` | `licence_id`, `output?` | Saves the signed licence file the app passes to `initialize`. |
@@ -270,7 +285,7 @@ An agent must never do these steps for the person, and must not accept the terms
 
 ## What to do on each error
 
-The codes of [Errors](docs/errors.md#codes) (copied from the website page with the rest of this file).
+See [SDK errors](docs/errors.md#codes) for the full list.
 
 | Code | What it means | What to do |
 |---|---|---|
@@ -303,6 +318,6 @@ The codes of [Errors](docs/errors.md#codes) (copied from the website page with t
 | `INVALID_ARGUMENT` | A call got a wrong argument, for example an id with other characters, a picture that is not PNG or JPEG, a missing printed width or a file that cannot be read. [More](docs/errors.md#sdk-invalid-argument). | Fix the call; the message says which argument. |
 | `TOO_MANY_OBJECTS` | Starting these objects would make the AR instance track more than 8 objects at once, so none of them was started. `startObjectTracking` throws it (Android `HoloceiveError`, iOS `HoloceiveError(.tooManyObjects)`, Unity `HoloceiveErrorCode.TooManyObjects`; on the Web the promise is rejected). When a collection grows past 8 objects while the app runs, it comes through the error channel instead (Android `Listener.onError`, iOS `ar.errors`, Unity `Error`, Web `on('error')`). [More](docs/errors.md#sdk-too-many-objects). | Stop objects you no longer need with `stopObjectTracking` before starting others, or split them into collections of at most 8 objects and start the one the screen needs. |
 | `OBJECT_NEEDS_COLOUR` | The camera frame contains only brightness values. Object tracking continues, but it also uses colour to tell the object from the background. [More](docs/errors.md#sdk-object-needs-colour). | Pass a colour frame. On the web, send `rgba` or supply the matching `uv` plane with `luma`. |
-| `FEATURE_NOT_IN_RELEASE` | The app called a feature that is not in this release of the SDK. The message names the feature. [More](docs/errors.md#sdk-feature-not-in-release). | Use the features of this release: `startImageTracking` for On-device Image Targets, `startObjectTracking` for registered 3D objects. |
+| `IMAGE_TARGETS_NOT_IN_RELEASE` | The installed SDK package does not include the image tracking feature that the app requested. [More](docs/errors.md#sdk-image-targets-not-in-release). | Check which tracking features your package includes. To track a registered 3D object, use `startObjectTracking`. |
 | `SEED_TOO_LATE` | This warning is reported once per run. The SDK discarded a pose because it no longer held the original camera frame. The frame history normally spans about two seconds. Existing tracking does not stop. Android delivers this through `Listener.onError`, iOS through `ar.errors`, Unity through `Error` and Web through `on('warning')`. [More](docs/errors.md#sdk-seed-too-late). | If it recurs, measure the time from capture to upload separately from the network request. On the web, include the time it takes to create the JPEG. On iOS, test object targets on a real iPhone or iPad. |
 | `SEED_NOT_TRACKED` | The server found the object, but the Web SDK could not track it from the original camera frame to the current view. The page receives a warning through `on('warning')`. [More](docs/errors.md#sdk-seed-not-tracked). | Keep the object visible and move the camera slowly. If the app reports that searching has stopped, start a new search when the object is in view. |

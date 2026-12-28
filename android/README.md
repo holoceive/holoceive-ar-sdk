@@ -14,7 +14,7 @@ dependencyResolutionManagement {
 }
 
 // app/build.gradle.kts
-dependencies { implementation("com.holoceive:holoceive-sdk:1.0.1") }
+dependencies { implementation("com.holoceive:holoceive-sdk:1.1.0") }
 ```
 
 The repository has the AAR, its POM and Gradle module metadata, with `.md5`, `.sha1`, `.sha256` and `.sha512`

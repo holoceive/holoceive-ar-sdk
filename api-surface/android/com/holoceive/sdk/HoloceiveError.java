@@ -1,4 +1,4 @@
-// Public API of the Holoceive SDK 1.0.1 for Android (com.holoceive:holoceive-sdk), generated from the AAR's sources:
+// Public API of the Holoceive SDK 1.1.0 for Android (com.holoceive:holoceive-sdk), generated from the AAR's sources:
 // public types and members with their signatures and doc comments; bodies are stubs.
 package com.holoceive.sdk;
 
@@ -31,7 +31,7 @@ public final class HoloceiveError extends Exception {
         LICENCE_SDK_VERSION,
         LICENCE_REVOKED,
         OBJECT_NEEDS_COLOUR,
-        FEATURE_NOT_IN_RELEASE,
+        IMAGE_TARGETS_NOT_IN_RELEASE,
         SEED_TOO_LATE,
         TOO_MANY_OBJECTS;
     }

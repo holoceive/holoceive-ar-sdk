@@ -1,6 +1,8 @@
 // Public API of @holoceive/sdk/three 1.1.0: the package's typings (holoceive_three.d.ts) as published;
-import type { FrameIntrinsics, HoloceiveAR, HoloceiveARFrame, HoloceiveARUpdate, EstimateIntrinsicsOptions } from './holoceive_sdk.js';
-export { estimateIntrinsics } from './holoceive_sdk.js';
+// The local web.js import represents the package root.
+
+import type { FrameIntrinsics, HoloceiveAR, HoloceiveARFrame, HoloceiveARUpdate, EstimateIntrinsicsOptions } from './web.js';
+export { estimateIntrinsics } from './web.js';
 
 export interface ViewSize { width: number; height: number; }
 /** cover: the frame fills the view and is cropped (CSS object-fit: cover); contain: the whole frame is shown. Default cover. */

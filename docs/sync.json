@@ -15,13 +15,7 @@
       "why": "uses pre-release API names that the HoloceiveAR API replaces; include again when the site page is updated"
     }
   ],
-  "drop_sentences": [
-    {
-      "page": "licensing",
-      "text": "; the SDK measures this and reports the share per key, and we may ask for test access to check",
-      "why": "describes how hiding the mark is detected"
-    }
-  ],
+  "drop_sentences": [],
   "internal_error_codes": [
     "internal_auth",
     "webhook_signature",
@@ -29,16 +23,17 @@
     "bad_origin"
   ],
   "release": {
-    "why": "the scopes and values of the website release this repository documents: On-device Image Targets and Cloud Object Targets released, the SDK packages published with this repository's release",
+    "why": "Holoceive SDK 1.1.0 includes cloud image recognition, web world tracking and project passes.",
     "scopes": {
       "image": true,
-      "cloud": false,
+      "cloud": true,
       "soon": false,
       "session": true,
-      "packages": true
+      "packages": true,
+      "world": true
     },
     "sdk": {
-      "version": "1.0.0",
+      "version": "1.1.0",
       "mavenRepository": "https://engine.holoceive.com/maven",
       "mavenCoordinates": "com.holoceive:holoceive-sdk",
       "swiftPackageUrl": "https://github.com/holoceive/holoceive-ar-sdk",
@@ -46,15 +41,8 @@
       "unityRegistry": "https://registry.npmjs.org",
       "unityPackage": "com.holoceive.sdk",
       "engineArchives": "https://engine.holoceive.com/archives",
-      "engineBuild": "holoceive-1.0.0-6"
+      "engineBuild": "holoceive-1.1.0-1"
     }
   },
-  "replace_text": [
-    {
-      "page": "errors",
-      "from": "### `IMAGE_TARGETS_NOT_IN_RELEASE` {#sdk-image-targets-not-in-release}\n\nThe installed SDK package does not include the image tracking feature that the app requested.\n\n- **Likely causes:** the app calls a feature outside the installed package’s scope.\n- **What to do:** Check which tracking features your package includes. To track a registered 3D object, use `startObjectTracking`.",
-      "to": "### `FEATURE_NOT_IN_RELEASE` {#sdk-feature-not-in-release}\n\nThe app called a feature that is not in this release of the SDK. The message names the feature.\n\n- **Likely causes:** the app calls a feature outside the installed package’s scope.\n- **What to do:** Use the features of this release: `startImageTracking` for On-device Image Targets, `startObjectTracking` for registered 3D objects.",
-      "why": "the 1.0.0 packages (on-device-images release scope) report this code as FEATURE_NOT_IN_RELEASE (api-surface, holoceive_sdk.js); the website page names the pre-scope code"
-    }
-  ]
+  "replace_text": []
 }

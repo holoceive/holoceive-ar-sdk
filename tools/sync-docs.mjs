@@ -38,7 +38,7 @@ function sections(body) {
   return parts.map(p => ({anchor: /^## .*\{#([\w-]+)\}/.exec(p)?.[1] ?? null, text: p}));
 }
 
-const MARK = '!?(?:image|cloud|session|packages|soon)';
+const MARK = '!?(?:image|cloud|session|packages|soon|world)';
 const OPEN = new RegExp(`^\\{(${MARK})\\}\\s*$`), CLOSE = new RegExp(`^\\{/(${MARK})\\}\\s*$`), PREFIX = new RegExp(`^(- |\\d+\\. )?\\{(${MARK})\\} (.*)$`);
 export const shown = (scope, cfg = config) => {
   if (!scope) return true;
@@ -134,12 +134,20 @@ export function build(site) {
   loadSite(site);
   const out = new Map();
   const index = [];
+  const additional = new Set();
+  if (config.release.scopes.cloud) {
+    const extra = join(site, 'content', 'docs-cloud', 'en');
+    for (const file of readdirSync(extra, {recursive: true}).map(String).sort()) {
+      if (file.endsWith('.md')) additional.add(file.slice(0, -3).split('\\').join('/'));
+    }
+    manifest.nav.push({label: {en: 'Cloud image recognition'}, pages: [...additional]});
+  }
   for (const group of manifest.nav) {
     const pages = group.pages.filter(p => !config.exclude_pages.includes(p));
     if (!pages.length) continue;
     index.push(`\n## ${group.label.en}\n`);
     for (const slug of pages) {
-      const file = join(content, 'en', slug + '.md');
+      const file = join(additional.has(slug) ? join(site, 'content', 'docs-cloud') : content, 'en', slug + '.md');
       if (!existsSync(file)) continue;
       const raw = readFileSync(file, 'utf8');
       if (!shown(frontMatter(raw).meta.scope)) continue;

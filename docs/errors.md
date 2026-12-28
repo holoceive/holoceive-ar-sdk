@@ -182,6 +182,25 @@ Our service cannot be reached. On the Web, `initialize` also fails with it when 
 - **Likely causes:** no network; a Content-Security-Policy that blocks our hosts; a firewall or proxy.
 - **What to do:** Check the network. The SDK retries by itself; the pass, targets and object bundles it already has keep working. On the Web, check that the page may fetch from the engine host (Content-Security-Policy `connect-src` and `script-src`), then call `initialize` again.
 
+**Exception in SDK 1.0.0 and 1.0.1: a registered image target.** If the first download of an `ImageTarget.registered(id)` fails, the SDK does not ask for it again. The target stays away until the next start, so load the page or start the app again. Collections, objects and targets that are already on the device do not have this problem. The next version asks again by itself.
+
+For a web page that nobody reloads, for example on a kiosk, this code starts one registered target again after a failed download. Put it directly after `initialize`:
+
+```js
+let missed = false;
+ar.on('error', (e) => { if (e.code === 'OFFLINE') missed = true; });
+setInterval(() => {
+  const s = ar.state();
+  if (missed && !s.imageReady && s.draw !== 'watermark') {
+    missed = false;
+    ar.startImageTracking([ImageTarget.registered('YOUR_TARGET_ID')]);
+  }
+}, 5000);
+```
+
+- Keep the check of `draw`. If the target is started again before the SDK has its pass, it is refused, and later starts do not bring it back.
+- The code is made for one registered target: `imageReady` is true as soon as any image target is there.
+
 <a id="sdk-service-error"></a>
 
 ### `SERVICE_ERROR`
@@ -290,14 +309,14 @@ The camera frame contains only brightness values. Object tracking continues, but
 - **Likely causes:** the app passed only the Y plane of a camera frame.
 - **What to do:** Pass a colour frame. On the web, send `rgba` or supply the matching `uv` plane with `luma`.
 
-<a id="sdk-feature-not-in-release"></a>
+<a id="sdk-image-targets-not-in-release"></a>
 
-### `FEATURE_NOT_IN_RELEASE`
+### `IMAGE_TARGETS_NOT_IN_RELEASE`
 
-The app called a feature that is not in this release of the SDK. The message names the feature.
+The installed SDK package does not include the image tracking feature that the app requested.
 
 - **Likely causes:** the app calls a feature outside the installed package’s scope.
-- **What to do:** Use the features of this release: `startImageTracking` for On-device Image Targets, `startObjectTracking` for registered 3D objects.
+- **What to do:** Check which tracking features your package includes. To track a registered 3D object, use `startObjectTracking`.
 
 <a id="sdk-seed-too-late"></a>
 
@@ -669,6 +688,38 @@ The SDK key does not exist or was rotated. (HTTP 404)
 The key belongs to another app id or web host. (HTTP 403)
 
 - **What to do:** This key works only from the app id or web host it was created for. Create a separate key for each app or host.
+
+<a id="api-pro-required"></a>
+
+### pro_required
+
+No active Pro project covers this app. (HTTP 403)
+
+- **What to do:** An active Pro project is required for production cloud usage. Review projects in the dashboard.
+
+<a id="api-project-billing-open"></a>
+
+### project_billing_open
+
+Project billing has not ended. (HTTP 409)
+
+- **What to do:** Open Projects to cancel renewals or check pending payments. Once billing has ended, refresh the status and try again.
+
+<a id="api-pro-consent-required"></a>
+
+### pro_consent_required
+
+Pro terms or price not confirmed. (HTTP 400)
+
+- **What to do:** Review the current price and monthly renewal terms in Projects, then confirm to continue.
+
+<a id="api-project-pending"></a>
+
+### project_pending
+
+A Pro checkout is still pending. (HTTP 409)
+
+- **What to do:** This project or first-month offer already has an open checkout. Return to Projects to check it.
 
 <a id="api-sales-closed"></a>
 

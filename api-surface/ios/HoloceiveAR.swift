@@ -1,4 +1,4 @@
-// Public API of the Holoceive SDK 1.0.1 for iOS (Swift package HoloceiveSDK), generated from the package's sources:
+// Public API of the Holoceive SDK 1.1.0 for iOS (Swift package HoloceiveSDK), generated from the package's sources:
 // public types and members with their signatures and doc comments; bodies are stubs (`fatalError()`).
 // Poses are column-major 4x4 from the target to the OpenCV camera of the frame (+X right, +Y down, +Z forward), in metres.
 import ARKit
@@ -112,7 +112,7 @@ public struct HoloceiveError: Error, CustomStringConvertible {
         case licenceAppMismatch = "LICENCE_APP_MISMATCH", licenceBuild = "LICENCE_BUILD", licenceSdkVersion = "LICENCE_SDK_VERSION"
         case licenceRevoked = "LICENCE_REVOKED"
         case objectNeedsColour = "OBJECT_NEEDS_COLOUR"
-        case featureNotInRelease = "FEATURE_NOT_IN_RELEASE"
+        case imageTargetsNotInRelease = "IMAGE_TARGETS_NOT_IN_RELEASE"
         case seedTooLate = "SEED_TOO_LATE"
         case tooManyObjects = "TOO_MANY_OBJECTS"
     }
@@ -173,6 +173,7 @@ public final class HoloceiveAR: @unchecked Sendable {
         public var holdSeconds: Double = .infinity
         public var resumeOnMotion = false
         public var groupPartUpdates = false
+        public var cloudKeptTargets = 8
         public var shareDeviceProfile = true
         public var bundledPass: String?
         public init() { fatalError() }
@@ -220,6 +221,25 @@ public final class HoloceiveAR: @unchecked Sendable {
         public init(id: String, imageURL: URL, widthMeters: Float) throws { fatalError() }
     }
 
+    public struct CloudCollection: Sendable {
+        public let collectionId: String
+        public static func id(_ collectionId: String) throws -> CloudCollection { fatalError() }
+    }
+    public struct CloudCandidate: Sendable {
+        public let targetId: String
+        public let name: String
+    }
+    public struct CloudAmbiguous: Sendable {
+        public let collectionId: String
+        public let candidates: [CloudCandidate]
+    }
+    public struct CloudSearchStopped: Sendable {
+        public let collectionId: String
+        public let reason: String
+    }
+    public func startCloudImageTracking(collection: CloudCollection) { fatalError() }
+    public func stopCloudImageTracking() { fatalError() }
+
     public struct Collection: Sendable {
         public let collectionId: String
         public static func id(_ collectionId: String) throws -> Collection { fatalError() }
@@ -245,6 +265,7 @@ public final class HoloceiveAR: @unchecked Sendable {
         public let markCorner: Corner
         public let passExpires: Date?
         public let search: Search
+        public internal(set) var cloudSearch: Search = .idle
         public let lastError: HoloceiveError?
         public let imageReady: Bool
         public let objectsReady: Int
@@ -278,6 +299,8 @@ public final class HoloceiveAR: @unchecked Sendable {
     public let states: AsyncStream<State>
     public let errors: AsyncStream<HoloceiveError>
     public let objectProgress: AsyncStream<ObjectProgress>
+    public var onCloudAmbiguous: ((CloudAmbiguous) -> Void)?
+    public var onCloudSearchStopped: ((CloudSearchStopped) -> Void)?
     public var onSearchStopped: ((String) -> Void)?
     public var onObjectSearchStopped: ((SearchStopped) -> Void)?
     public var onTargetReady: ((TargetReady) -> Void)?

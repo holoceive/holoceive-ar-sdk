@@ -51,6 +51,10 @@ Codes that need a person come with a link (`onboarding_url`, `acknowledge_url`):
 | `invalid_user_code` | 400 | That code is not valid or has expired. Check the code shown by your tool, or start a new device login. |
 | `invalid_key` | 404 | This SDK key does not exist or was rotated. Use the current key from GET /api/v1/apps. |
 | `origin_mismatch` | 403 | This key works only from the app id or web host it was created for. Create a separate key for each app or host. |
+| `pro_required` | 403 | An active Pro project is required for production cloud usage. Review projects in the dashboard. |
+| `project_billing_open` | 409 | Open Projects to cancel renewals or check pending payments. Once billing has ended, refresh the status and try again. |
+| `pro_consent_required` | 400 | Review the current price and monthly renewal terms in Projects, then confirm to continue. |
+| `project_pending` | 409 | This project or first-month offer already has an open checkout. Return to Projects to check it. |
 | `sales_closed` | 403 | Purchasing opens soon. Sign-up, keys, the development key, objects and usage already work; try buying again later. |
 | `payment_provider_error` | 502 | The payment provider did not answer. Try again in a minute; you were not charged. |
 | `training_switch_paid_only` | 409 | On free accounts the training use is part of the terms and cannot be switched off. Buy any pack or a licence, then switch it off under Data settings. |
@@ -70,5 +74,13 @@ Codes that need a person come with a link (`onboarding_url`, `acknowledge_url`):
 | `target_limit` | 409 | An account can hold up to 500 image targets and 50 collections. Delete ones you no longer use. |
 | `collection_full` | 409 | A collection can hold up to 50 image targets and 8 objects: that is how many a phone searches at once without slowing the camera. Split the targets into several collections and start the one the app needs. |
 | `check_unavailable` | 503 | The suitability check did not answer. Try again in a minute; nothing was stored. |
+| `cloud_unavailable` | 404 | Cloud Image Targets is not available yet. Nothing was stored. |
+| `cloud_collection_limit` | 409 | An account can hold up to 20 cloud collections (Cloud Image Targets). Delete one you no longer use. |
+| `cloud_collection_full` | 409 | A cloud collection holds up to 50,000 pictures (Cloud Image Targets). Delete pictures you no longer use or start another collection. |
+| `too_many_pictures` | 400 | Send up to 50 pictures per upload request; the command-line tool (holoceive cloud upload) splits a folder, zip file or CSV list for you. |
+| `invalid_metadata` | 400 | The metadata of a cloud picture is a text of up to 1,024 bytes (UTF-8). Shorten it, or keep a key there and look the rest up in your app. |
+| `picture_allowance` | 409 | The account has reached its Cloud Image Targets picture allowance: 100 pictures without a recognition pack, 5,000 with a 1,000 pack, 50,000 with a 10,000 pack, 200,000 with a 100,000 pack (the highest unexpired pack that was not refunded in whole or in part, charged back or withdrawn counts). 200,000 is the most an account can hold. Buy the pack named in the message or delete pictures. Need something not listed here? Write to us. |
+| `cloud_paused` | 409 | This cloud collection is paused because the account has had no recognitions left for 30 days. Buy a recognition pack to resume it; its pictures are kept until the deletion date in the notice e-mail. |
+| `recognition_unavailable` | 503 | The recognition service did not answer. Try again in a minute; pictures that were not accepted are not stored. |
 | `account_deleted` | 410 | This account was deleted. |
 | `server_error` | 500 | Something failed on our side. Try again; if it keeps failing, file a request at POST /api/v1/requests. |

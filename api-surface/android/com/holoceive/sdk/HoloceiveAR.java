@@ -1,4 +1,4 @@
-// Public API of the Holoceive SDK 1.0.1 for Android (com.holoceive:holoceive-sdk), generated from the AAR's sources:
+// Public API of the Holoceive SDK 1.1.0 for Android (com.holoceive:holoceive-sdk), generated from the AAR's sources:
 // public types and members with their signatures and doc comments; bodies are stubs.
 package com.holoceive.sdk;
 
@@ -42,6 +42,7 @@ public final class HoloceiveAR implements AutoCloseable {
         public double holdSeconds = Double.POSITIVE_INFINITY;
         public boolean resumeOnMotion;
         public boolean groupPartUpdates;
+        public int cloudKeptTargets = 8;
         public boolean shareDeviceProfile = true;
         public String bundledPass;
     }
@@ -96,6 +97,28 @@ public final class HoloceiveAR implements AutoCloseable {
         public static ImageTarget fromFile(String id, File image, float widthMeters) throws HoloceiveError { throw new UnsupportedOperationException(); }
     }
 
+    public static final class CloudCollection {
+        public final String collectionId;
+        public static CloudCollection id(String collectionId) throws HoloceiveError { throw new UnsupportedOperationException(); }
+        private CloudCollection() { throw new UnsupportedOperationException(); }
+    }
+    public static final class CloudCandidate {
+        public final String targetId, name;
+        @Override public String toString() { throw new UnsupportedOperationException(); }
+        private CloudCandidate() { throw new UnsupportedOperationException(); }
+    }
+    public static final class CloudAmbiguous {
+        public final String collectionId;
+        public final List<CloudCandidate> candidates;
+        @Override public String toString() { throw new UnsupportedOperationException(); }
+        private CloudAmbiguous() { throw new UnsupportedOperationException(); }
+    }
+    public static final class CloudSearchStopped {
+        public final String collectionId, reason;
+        @Override public String toString() { throw new UnsupportedOperationException(); }
+        private CloudSearchStopped() { throw new UnsupportedOperationException(); }
+    }
+
     public static final class Collection {
         public final String collectionId;
         public static Collection id(String collectionId) throws HoloceiveError { throw new UnsupportedOperationException(); }
@@ -123,6 +146,7 @@ public final class HoloceiveAR implements AutoCloseable {
         public final Corner markCorner;
         public final long passExpiresUnix;
         public final Search search;
+        public final Search cloudSearch;
         public final HoloceiveError lastError;
         public final boolean imageReady;
         public final int objectsReady;
@@ -140,6 +164,8 @@ public final class HoloceiveAR implements AutoCloseable {
         default void onObjectProgress(String objectId, long bytesDone, long bytesTotal) { throw new UnsupportedOperationException(); }
         default void onSearchStopped(String reason) { throw new UnsupportedOperationException(); }
         default void onSearchStopped(SearchStopped stopped) { throw new UnsupportedOperationException(); }
+        default void onCloudAmbiguous(CloudAmbiguous ambiguous) { throw new UnsupportedOperationException(); }
+        default void onCloudSearchStopped(CloudSearchStopped stopped) { throw new UnsupportedOperationException(); }
         default void onTargetReady(TargetReady ready) { throw new UnsupportedOperationException(); }
         default void onFound(Update update) { throw new UnsupportedOperationException(); }
         default void onLost(Update update) { throw new UnsupportedOperationException(); }
@@ -167,6 +193,8 @@ public final class HoloceiveAR implements AutoCloseable {
     public HoloceiveAR setListener(Listener l) { throw new UnsupportedOperationException(); }
     public void startImageTracking(File targets, String... targetIds) throws HoloceiveError { throw new UnsupportedOperationException(); }
     public void startObjectTracking(String... objectIds) throws HoloceiveError { throw new UnsupportedOperationException(); }
+    public void startCloudImageTracking(CloudCollection collection) throws HoloceiveError { throw new UnsupportedOperationException(); }
+    public void stopCloudImageTracking() { throw new UnsupportedOperationException(); }
     public void startImageTracking(Collection collection) throws HoloceiveError { throw new UnsupportedOperationException(); }
     public void startObjectTracking(Collection collection) throws HoloceiveError { throw new UnsupportedOperationException(); }
     public void refreshTargets() { throw new UnsupportedOperationException(); }

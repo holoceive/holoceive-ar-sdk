@@ -1,6 +1,6 @@
 # Holoceive SDK
 
-> Image tracking and 6DoF object tracking for the web, Android, iOS and Unity. Image tracking is free for commercial use without a logo, with a production key and the free image-only licence. Object tracking needs only a textured 3D model: no training; the server finds the first pose from one camera frame and the device keeps tracking. One entry type on every platform: HoloceiveAR (initialize, startImageTracking, startObjectTracking, processFrame, pause, resume, setMarkCorner, state); errors are HoloceiveError with a typed code and a message that says the fix. Version 1.0.1: Cloud Object Targets and On-device Image Targets (install commands in the status table of README.md).
+> SDK 1.1.0 for web, Android, iOS and Unity. Track images and 3D objects, or start web world tracking with motion and camera access. Free is for development with a watermark. Pro covers commercial release for $39 per project per month, with $19 for the first month of the first project. Cloud recognition uses separate prepaid image and object packs.
 
 Packages: npm @holoceive/sdk · Maven com.holoceive:holoceive-sdk (repository https://engine.holoceive.com/maven) · Swift package https://github.com/holoceive/holoceive-ar-sdk (library HoloceiveSDK) · Unity com.holoceive.sdk (npm registry, scope com.holoceive). Command-line tool: npm holoceive. MCP server: npm holoceive-mcp.
 
@@ -31,9 +31,12 @@ Packages: npm @holoceive/sdk · Maven com.holoceive:holoceive-sdk (repository ht
 
 - [Overview](docs/index.md)
 - [Getting started: Web](docs/getting-started/web.md)
-- [Keys, passes and the licence](docs/licensing.md)
+- [Keys, plans and offline access](docs/licensing.md)
 - [Object targets](docs/object-targets.md)
 - [Image targets](docs/image-targets.md)
+- [Cloud Image Targets](docs/cloud-image-targets.md)
+- [Web world tracking](docs/getting-started/web.md#world)
+- [Migrate a Vuforia cloud collection](docs/migrate/vuforia-cloud.md)
 - [Tracking states](docs/tracking-states.md)
 - [Poses and coordinates](docs/coordinates.md)
 - [Performance and supported platforms](docs/performance.md)

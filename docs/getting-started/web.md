@@ -9,7 +9,7 @@ Track an image target, an object and a collection on a web page with HoloceiveAR
 ## Install
 
 ```sh
-npm install @holoceive/sdk@1.0.0
+npm install @holoceive/sdk@1.1.0
 ```
 
 The SDK is the npm package `@holoceive/sdk`. The package holds only the JavaScript API and its TypeScript types, no engine files: `HoloceiveAR.initialize` loads the tracking engine that fits the page from our engine host, `https://engine.holoceive.com`, or from your own server with `engineBase` (see [hosting the engine](../performance.md#self-host)). If the engine cannot be loaded, `initialize` fails with `OFFLINE` and a message that names the address it tried (see [Error codes](../errors.md#codes)). The package also has the three.js helper `@holoceive/sdk/three` (three.js is an optional peer dependency).
@@ -33,6 +33,9 @@ import { HoloceiveAR, ImageTarget, Collection } from '@holoceive/sdk';
 import { createCameraLoop, setProjection, applyPose } from '@holoceive/sdk/three';
 
 const env = import.meta.env;
+const note = document.body.appendChild(document.createElement('p'));
+Object.assign(note.style, { position: 'fixed', inset: '0 0 auto 0', zIndex: '1', margin: '0', padding: '1em', background: '#000c', color: '#fff', font: '16px sans-serif' });
+note.textContent = 'Starting …';
 const ar = await HoloceiveAR.initialize({ key: env.VITE_HOLOCEIVE_KEY });
 ar.on('error', (e) => console.warn(e.code, e.message));
 ar.on('warning', (w) => console.info(w.code, w.message));
@@ -60,15 +63,29 @@ ar.on('tracking', (u) => {
   }
   applyPose(anchor, u, u.kind === 'image' ? { units: 'width' } : {});
 });
-if (env.VITE_HOLOCEIVE_IMAGE_TARGET_ID) await ar.startImageTracking([ImageTarget.registered(env.VITE_HOLOCEIVE_IMAGE_TARGET_ID)]);
-if (env.VITE_HOLOCEIVE_OBJECT_ID) await ar.startObjectTracking([env.VITE_HOLOCEIVE_OBJECT_ID]);
-if (env.VITE_HOLOCEIVE_COLLECTION_ID) await ar.startObjectTracking(Collection.id(env.VITE_HOLOCEIVE_COLLECTION_ID));
+
+const wanted = env.VITE_HOLOCEIVE_IMAGE_TARGET_ID || env.VITE_HOLOCEIVE_OBJECT_ID || env.VITE_HOLOCEIVE_COLLECTION_ID;
+let loaded = '', refused = null;
+const tell = () => {
+  const s = ar.state(), e = refused ?? s.lastError;
+  if (!wanted) note.textContent = 'Nothing to track yet: run holoceive init --target <id> or --object <id>, then start the page again.';
+  else note.textContent = e ? `${e.code || e.name}: ${e.message}` : s.imageReady || s.objectsReady ? '' : `Loading what to track${loaded} …`;
+  note.hidden = !note.textContent;
+};
+const attempt = async (call) => { try { await call(); } catch (e) { refused = e; tell(); } };
+ar.on('state', tell);
+ar.on('progress', (p) => { loaded = p.bytesTotal > 0 ? ` (${Math.round((100 * p.bytesDone) / p.bytesTotal)} %)` : ''; tell(); });
+tell();
 
 const video = document.querySelector('video') ?? document.body.appendChild(Object.assign(document.createElement('video'), { playsInline: true, muted: true }));
 Object.assign(video.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', objectFit: 'cover' });
-createCameraLoop(video, ar, {
+attempt(() => createCameraLoop(video, ar, {
   onFrame: (frame, K) => { setProjection(camera, K, { width: innerWidth, height: innerHeight }); renderer.render(scene, camera); },
-});
+}).ready);
+
+if (env.VITE_HOLOCEIVE_IMAGE_TARGET_ID) attempt(() => ar.startImageTracking([ImageTarget.registered(env.VITE_HOLOCEIVE_IMAGE_TARGET_ID)]));
+if (env.VITE_HOLOCEIVE_OBJECT_ID) attempt(() => ar.startObjectTracking([env.VITE_HOLOCEIVE_OBJECT_ID]));
+if (env.VITE_HOLOCEIVE_COLLECTION_ID) attempt(() => ar.startObjectTracking(Collection.id(env.VITE_HOLOCEIVE_COLLECTION_ID)));
 ```
 
 - `createCameraLoop` opens the back camera, scales the frames to at most 640 pixels on the long side, estimates their intrinsics (`estimateIntrinsics`: fx = fy = 0.77 × the long side) and passes each to `ar.processFrame`. It stops frames and calls `pause()` while the page is hidden. `K` in `onFrame` are the intrinsics of the frame it passed.
@@ -117,12 +134,54 @@ A site without a bundler serves the SDK's files itself and maps the package name
 - `<meta name="holoceive-engine-base">` (or `initialize({ engineBase })`) loads the tracking engine from your own server too; leave it out to load it from our engine host. The folder holds the engine files of this package version; see [hosting the engine](../performance.md#self-host). The value here is relative (`./holoceive-engine/`), so the SDK resolves it against the page's address. A value that starts with `/` is taken from the root of the host: on a page served under a sub-path (`https://example.com/shop/ar/`) `/holoceive-engine/` asks for `https://example.com/holoceive-engine/` and the engine files answer 404. `holoceive doctor` notes a site that serves the SDK itself but still loads the engine from our host.
 - The key service (the pass, registered targets, collections) and the pose service for objects are still ours.
 
+<a id="world"></a>
+
+## World tracking
+
+[Download the cube sample (.zip)](https://sdk.holoceive.com/world-tracking-demo/starter.zip?lang=en). On a phone, open the sample over HTTPS, check a Web key, then allow camera and motion access. World tracking needs a threaded engine. Keep both isolation headers from the sample and check for `SharedArrayBuffer`. Move sideways in front of a textured surface. The cube starts 1 m in front of the camera. The sample does not detect floors. Key verification uses the network. Camera and motion processing runs on the device and uses no recognition credits.
+
+Initialize once and start from a button tap so the browser can ask for permission. In this example, `video` is a muted inline video element, `enable` and `stop` are buttons, and `draw` draws the scene or hides it for a null pose.
+
+```js
+import { HoloceiveAR } from '@holoceive/sdk';
+import { createCameraLoop } from '@holoceive/sdk/three';
+
+const ar = await HoloceiveAR.initialize({ key, shareDeviceProfile: false });
+let loop;
+ar.on('world', u => draw(u.status === 'tracking' ? u.cameraToWorld : null));
+enable.onclick = async () => {
+  enable.disabled = true;
+  try {
+    await ar.startWorldTracking({ motion: 'device' });
+    loop = createCameraLoop(video, ar);
+    await loop.ready;
+  } catch (error) {
+    loop?.stop();
+    ar.stopWorldTracking();
+    enable.disabled = false;
+    console.error(error);
+  }
+};
+stop.onclick = () => {
+  loop?.stop();
+  ar.stopWorldTracking();
+  draw(null);
+  enable.disabled = false;
+};
+```
+
+The `world` event carries a column-major OpenGL `cameraToWorld` matrix while tracking. For `initializing`, `limited` and `lost`, hide content that needs a valid pose. After a loss or restart, place the cube again. When combining with image or object tracking, match `frameId` and `timestampNs`. Without a supplied camera pose, `ar.worldPose(update)` returns null until a matching pose is available. The streams are asynchronous.
+
+If you supply both streams, start with `motion: 'manual'`. Pass `submitMotion` an increasing `timestampNs` on the same clock as the camera frames, `angularVelocity` in rad/s and `specificForce` in m/s². Use camera axes x right, y down, z forward. The optional `up` vector uses these axes too. In device mode, `createCameraLoop` synchronizes motion automatically. For a custom capture loop, use `captureTimeNs` on the page’s monotonic clock if media timestamps have a different origin.
+
+If `PAGE_NOT_ISOLATED` appears, check the [page headers](#requirements) and confirm the browser exposes `SharedArrayBuffer`. If `motion-missing` appears, check gyroscope permission and timing. For native apps, pass camera poses from ARKit, ARCore or AR Foundation.
+
 <a id="requirements"></a>
 
 ## Page requirements
 
 - Serve the page over **HTTPS** (`localhost` is fine while developing): browsers give the camera only to secure pages.
-- No special headers are needed. The SDK picks the engine by itself: on a **cross-origin isolated** page it runs the faster threaded engine, on any other page a single-thread engine with the same API and results. To get the threaded engine, send these two headers with the HTML page:
+- The SDK chooses the threaded engine when the page is **cross-origin isolated** and the browser exposes `SharedArrayBuffer`. Otherwise image and object tracking use one thread. Serve the HTML page with both headers.
 
 ```
 Cross-Origin-Opener-Policy: same-origin
@@ -131,7 +190,7 @@ Cross-Origin-Embedder-Policy: require-corp
 
   Every resource the page loads from another origin (images, scripts, fonts) then needs `Cross-Origin-Resource-Policy: cross-origin` or CORS. `credentialless` instead of `require-corp` also works where the browser supports it.
 - If the page sends a Content-Security-Policy, it must let the page fetch from the engine's address (`https://engine.holoceive.com`, or your `engineBase`) in `connect-src`, and allow `blob:` in `script-src` and `worker-src` (the engine runs from the checked bytes).
-- `ar.state().engine` says which engine runs (`'threaded'` or `'single-thread'`). Pass `requireThreads: true` to `initialize` only if your page must not run without threads: on a page that is not isolated it then fails with `PAGE_NOT_ISOLATED`. See [Performance](../performance.md#web).
+- `ar.state().engine` says which engine runs (`'threaded'` or `'single-thread'`). Pass `requireThreads: true` to `initialize` only if your page must not run without threads: missing isolation or shared memory causes it to fail with `PAGE_NOT_ISOLATED`. See [Performance](../performance.md#web).
 - Cloud Object Targets need Safari 16.4 or later on iPhone and iPad (every iOS browser uses Safari's engine), Chrome or Edge 103 or later, or Firefox 113 or later: the object's files are unpacked with the browser's `DecompressionStream`. The engine itself starts on older browsers too, so check the browser version before you start object tracking.
 - Browsers and what each feature needs: see [Requirements](../requirements.md#web). Install it with npm and build with your usual bundler (Vite, webpack, Next.js). Tracking itself runs in the browser, where the camera is; it cannot run on a server.
 

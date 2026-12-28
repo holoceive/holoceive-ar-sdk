@@ -1,27 +1,28 @@
 # Holoceive SDK
 
-Image tracking and 6DoF object tracking for the **web, Android, iOS and Unity**. Image tracking runs on the device
-and is free for commercial use without a logo, with the [free image-only licence](docs/licensing.md#image-only).
-Object tracking needs only a textured 3D model of the object: no training, nothing added to your app's size, and it
-works on every supported device, including the browser.
+Track an image on a printed card, find a 3D object from its model or place a cube in the room.
+Start with the [examples](examples) for web, Android, iOS and Unity.
+Web world tracking uses the camera and motion sensors on a compatible phone.
 
-Website and dashboard: https://sdk.holoceive.com · Using an AI coding agent? Point it at [AGENTS.md](AGENTS.md).
+[Dashboard](https://sdk.holoceive.com) · [Setup for coding agents](AGENTS.md)
 
 ## Status
 
-Version **1.0.1**. This release has **Cloud Object Targets** (objects registered from a 3D model, found by our
-service) and **On-device Image Targets** (pictures found on the device) on the web, Android, iOS and Unity.
+Version **1.1.0**. Track small sets of pictures on the device. For a larger catalogue, use
+[Cloud Image Targets](docs/cloud-image-targets.md). Use [Cloud Object Targets](docs/object-targets.md)
+for textured 3D models. The [web guide](docs/getting-started/web.md#world) includes an example that
+places content without a printed target.
 
 | Package | Install |
 |---|---|
-| Web, `@holoceive/sdk` | npm: `npm install @holoceive/sdk@1.0.1` |
-| Android, `com.holoceive:holoceive-sdk:1.0.1` | Maven repository `https://engine.holoceive.com/maven` (see [Android](#android)) |
-| iOS, `HoloceiveSDK` | Swift Package Manager: `https://github.com/holoceive/holoceive-ar-sdk`, exact version `1.0.1` |
-| Unity, `com.holoceive.sdk` | npm registry as a scoped registry (see [Unity](#unity)), or Package Manager > + > Add package from tarball with [`com.holoceive.sdk-1.0.1.tgz`](https://github.com/holoceive/holoceive-ar-sdk/releases/download/v1.0.1/com.holoceive.sdk-1.0.1.tgz) |
+| Web, `@holoceive/sdk` | npm: `npm install @holoceive/sdk@1.1.0` |
+| Android, `com.holoceive:holoceive-sdk:1.1.0` | Maven repository `https://engine.holoceive.com/maven` (see [Android](#android)) |
+| iOS, `HoloceiveSDK` | Swift Package Manager: `https://github.com/holoceive/holoceive-ar-sdk`, exact version `1.1.0` |
+| Unity, `com.holoceive.sdk` | npm registry as a scoped registry (see [Unity](#unity)), or Package Manager > + > Add package from tarball with [`com.holoceive.sdk-1.1.0.tgz`](https://github.com/holoceive/holoceive-ar-sdk/releases/download/v1.1.0/com.holoceive.sdk-1.1.0.tgz) |
 | Command-line tool `holoceive`, MCP server `holoceive-mcp` | npm: `npm install -g holoceive`; the MCP server `holoceive-mcp` (see [AGENTS.md](AGENTS.md#cli)) |
 
 The files of the release (the xcframework zip, the npm and Unity tarballs, the web engine files, the target tool) are
-attached to the [GitHub release v1.0.1](https://github.com/holoceive/holoceive-ar-sdk/releases/tag/v1.0.1) with their
+attached to the [GitHub release v1.1.0](https://github.com/holoceive/holoceive-ar-sdk/releases/tag/v1.1.0) with their
 SHA-256 in `RELEASE.json`. Every quick start below is a region of an example that `npm run check:api` compiles against
 the declared API in [`api-surface/`](api-surface) (Swift: a static check here, the compiler on a Mac).
 
@@ -41,7 +42,7 @@ engine. Full page: [`examples/web-script`](examples/web-script/README.md).
 
 <!-- snippet: examples/web-script/index.html#quickstart -->
 ```html check
-<script type="importmap">{"imports": {"@holoceive/sdk": "https://cdn.jsdelivr.net/npm/@holoceive/sdk@1.0.1/holoceive_sdk.js", "@holoceive/sdk/three": "https://cdn.jsdelivr.net/npm/@holoceive/sdk@1.0.1/holoceive_three.js"}}</script>
+<script type="importmap">{"imports": {"@holoceive/sdk": "https://cdn.jsdelivr.net/npm/@holoceive/sdk@1.1.0/holoceive_sdk.js", "@holoceive/sdk/three": "https://cdn.jsdelivr.net/npm/@holoceive/sdk@1.1.0/holoceive_three.js"}}</script>
 <script type="module">
 import { HoloceiveAR, ImageTarget, Collection } from '@holoceive/sdk';
 import { createCameraLoop } from '@holoceive/sdk/three';
@@ -60,7 +61,7 @@ createCameraLoop(document.querySelector('video'), ar);
 ### Web (npm)
 
 ```bash
-npm install @holoceive/sdk@1.0.1
+npm install @holoceive/sdk@1.1.0
 ```
 
 <!-- snippet: examples/web-vite/src/main.js#quickstart -->
@@ -88,7 +89,7 @@ if (env.VITE_HOLOCEIVE_COLLECTION_ID) await ar.startObjectTracking(Collection.id
 // settings.gradle.kts: dependencyResolutionManagement { repositories { google(); mavenCentral()
 //     maven("https://engine.holoceive.com/maven") { content { includeGroup("com.holoceive") } } } }
 // app/build.gradle.kts; frames come from ARCore
-dependencies { implementation("com.holoceive:holoceive-sdk:1.0.1"); implementation("com.google.ar:core:1.57.0") }
+dependencies { implementation("com.holoceive:holoceive-sdk:1.1.0"); implementation("com.google.ar:core:1.57.0") }
 ```
 
 <!-- snippet: examples/android/app/src/main/java/com/example/holoceive/quickstart/ArSampleActivity.java#quickstart -->
@@ -105,7 +106,7 @@ ar.setListener(new HoloceiveAR.Listener() {
 
 ### iOS
 
-Xcode > File > Add Package Dependencies... > `https://github.com/holoceive/holoceive-ar-sdk`, exact version `1.0.1`,
+Xcode > File > Add Package Dependencies... > `https://github.com/holoceive/holoceive-ar-sdk`, exact version `1.1.0`,
 library `HoloceiveSDK`.
 
 <!-- snippet: examples/ios/QuickStart/ArSample.swift#quickstart -->
@@ -123,7 +124,7 @@ if !info("HoloceiveCollectionId").isEmpty { try ar.startObjectTracking(collectio
 ### Unity
 
 In `Packages/manifest.json` add the scoped registry `{"name": "npmjs", "url": "https://registry.npmjs.org",
-"scopes": ["com.holoceive"]}` and the dependency `"com.holoceive.sdk": "1.0.1"` ([full
+"scopes": ["com.holoceive"]}` and the dependency `"com.holoceive.sdk": "1.1.0"` ([full
 manifest](examples/unity/Packages/manifest.json); or install the release tarball, see [`unity/`](unity/README.md)).
 Then:
 
@@ -158,15 +159,17 @@ await ar.startImageTracking([{ id: 'poster', image: poster, widthMeters: 0.3 }])
 
 ## Keys
 
-- Your **development key** is created together with the account. It is for development: it works in any app, on any device and on any web address without registering anything, finds Cloud Object Targets for free up to 100 times a day, and always shows a diagonal “Holoceive AR SDK · development” watermark across the view. Do not use it in an app or site released to the public.
-- A released app or site uses the **production key** of its registered app ID or web host: Cloud Object Targets finds are paid from the first find. On-device Image Targets are free for commercial use without a logo. Use a production key and the free image-only licence. The command-line tool registers your app IDs and writes the key where the samples read it: `holoceive init` in your project folder (see the getting-started page of your platform).
-- **API tokens** (customer API, command-line tool, MCP server) are secrets: never put one in an app, a page or a repository. The SDK key is not a secret.
-
-More: [Keys, passes and the licence](docs/licensing.md).
+- Use a development key to test with the Holoceive watermark.
+- For a commercial release, create a [project](https://sdk.holoceive.com/dashboard/projects), link the app ID or web domain, then use its production key and a Pro subscription. One project can include one iOS app, one Android app and one web domain.
+- Keep account API tokens out of source files, browser bundles and app builds. Run `holoceive init` to set up a project, and read the [pass and offline rules](docs/licensing.md) before shipping.
 
 ## Pricing
 
-All prices in US dollars, tax not included. Prices and billing rules: https://sdk.holoceive.com/pricing
+Pro costs **$39 per project per month**. Your first project's first month costs **$19**.
+On-device image and web world tracking use no cloud credits. For production cloud recognition, add
+an image or object pack to Pro. Unused credits expire after 12 months. Prices exclude taxes.
+
+[Compare plans and packs](https://sdk.holoceive.com/pricing)
 
 ## For AI coding agents
 

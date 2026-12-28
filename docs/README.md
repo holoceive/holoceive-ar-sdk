@@ -21,7 +21,7 @@ Korean: https://sdk.holoceive.com/ko/docs.
 
 ## Guides
 
-- [Keys and the licence](licensing.md)
+- [Keys, plans and offline access](licensing.md)
 - [On-device Image Targets](image-targets.md)
 - [Target tool](target-tool.md)
 - [Cloud Object Targets](object-targets.md)
@@ -55,6 +55,11 @@ Korean: https://sdk.holoceive.com/ko/docs.
 - [What the SDK sends](what-the-sdk-sends.md)
 - [Third-party notices](third-party-notices.md)
 - [Changelog](changelog.md)
+
+## Cloud image recognition
+
+- [Cloud Image Targets](cloud-image-targets.md)
+- [Coming from Vuforia Cloud Image Recognition](migrate/vuforia-cloud.md)
 
 ## Reference
 

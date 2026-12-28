@@ -2,9 +2,9 @@
 
 # On-device Image Targets
 
-Track posters and packaging on the device. Choose artwork, set the printed width and ship AR image tracking free without a logo, even in commercial apps.
+Track posters and packaging on the device. Choose a target image, set its real width, test with Free and publish with Pro.
 
-**On-device Image Targets** recognise and track images offline. Camera frames stay on the device. On-device Image Targets are free for commercial use without a logo. Use a production key and the free image-only licence. The free pass renews online about once a month.
+**On-device Image Targets** recognise and track images offline. Camera frames stay on the device. Use Free to develop and test on-device image tracking. Pro covers commercial release without a watermark. On-device tracking uses no cloud credits. The SDK checks access online.
 
 <a id="good-targets"></a>
 

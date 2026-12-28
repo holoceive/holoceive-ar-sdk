@@ -15,7 +15,7 @@ Add the registry and the package to `Packages/manifest.json`:
 ```json
 {
   "scopedRegistries": [{ "name": "Holoceive", "url": "https://registry.npmjs.org", "scopes": ["com.holoceive"] }],
-  "dependencies": { "com.holoceive.sdk": "1.0.0" }
+  "dependencies": { "com.holoceive.sdk": "1.1.0" }
 }
 ```
 
@@ -26,7 +26,9 @@ Supported versions, devices and what each feature needs: [Requirements](../requi
 
 ## Your key
 
-Run `holoceive init` in the Unity project folder. It registers the project's Android and iOS app IDs, read from `applicationIdentifier` in `ProjectSettings/ProjectSettings.asset`, and writes `Assets/Resources/HoloceiveConfig.json`. A project that has no app ID there yet (for example a copy that was never set up for a platform) needs `--app-id <id>`, or `--dev` for the development key. One registration serves both builds: a key works in any Android or iOS build whose application ID or bundle ID is the registered id. Registering the same id again for the other platform (`holoceive apps add ios <id>`) only makes a second key for the same id; the config holds one key, so keep the one `init` wrote:
+Run `holoceive init . --platform unity --dev` from the Unity project folder for a development key. Before an Android release build, run `holoceive init . --platform unity --unity-target android`. For iOS, use `holoceive init . --platform unity --unity-target ios`. Register a key for each platform even if the app IDs match. Link both to **the same Pro project**.
+
+`init` reads `applicationIdentifier` from `ProjectSettings/ProjectSettings.asset`. If the ID is missing, add `--app-id <id>`. Run the command again when you switch platforms because `Assets/Resources/HoloceiveConfig.json` stores one key at a time.
 
 ```json
 { "key": "…", "imageTargetId": "", "objectId": "", "collectionId": "" }

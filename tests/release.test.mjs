@@ -2,13 +2,17 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {mkdtempSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {test} from 'node:test';
+import {after, test} from 'node:test';
 import {checkInput, engineBuildOf, fillPackageSwift, gradleModule, requiredMavenFiles, stage, verify, indexedVersions, mavenMetadata} from '../tools/release.mjs';
 import {read, repo} from './lib.mjs';
 
-const work = join(repo, 'tests', '.work', 'release');
+// Keep the temporary GnuPG agent socket below the macOS path length limit.
+const scratch = mkdtempSync(join(process.platform === 'darwin' ? '/tmp' : tmpdir(), 'hc-release-'));
+const work = join(scratch, 'release');
+after(() => rmSync(scratch, {recursive: true, force: true}));
 const v = '0.0.0-dummy.2';
 
 test('Package.swift is filled with the version and checksum', () => {
