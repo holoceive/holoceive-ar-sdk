@@ -19,7 +19,7 @@ Migrate 8th Wall image targets to WebAR with three.js. Check crop regions, conve
 | `detail.position`, `rotation`, `scale`, `scaledWidth`, `scaledHeight` | `applyPose(object, u, { units: <metres per old unit> })`: the target's frame with +Z toward the viewer; one 8th Wall unit is the height of the crop 8th Wall tracked, and `holoceive import` prints that number per target |
 | `XR8.Threejs` pipeline module (scene, camera, renderer) | Your three.js renderer and camera, `createCameraLoop` and `setProjection` |
 | `scale: 'absolute'` (metres) | Always metres; `units` converts |
-| World tracking (SLAM) | None on a plain camera page; a device pose comes only from WebXR (`cameraToWorld`) |
+| World tracking (SLAM) | [Web world tracking](../getting-started/web.md#world) estimates camera motion on the device. `startWorldTracking()` requires the threaded engine and sensor input. |
 | Cylinder and conical targets | None: flat pictures only |
 
 <a id="assets"></a>
@@ -66,7 +66,7 @@ createCameraLoop(video, ar, { onFrame: (frame, K) => { setProjection(camera, K, 
 
 - **Development key:** while you build, the development key works in any app and on any device without registering, finds objects for free up to 100 times a day, and always shows a diagonal “Holoceive AR SDK · development” watermark. Never ship it.
 - **First launch:** a fresh install that has never been online tracks nothing in the free state (watermark, `PASS_REQUIRED`) until it fetches its first pass; the SDK renews the pass while online, and it works offline for up to 30 days. Tracking offline from the very first launch needs the commercial licence and a sealed target file. See [What works offline](../licensing.md#offline).
-- **Found and lost with the default hold:** a plain camera page has no device pose, so `lost` comes as soon as the print is no longer seen (after the 0.1 s grace); `initialize({ holdMs })` delays `lost` by that many milliseconds. With WebXR's `cameraToWorld` the default `holdSeconds` has no limit and `lost` would never come: give `holdSeconds` a few seconds there. To log the moment a print disappears, log its first `extendedTracked` update (`u.held` true), or `lost` without `holdMs`. See [Tracking states](../tracking-states.md#hold).
+- **Found and lost with the default hold:** without a camera pose on the frame, `lost` comes as soon as the print is no longer seen (after the 0.1 s grace); `initialize({ holdMs })` delays `lost` by that many milliseconds. With WebXR's `cameraToWorld` the default `holdSeconds` has no limit and `lost` would never come: give `holdSeconds` a few seconds there. To log the moment a print disappears, log its first `extendedTracked` update (`u.held` true), or `lost` without `holdMs`. See [Tracking states](../tracking-states.md#hold).
 - **Units:** one 8th Wall unit is the height of the crop 8th Wall tracked, not of the whole picture: crop height in pixels × printed width ÷ the picture's width in pixels (the `height` and `originalWidth` of the image-target file; for a landscape picture 8th Wall turned, `originalHeight` instead of `originalWidth`). Pass that number as `units`. For a turned picture the crop's up is the print's left edge: put the content in a child group with `rotation.z = Math.PI / 2`; a crop centre off the picture centre moves the child group by that offset. `holoceive import` prints all three per target.
 - **Focal length:** `createCameraLoop` estimates it from the frame (0.77 × the long side). See [Intrinsics](../coordinates.md#intrinsics).
 - **Grace time:** `initialize({ holdMs: 500 })` keeps a lost target's last pose for 0.5 s before `lost`.
@@ -90,7 +90,7 @@ On our rendered test recording (a poster and a landscape label, 30 fps, threaded
 
 ## What there is no equivalent for
 
-World tracking on a plain camera page, cylinder and conical targets, face and sky effects, a crop region inside a picture, and a page that runs with no Holoceive service at all.
+Cylindrical and conical targets, face and sky effects, a crop region inside a picture, and a page that runs with no Holoceive service at all.
 
 <a id="checklist"></a>
 

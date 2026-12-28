@@ -72,7 +72,8 @@ passes every ARKit frame with its intrinsics and the device pose:
         let k = frame.camera.intrinsics, t = Int64(frame.timestamp * 1e9)
         frameNumber += 1
         _ = ar.process(frame: .init(pixelBuffer: frame.capturedImage, fx: k[0][0], fy: k[1][1], cx: k[2][0], cy: k[2][1],
-                                    frameId: frameNumber, timestampNs: t, rotationDegrees: 90, cameraToWorld: frame.camera.transform))
+                                    frameId: frameNumber, timestampNs: t, rotationDegrees: 90,
+                                    cameraToWorld: frame.camera.transform, poseTracked: ARKitCamera.tracksWorld(frame)))
     }
 ```
 
@@ -100,7 +101,7 @@ and places a 5 cm cube on every tracked target in ARKit's world:
 ```
 
 - `ar.worldTransform(u)` is the target in ARKit's world for the frame the update belongs to (the SDK keeps the camera transform of the last 64 frames). The cube is moved 2.5 cm toward the viewer, which is −Z in the target's frame; `ar.imageAnchorTransform(u)` gives the same place in `ARImageAnchor` axes. See [Poses and coordinates](../coordinates.md#world).
-- With `cameraToWorld: frame.camera.transform` a print that leaves the view stays extendedTracked at its place in the world. See [Tracking states](../tracking-states.md#hold).
+- The SDK can hold a hidden print in `.extendedTracked` while ARKit tracks the camera. `poseTracked` is false during initialization or relocalization. See [Tracking states](../tracking-states.md#hold).
 - `initialize` and the `start…` calls throw `HoloceiveError` for a wrong argument; everything that happens later (no network, an unknown object id) arrives in `ar.errors`.
 - `rotationDegrees: 90` is for a portrait app: ARKit's camera image is landscape, and 90 is the clockwise rotation that makes it upright. Use 0 in landscape right, 180 in landscape left and 270 upside down. See [Poses and coordinates](../coordinates.md#rotation).
 - `ar.updates` yields inside `process(frame:)`; the example reads it on the main actor to touch SceneKit. `ar.onSearchStopped` is called when an object search stops after 20 seconds without a find.

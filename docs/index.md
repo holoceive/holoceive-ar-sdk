@@ -2,23 +2,23 @@
 
 # Holoceive AR SDK documentation
 
-Track images and objects in web, iOS, Android and Unity projects. Learn how to use SDK keys, how usage is billed and how to choose a licence.
-
-Holoceive AR SDK reports 3D position and rotation (6DoF) for both **flat images** and **physical objects**.
-
-- **On-device Image Targets** track a poster or card offline. Camera frames stay on the device. Use Free to develop and test on-device image tracking. Pro covers commercial release without a watermark. On-device tracking uses no cloud credits. The free pass renews online about once a month.
-- **Cloud Object Targets** use a server to find an object in a camera frame. The initial lookup requires an internet connection. The device then tracks the object. You pay per find and can register new objects without updating your app.
+Get started with the guides and API references for Web, Android, iOS and Unity.
 
 <a id="products"></a>
 
-## What you can build
+## Choose a tracking mode
 
-| Product line | What it tracks | Price |
+| Feature | What you need | How it works |
 |---|---|---|
-| On-device Image Targets | Printed or displayed images | Free for development · Pro for release |
-| Cloud Object Targets | Real objects you have a textured 3D model of | Free for development (100 finds a day), then prepaid packs of finds |
+| [3D object tracking](object-targets.md) | A textured GLB, or an OBJ with a texture image | Recognize the object in the cloud and track it on the device |
+| [Image tracking](image-targets.md) | A printed or displayed image and its physical width | Recognize and track the image on the device |
+| [World tracking](getting-started/web.md#world) | A phone with a camera and motion sensors | Estimate the camera pose on the web |
 
-Free for development: the development key finds objects for free (100 finds a day) with a 'development' watermark across the view. In production you pay per find from the first one.
+**[Cloud image recognition (Beta)](cloud-image-targets.md)** searches large image collections on the server. Tracking then runs on the device. Cloud image and object recognition share a daily development allowance.
+
+**Image tracking** keeps camera frames on the device. Use Free to develop and test on-device image tracking. Pro covers commercial release without a watermark. On-device tracking uses no cloud credits. The free pass renews online about once a month.
+
+**Cloud object finds** require an internet connection to acquire or reacquire an object. Free for development: the development key finds objects for free (100 finds a day) with a 'development' watermark across the view. In production you pay per find from the first one.
 
 Use Free for development and demos. Pro covers commercial release. See [pricing](https://sdk.holoceive.com/pricing) for the project fee and cloud packs.
 
@@ -28,13 +28,13 @@ Use Free for development and demos. Pro covers commercial release. See [pricing]
 
 Every platform has the same entry type, `HoloceiveAR`, with the same calls:
 
-| Step | Android | iOS (Swift) | Unity (C#) | Web |
+| Step | Web | Android | iOS (Swift) | Unity (C#) |
 |---|---|---|---|---|
-| Start | `HoloceiveAR.initialize(context, key)` | `HoloceiveAR.initialize(key:)` | `HoloceiveAR.Initialize(key)` | `await HoloceiveAR.initialize({key})` |
-| Image targets | `startImageTracking(…)` | `startImageTracking(images:)` | `StartImageTracking(…)` | `startImageTracking([…])` |
-| Objects | `startObjectTracking(id)` | `startObjectTracking(ids:)` | `StartObjectTracking(id)` | `startObjectTracking([id])` |
-| Every camera frame | `processFrame(frame)` | `process(frame:)` | `ProcessFrame(frame)` | `processFrame(frame)` |
-| Results | `Listener.onTracking` | `for await u in ar.updates` | `Tracking` event | `on('tracking', …)` |
+| Start | `await HoloceiveAR.initialize({key})` | `HoloceiveAR.initialize(context, key)` | `HoloceiveAR.initialize(key:)` | `HoloceiveAR.Initialize(key)` |
+| Objects | `startObjectTracking([id])` | `startObjectTracking(id)` | `startObjectTracking(ids:)` | `StartObjectTracking(id)` |
+| Image targets | `startImageTracking([…])` | `startImageTracking(…)` | `startImageTracking(images:)` | `StartImageTracking(…)` |
+| Every camera frame | `processFrame(frame)` | `processFrame(frame)` | `process(frame:)` | `ProcessFrame(frame)` |
+| Results | `on('tracking', …)` | `Listener.onTracking` | `for await u in ar.updates` | `Tracking` event |
 
 Each result says which target, its status (tracked, extended tracked, limited or no pose; see [Tracking states](tracking-states.md)), its pose, a confidence and its physical size. The [getting-started pages](getting-started/android.md) show the whole loop in about ten lines.
 

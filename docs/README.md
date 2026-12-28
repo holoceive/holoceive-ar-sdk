@@ -14,17 +14,17 @@ Korean: https://sdk.holoceive.com/ko/docs.
 
 - [Build with an AI agent](agents.md)
 - [Requirements and supported devices](requirements.md)
-- [Getting started: iOS](getting-started/ios.md)
-- [Getting started: Android](getting-started/android.md)
-- [Getting started: Unity](getting-started/unity.md)
 - [Getting started: Web](getting-started/web.md)
+- [Getting started: Android](getting-started/android.md)
+- [Getting started: iOS](getting-started/ios.md)
+- [Getting started: Unity](getting-started/unity.md)
 
 ## Guides
 
 - [Keys, plans and offline access](licensing.md)
+- [Cloud Object Targets](object-targets.md)
 - [On-device Image Targets](image-targets.md)
 - [Target tool](target-tool.md)
-- [Cloud Object Targets](object-targets.md)
 - [Tracking states](tracking-states.md)
 - [Poses and coordinates](coordinates.md)
 - [Performance](performance.md)
@@ -41,10 +41,10 @@ Korean: https://sdk.holoceive.com/ko/docs.
 
 ## API reference
 
+- [Web API reference](api/web.md)
 - [Android API reference](api/android.md)
 - [iOS API reference](api/ios.md)
 - [Unity API reference](api/unity.md)
-- [Web API reference](api/web.md)
 
 ## Help
 

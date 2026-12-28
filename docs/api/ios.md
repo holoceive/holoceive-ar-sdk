@@ -59,7 +59,7 @@ Module `HoloceiveSDK` (`import HoloceiveSDK`). For a first app see [Getting star
 
 ## Frame
 
-`HoloceiveAR.Frame(pixelBuffer:fx:fy:cx:cy:frameId:timestampNs:rotationDegrees:cameraToWorld:)`:
+`HoloceiveAR.Frame(pixelBuffer:fx:fy:cx:cy:frameId:timestampNs:rotationDegrees:cameraToWorld:poseTracked:)`
 
 | Parameter | Meaning |
 |---|---|
@@ -67,7 +67,8 @@ Module `HoloceiveSDK` (`import HoloceiveSDK`). For a first app see [Getting star
 | `fx, fy, cx, cy: Float` | Intrinsics in pixels of that image (ARKit: `camera.intrinsics`) |
 | `frameId: UInt64`, `timestampNs: Int64` | Your frame number and the timestamp in nanoseconds. The number goes up by exactly one for every new camera image you pass (1, 2, 3, …); do not pass a timestamp: with one, SDK 1.0.0 does not find an image target and does not hold an object target that is covered or out of view |
 | `rotationDegrees: Int = 0` | Clockwise rotation that makes the image upright (portrait: 90). See [Poses and coordinates](../coordinates.md#rotation) |
-| `cameraToWorld: simd_float4x4? = nil` | Optional device pose (ARKit: `camera.transform`); needed for extended tracking and `worldTransform` |
+| `cameraToWorld: simd_float4x4? = nil` | The camera transform for this frame, used by `worldTransform`. Pass `frame.camera.transform` on ARKit. |
+| `poseTracked: Bool = true` | Pass `ARKitCamera.tracksWorld(frame)` on ARKit. When false, the transform still places visible targets but cannot hold hidden ones. |
 
 <a id="targets"></a>
 

@@ -47,6 +47,7 @@ final class ArSample: NSObject, ARSessionDelegate {
         let k = frame.camera.intrinsics, t = Int64(frame.timestamp * 1e9)
         frameNumber += 1
         _ = ar.process(frame: .init(pixelBuffer: frame.capturedImage, fx: k[0][0], fy: k[1][1], cx: k[2][0], cy: k[2][1],
-                                    frameId: frameNumber, timestampNs: t, rotationDegrees: 90, cameraToWorld: frame.camera.transform))
+                                    frameId: frameNumber, timestampNs: t, rotationDegrees: 90,
+                                    cameraToWorld: frame.camera.transform, poseTracked: ARKitCamera.tracksWorld(frame)))
     }
 }

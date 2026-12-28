@@ -30,6 +30,8 @@ public final class ARKitCamera {
     public func setTrackers(_ list: [AnyObject]) { fatalError() }
     public func detach(_ tracker: AnyObject) { fatalError() }
     public func didUpdate(_ frame: ARFrame) { fatalError() }
+    /// Whether this frame has a world pose that can carry a hidden target.
+    public static func tracksWorld(_ frame: ARFrame) -> Bool { fatalError() }
     public func cameraState(timestampNs: Int64) -> (values: [Double], given: UInt32, focusSource: Int32)? { fatalError() }
     public var facts: String? { fatalError() }
 }
@@ -185,9 +187,11 @@ public final class HoloceiveAR: @unchecked Sendable {
         public let frameId: UInt64
         public let timestampNs: Int64
         public let cameraToWorld: simd_float4x4?
+        /// A false value keeps the transform for visible targets and disables pose hold for this frame.
+        public let poseTracked: Bool
         public let rotationDegrees: Int
         public init(pixelBuffer: CVPixelBuffer, fx: Float, fy: Float, cx: Float, cy: Float, frameId: UInt64, timestampNs: Int64,
-                    rotationDegrees: Int = 0, cameraToWorld: simd_float4x4? = nil) { fatalError() }
+                    rotationDegrees: Int = 0, cameraToWorld: simd_float4x4? = nil, poseTracked: Bool = true) { fatalError() }
     }
 
     public struct SeedReport: Sendable {

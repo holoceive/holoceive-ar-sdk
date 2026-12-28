@@ -77,7 +77,8 @@ func session(_ arSession: ARSession, didUpdate frame: ARFrame) {
     let k = frame.camera.intrinsics, t = Int64(frame.timestamp * 1e9)
     frameNumber += 1
     _ = ar.process(frame: .init(pixelBuffer: frame.capturedImage, fx: k[0][0], fy: k[1][1], cx: k[2][0], cy: k[2][1],
-                                frameId: frameNumber, timestampNs: t, rotationDegrees: 90, cameraToWorld: frame.camera.transform))
+                                frameId: frameNumber, timestampNs: t, rotationDegrees: 90,
+                                cameraToWorld: frame.camera.transform, poseTracked: ARKitCamera.tracksWorld(frame)))
 }
 ```
 
@@ -89,11 +90,11 @@ Content made for an `ARImageAnchor` node keeps its local position under a node p
 
 - **Development key:** while you build, the development key works in any app and on any device without registering, finds objects for free up to 100 times a day, and always shows a diagonal “Holoceive AR SDK · development” watermark. Never ship it.
 - **First launch:** a fresh install that has never been online tracks nothing in the free state (watermark, `PASS_REQUIRED`) until it fetches its first pass; the SDK renews the pass while online, and it works offline for up to 30 days. Tracking offline from the very first launch needs the commercial licence and a sealed target file. See [What works offline](../licensing.md#offline).
-- **Found and lost with the default hold:** with ARKit's camera transform the default `holdSeconds` has no limit, so a covered print or one out of view stays `.extendedTracked` at its place and never reaches `.noPose`. `ar.onLost` therefore does not come either (`onFound` and `onLost` follow the [episode rule](../tracking-states.md#events)). Set `Options.holdSeconds` to a few seconds if you need a final loss (`.noPose` after that), and treat the first `.extendedTracked` update (`u.held` true) as the moment the print disappeared. See [Tracking states](../tracking-states.md#hold).
+- **When the print disappears** the SDK can keep it in `.extendedTracked` while ARKit tracks the device. Use `u.held` to hide content immediately. Set `Options.holdSeconds` to limit the time before `.noPose`. See [tracking events](../tracking-states.md#events) and [pose hold](../tracking-states.md#hold).
 - **Reset:** where you ran the session again with `.resetTracking` / `.removeExistingAnchors`, stop and start the SDK's tracking with it. See [Starting over](../tracking-states.md#reset).
 - **Cards in the hand:** register a hand-held card with `--orientation any` (`holoceive import … --orientation card=any`); ARKit had no such setting. See [Orientation](../image-targets.md#orientation).
 - **Objects:** the frame is the registered model's origin and axes, not the scan origin of the `.arobject`. See [The object's frame](../object-targets.md#frame).
-- **Every frame goes through `process(frame:)`**, with the intrinsics of `capturedImage`, the rotation for the interface orientation (portrait 90) and `camera.transform`. See [Poses and coordinates](../coordinates.md#rotation).
+- **Frame input** includes intrinsics, display rotation, and `camera.transform`. Set `poseTracked` to `ARKitCamera.tracksWorld(frame)` so the SDK releases hidden targets while ARKit initializes or relocalizes. See [Poses and coordinates](../coordinates.md#rotation).
 - **Frame id:** pass a number that goes up by exactly one for every new camera image you pass (1, 2, 3, …), not a timestamp: with one, SDK 1.0.0 does not find an image target and does not hold an object target that is covered or out of view.
 - **Hold:** ARKit keeps an image anchor where it was last seen. Here a target out of view stays `.extendedTracked` for as long as frames carry the device pose; `Options.holdSeconds` limits it and `u.held` lets you hide one target and keep another.
 - **Updates arrive inside `process(frame:)`**; read `ar.updates` on the main actor to touch SceneKit.
@@ -116,7 +117,7 @@ Scanned `.arobject` objects, an object found offline on the device, `estimatedSc
 3. For scanned objects, export a textured `.glb` or `.obj` of the object and `holoceive objects add` it.
 4. Add the Swift package `HoloceiveSDK` and the Info.plist entries (see [Getting started](../getting-started/ios.md#key)).
 5. Remove `detectionImages` / `detectionObjects` from the configuration.
-6. Pass every `ARFrame` to `process(frame:)` with intrinsics, rotation and `camera.transform`.
+6. Pass the intrinsics, rotation, `camera.transform` and `poseTracked` to `process(frame:)` for each `ARFrame`.
 7. Place nodes with `ar.imageAnchorTransform(u)` (or `ar.worldTransform(u)`).
 8. Replace `isTracked` checks with `u.status` and `u.held`.
 9. Run `holoceive doctor` in the project.
