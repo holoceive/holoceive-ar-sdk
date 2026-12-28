@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "com.holoceive.sdk": "1.0.1"
+    "com.holoceive.sdk": "1.1.0"
   },
   "scopedRegistries": [
     {

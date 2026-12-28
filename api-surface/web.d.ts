@@ -1,6 +1,4 @@
-// Public API of @holoceive/sdk 1.0.1: the package's typings (holoceive_sdk.d.ts) as published.
-// Poses are column-major 4x4 from the target to the OpenCV camera of the frame (+X right, +Y down, +Z forward), in metres.
-
+// Public API of @holoceive/sdk 1.1.0: the package's typings (holoceive_sdk.d.ts) as published.
 /** Poses are column-major 4x4, metres: an image target's plane (+X right, +Y down, +Z into the picture, origin at its centre) or an
  * object's model frame, to the OpenCV camera of the frame (+X right, +Y down, +Z forward). */
 
@@ -31,11 +29,11 @@ export const ENDPOINTS: { keyService: string; poseService: string; engine: strin
 
 export type HoloceiveErrorCode = 'PASS_REQUIRED' | 'INVALID_KEY' | 'KEY_BLOCKED' | 'BINDING_MISMATCH' | 'UNKNOWN_ENGINE_BUILD' |
   'TOP_UP_NEEDED' | 'DAILY_CAP_REACHED' | 'OBJECT_NOT_FOUND' | 'OBJECT_NOT_READY' | 'OBJECT_BUNDLE_TOO_LARGE' | 'DAILY_BUNDLE_CAP' | 'TARGET_LIMIT' |
-  'COLLECTION_NOT_FOUND' | 'TARGET_NOT_FOUND' | 'COLLECTION_LIMIT' | 'OBJECT_NEEDS_COLOUR' | 'FEATURE_NOT_IN_RELEASE' | 'SEED_TOO_LATE' | 'SEED_NOT_TRACKED' | 'TOO_MANY_OBJECTS' |
+  'COLLECTION_NOT_FOUND' | 'TARGET_NOT_FOUND' | 'COLLECTION_LIMIT' | 'OBJECT_NEEDS_COLOUR' | 'IMAGE_TARGETS_NOT_IN_RELEASE' | 'SEED_TOO_LATE' | 'SEED_NOT_TRACKED' | 'TOO_MANY_OBJECTS' |
   'PAGE_NOT_ISOLATED' | 'OFFLINE' | 'SERVICE_ERROR' | 'ENGINE' | 'INVALID_ARGUMENT' | HoloceiveLicenceErrorCode;
 
 /** Why the licence passed to initialize does not apply (a 'warning' event, once; kept in state().licenceError). The page goes on in the
- * free state (pass and mark) and tracks. LICENCE_BUILD: online, the SDK fetches a licence file for this engine build by itself and
+ * free state (valid pass required) and tracks. LICENCE_BUILD: online, the SDK fetches a licence file for this engine build by itself and
  * switches to it in the same run. */
 export type HoloceiveLicenceErrorCode = 'LICENCE_INVALID' | 'LICENCE_EXPIRED' | 'LICENCE_NOT_YET_VALID' | 'LICENCE_APP_MISMATCH' |
   'LICENCE_BUILD' | 'LICENCE_SDK_VERSION' | 'LICENCE_REVOKED';
@@ -45,12 +43,15 @@ export class HoloceiveError extends Error {
   subject: string | null;
   engineCode: number;
   serviceError: string | null;
+  reason?: string;
 }
 
 export interface HoloceiveTransportRequest {
   method: string; url: string; headers: Record<string, string>; body?: Uint8Array; maxResponseBytes?: number;
   progress?: (bytesDone: number, bytesTotal: number) => void;
   signal?: AbortSignal;
+  /** Reject when no byte of the answer arrives for this long. The SDK's own transport does; a rejected request counts as OFFLINE and is retried. */
+  silenceMs?: number;
 }
 
 export interface HoloceiveTransport {
@@ -67,7 +68,7 @@ export interface HoloceiveAROptions {
   maxObjectBundleBytes?: number;
   /** Fail with PAGE_NOT_ISOLATED instead of running the single-thread engine on a page that is not cross-origin isolated. */
   requireThreads?: boolean;
-  /** URL of a folder you host that holds <engine build>/mt/ and <engine build>/st/ exactly as in the engine files archive of this package
+  /** URL of a folder you host that holds <engine build>/mt/, st/ and basic/ exactly as in the engine files archive of this package
    * version (default: the engine host; or the page's <meta name="holoceive-engine-base" content="...">). Every file is checked against
    * ENDPOINTS.engineFiles. Another origin must answer with Access-Control-Allow-Origin. */
   engineBase?: string;
@@ -85,6 +86,7 @@ export interface HoloceiveAROptions {
   holdSeconds?: number;
   groupPartUpdates?: boolean;
   shareDeviceProfile?: boolean;
+  cloudKeptTargets?: number;
 }
 
 export interface HoloceiveImageTarget {
@@ -93,12 +95,27 @@ export interface HoloceiveImageTarget {
   widthMeters: number;
 }
 
+export interface WorldMotionSample {
+  timestampNs: number;
+  angularVelocity: ArrayLike<number>;
+  specificForce: ArrayLike<number>;
+  up?: ArrayLike<number>;
+}
+
+export interface WorldTrackingUpdate {
+  status: 'initializing' | 'tracking' | 'limited' | 'lost';
+  frameId: number;
+  timestampNs: number;
+  sourceTimestampNs: number | null;
+  cameraToWorld: Float32Array | null;
+}
+
 export interface HoloceiveARFrame {
   rgba?: Uint8Array | Uint8ClampedArray;
   luma?: Uint8Array;
   uv?: Uint8Array;
   width: number; height: number; fx: number; fy: number; cx: number; cy: number;
-  frameId: number; timestampNs: number;
+  frameId: number; timestampNs: number; captureTimeNs?: number;
   rotationDegrees?: 0 | 90 | 180 | 270;
   /** The device pose of this frame when you have one (WebXR: XRView.transform.matrix of the camera's view): OpenGL camera to a
    * right-handed world, column-major. Image targets and objects then stay in the world while out of view (updates with status 'extendedTracked'). */
@@ -132,23 +149,30 @@ export interface HoloceiveARUpdate {
 
 export interface HoloceiveTargetReady { targetId: string; name: string; kind: 'image' | 'object'; physicalSizeM: Float32Array; metadata?: string; }
 export interface HoloceiveSearchStopped { objectId: string; name: string; reason: 'timeout' | 'session_refinds_used' | 'not_found_ceiling'; resetsAt?: string; }
+export interface HoloceiveCloudCandidate { targetId: string; name: string; }
+export interface HoloceiveCloudAmbiguous { collectionId: string; candidates: HoloceiveCloudCandidate[]; }
+export interface HoloceiveCloudSearchStopped { collectionId: string; reason: 'timeout'; }
 
 export interface HoloceiveARState {
   draw: 'licensed' | 'pass' | 'watermark' | 'development';
   markCorner: 'bottom-right' | 'bottom-left' | 'top-left' | 'top-right';
   passExpires: number | null;
   search: 'idle' | 'searching' | 'tracked' | 'paused' | 'stopped';
+  cloudSearch: 'idle' | 'searching' | 'tracked' | 'paused' | 'stopped';
   lastError: HoloceiveError | null;
   imageReady: boolean;
   objectsReady: number;
   /** 'threaded' on a cross-origin isolated page, otherwise 'single-thread'. */
   engine: 'threaded' | 'single-thread';
+  /** Which of the three engines of this build was loaded (its folder on the engine host): 'mt' threads and SIMD, 'st' one thread and SIMD,
+   * 'basic' one thread without SIMD, for Safari before 16.4, Chrome before 95 and Firefox before 100. Name it in a support request. */
+  engineVariant: 'mt' | 'st' | 'basic' | null;
   /** Single-thread engine only: 'half-rate' while carrying objects costs more than a 30 fps frame (every 2nd frame carried, the others extrapolated). */
   quality: 'full' | 'half-rate';
-  /** Set while the single-thread engine runs: the headers that make the page use the threaded engine. */
+  /** Set while the single-thread engine runs: what makes the page use a faster one (headers, or a newer browser). */
   engineHint: string | null;
   imageWorker: boolean;
-  /** null without a licence. applied false: the page runs in the free state (pass and mark). source: 'page' (the file you passed),
+  /** null without a licence. applied false: the page runs in the free state (valid pass required). source: 'page' (the file you passed),
    * 'refreshed' (a file for this engine build fetched from Holoceive in this run) or 'device' (that file, kept on the device). */
   licence: { applied: boolean; source: 'page' | 'device' | 'refreshed' | null } | null;
   intrinsicsSource: 'device-cameras' | 'given' | 'rule-0.77' | null;
@@ -168,8 +192,13 @@ export class Collection {
 export interface RegisteredImageTarget {
   readonly targetId: string;
   readonly widthMeters: number | null;
-  /** The same target printed at another width (metres): poses and physicalSizeM are scaled exactly. */
+  /** The same target printed at another width (metres): tracked with that width, so poses and physicalSizeM are those of the print.
+   *  Starting an added target with another width adds it again: its track ends and it is found anew. */
   width(meters: number): RegisteredImageTarget;
+}
+export class CloudCollection {
+  readonly collectionId: string;
+  static id(collectionId: string): CloudCollection;
 }
 export const ImageTarget: { registered(targetId: string): RegisteredImageTarget; id(targetId: string): RegisteredImageTarget };
 
@@ -199,7 +228,13 @@ export class HoloceiveAR {
    * tracked or limited gets a last 'lost' update with stopped: true. */
   stopImageTracking(ids?: Array<string | RegisteredImageTarget>): Promise<void>;
   stopObjectTracking(ids?: string[]): Promise<void>;
+  startCloudImageTracking(collection: CloudCollection): Promise<void>;
+  stopCloudImageTracking(): Promise<void>;
   processFrame(frame: HoloceiveARFrame): number;
+  startWorldTracking(options?: { motion?: 'device' | 'manual' }): Promise<void>;
+  submitMotion(sample: WorldMotionSample): boolean;
+  stopWorldTracking(): void;
+  on(event: 'world', fn: (u: WorldTrackingUpdate) => void): this;
   worldPose(update: HoloceiveARUpdate, cameraToWorld?: ArrayLike<number>): Float32Array | null;
   on(event: 'tracking', fn: (u: HoloceiveARUpdate) => void): this;
   on(event: 'state', fn: (s: HoloceiveARState) => void): this;
@@ -219,6 +254,8 @@ export class HoloceiveAR {
   /** Once per processed frame that has updates. With the image worker, image targets and objects of one camera frame come in two events. */
   on(event: 'frame', fn: (f: HoloceiveARFrameUpdates) => void): this;
   on(event: 'targetReady', fn: (r: HoloceiveTargetReady) => void): this;
+  on(event: 'cloudAmbiguous', fn: (a: HoloceiveCloudAmbiguous) => void): this;
+  on(event: 'cloudSearchStopped', fn: (e: HoloceiveCloudSearchStopped) => void): this;
   updates(): AsyncIterableIterator<HoloceiveARUpdate>;
   /** Stops object search requests; image tracking goes on for every frame you pass. */
   pause(): void;
