@@ -44,4 +44,8 @@ If storage is not available (a private window that refuses it), the SDK keeps th
 
 ## Limits
 
-Reverse engineering the SDK, calling the server without the SDK, using server results to train other models, building a competing detection or tracking SDK or service, publishing benchmark comparisons without our consent and making a product that copies or closely imitates one of ours are not allowed by the terms. Building AR apps and sites of any kind for your users is not restricted.
+You may compare performance internally when choosing an SDK or developing an app. You may publish reviews and standalone demos, including videos of tracking failures.
+
+To publish numerical comparisons with a competing product, get our prior written consent. Reviews and performance assessments protected by law never need consent, even if they include comparative figures. Check the other product’s terms separately.
+
+You can build AR apps and sites for your users. The terms restrict reverse engineering, direct server calls without the SDK, training or evaluating other models with server poses, using our technology to develop or test a competing detection or tracking SDK or service, and copying or closely imitating our products.
