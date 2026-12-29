@@ -42,7 +42,7 @@ If storage is not available (a private window that refuses it), the SDK keeps th
 
 <a id="limits"></a>
 
-## Limits
+## Performance comparisons and SDK use
 
 You may compare performance internally when choosing an SDK or developing an app. You may publish reviews and standalone demos, including videos of tracking failures.
 
