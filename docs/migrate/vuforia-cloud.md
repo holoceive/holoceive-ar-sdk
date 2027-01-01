@@ -2,7 +2,7 @@
 
 # Coming from Vuforia Cloud Image Recognition
 
-Move a picture library from Vuforia's Cloud Image Recognition to Cloud Image Targets: the retirement date, what has to move, the steps, prices and limits.
+Prepare for the May 2, 2027 end of Vuforia Cloud Image Recognition. Move original images, print widths and metadata, then test your collection.
 
 PTC's end-of-life page for the service says: "PTC is retiring the Vuforia Engine Cloud Image Recognition service effective May 2, 2027." Its cloud databases are deleted after that date. The page announces the end of this cloud service, not of Vuforia Engine itself. Read it yourself: [Cloud Image Recognition End-of-life](https://developer.vuforia.com/library/vuforia-engine/FAQ/cloud-reco-EOL/) (we checked it on 13 December 2026).
 

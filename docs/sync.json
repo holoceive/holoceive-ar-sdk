@@ -23,7 +23,7 @@
     "bad_origin"
   ],
   "release": {
-    "why": "Holoceive SDK 1.1.0 includes cloud image recognition, web world tracking and project passes.",
+    "why": "Holoceive SDK 1.1.1 includes cloud image recognition, web world tracking and project passes.",
     "scopes": {
       "image": true,
       "cloud": true,
@@ -33,7 +33,7 @@
       "world": true
     },
     "sdk": {
-      "version": "1.1.0",
+      "version": "1.1.1",
       "mavenRepository": "https://engine.holoceive.com/maven",
       "mavenCoordinates": "com.holoceive:holoceive-sdk",
       "swiftPackageUrl": "https://github.com/holoceive/holoceive-ar-sdk",
@@ -41,7 +41,7 @@
       "unityRegistry": "https://registry.npmjs.org",
       "unityPackage": "com.holoceive.sdk",
       "engineArchives": "https://engine.holoceive.com/archives",
-      "engineBuild": "holoceive-1.1.0-1"
+      "engineBuild": "holoceive-1.1.1-1"
     }
   },
   "replace_text": []

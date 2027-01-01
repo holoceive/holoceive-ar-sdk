@@ -1,4 +1,4 @@
-// Public API of @holoceive/sdk/three 1.1.0: the package's typings (holoceive_three.d.ts) as published;
+// Public API of @holoceive/sdk/three 1.1.1: the package's typings (holoceive_three.d.ts) as published;
 // The local web.js import represents the package root.
 
 import type { FrameIntrinsics, HoloceiveAR, HoloceiveARFrame, HoloceiveARUpdate, EstimateIntrinsicsOptions } from './web.js';

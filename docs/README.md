@@ -14,7 +14,7 @@ Korean: https://sdk.holoceive.com/ko/docs.
 
 - [Build with an AI agent](agents.md)
 - [Requirements and supported devices](requirements.md)
-- [Getting started: Web](getting-started/web.md)
+- [WebAR with JavaScript and Three.js](getting-started/web.md)
 - [Getting started: Android](getting-started/android.md)
 - [Getting started: iOS](getting-started/ios.md)
 - [Getting started: Unity](getting-started/unity.md)
@@ -24,6 +24,8 @@ Korean: https://sdk.holoceive.com/ko/docs.
 - [Keys, plans and offline access](licensing.md)
 - [Cloud Object Targets](object-targets.md)
 - [On-device Image Targets](image-targets.md)
+- [WebAR for packaging and printed cards](webar-packaging.md)
+- [WebAR world tracking](world-tracking.md)
 - [Target tool](target-tool.md)
 - [Tracking states](tracking-states.md)
 - [Poses and coordinates](coordinates.md)
@@ -36,8 +38,8 @@ Korean: https://sdk.holoceive.com/ko/docs.
 - [Coming from ARKit image anchors](migrate/arkit.md)
 - [Coming from AR Foundation tracked images](migrate/ar-foundation.md)
 - [Coming from EasyAR Sense](migrate/easyar.md)
-- [Coming from MindAR](migrate/mindar.md)
-- [Coming from 8th Wall](migrate/8th-wall.md)
+- [MindAR alternative for Three.js image tracking](migrate/mindar.md)
+- [8th Wall alternative for WebAR image targets](migrate/8th-wall.md)
 
 ## API reference
 

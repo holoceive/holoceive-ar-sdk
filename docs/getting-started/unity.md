@@ -15,7 +15,7 @@ Add the registry and the package to `Packages/manifest.json`:
 ```json
 {
   "scopedRegistries": [{ "name": "Holoceive", "url": "https://registry.npmjs.org", "scopes": ["com.holoceive"] }],
-  "dependencies": { "com.holoceive.sdk": "1.1.0" }
+  "dependencies": { "com.holoceive.sdk": "1.1.1" }
 }
 ```
 

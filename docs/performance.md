@@ -25,7 +25,7 @@ Image tracking runs on the CPU. We have not published device classes; the number
 
 ## Cloud Object Targets
 
-Object tracking does not run a recognition model on the device: the SDK sends one camera frame while searching, our server finds the object's first pose from the 3D model you registered, and the device keeps tracking it. There is no training and nothing is added to your app's size.
+Object tracking does not run a recognition model on the device: the SDK sends one camera frame while searching, our server finds the object's first pose from the 3D model you registered, and the device keeps tracking it. The server prepares reference views when you register the object. You do not have to train a model or bundle it with the app.
 
 - A registered model is ready in about a minute.
 - The SDK downloads a small device bundle for each object. On Android, iOS and Unity it keeps the bundle, and later starts only ask whether the object has changed. On the Web it downloads the bundle once per page visit.
@@ -57,7 +57,7 @@ Frame rates on phone browsers are published once we have measured them on phones
 
 By default `initialize` loads the engine (`.js` and `.wasm` files) from our engine host. To serve it from your own server, for example to avoid a third-party host at run time:
 
-1. Unpack the engine files archive of the package version you use on your server, keeping its folders `<build>/mt/` and `<build>/st/`. The archive of each release is `https://engine.holoceive.com/archives/holoceive-sdk-engine-<build>.zip` (for 1.1.0: `https://engine.holoceive.com/archives/holoceive-sdk-engine-holoceive-1.1.0-1.zip`). `holoceive engine download` in the site's folder downloads the archive of the installed `@holoceive/sdk`, checks that it is that build, unpacks it into `public/holoceive-engine/` (`--to` for another folder) and prints the `engineBase` to set; `--from holoceive-sdk-engine-<build>.zip` unpacks a file you already have.
+1. Unpack the engine files archive of the package version you use on your server, keeping its folders `<build>/mt/` and `<build>/st/`. The archive of each release is `https://engine.holoceive.com/archives/holoceive-sdk-engine-<build>.zip` (for 1.1.1: `https://engine.holoceive.com/archives/holoceive-sdk-engine-holoceive-1.1.1-1.zip`). `holoceive engine download` in the site's folder downloads the archive of the installed `@holoceive/sdk`, checks that it is that build, unpacks it into `public/holoceive-engine/` (`--to` for another folder) and prints the `engineBase` to set; `--from holoceive-sdk-engine-<build>.zip` unpacks a file you already have.
 2. Point the SDK at the folder that holds them (an absolute `https://` address, or a path starting with `/`, `./` or `../`, which the SDK resolves against the page's address; a site served under a sub-path uses `./holoceive-engine/` or the full path): `initialize({ engineBase: 'https://cdn.example.com/holoceive/' })`, or put `<meta name="holoceive-engine-base" content="https://cdn.example.com/holoceive/">` in the page.
 3. If that folder is on another origin, it must answer with `Access-Control-Allow-Origin`. No special MIME type is needed for the `.wasm` file. A Content Security Policy must allow `blob:` in `script-src` and `worker-src`.
 

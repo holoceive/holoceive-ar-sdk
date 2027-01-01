@@ -23,7 +23,7 @@ Moving a picture library off Vuforia's Cloud Image Recognition, which PTC retire
 | `TargetName` | `Name` of the update (the name given in the dashboard) |
 | MultiTarget (parts at fixed offsets) | A target group: `new HoloceiveTargetGroup(id).Part(targetId, x, y, z)`, one update for the whole set. See [Target groups](../image-targets.md#groups) |
 | Changing a target's printed size at run time | `HoloceiveImageTarget.Registered(id).Width(metres)` |
-| Model target (Model Target Generator, CAD or scan, Guide View) | Cloud Object Target from a textured 3D model (`.obj` with its texture, or `.glb`): no training, the first pose comes from our server. See [Cloud Object Targets](../object-targets.md) |
+| Model target (Model Target Generator, CAD or scan, Guide View) | Cloud Object Target from a textured 3D model (`.obj` with its texture, or `.glb`): the server prepares the target and estimates the first pose. See [Cloud Object Targets](../object-targets.md) |
 | Native apps: the pose of an observed target | Android `ar.worldPose(u)`, iOS `ar.worldTransform(u)` with the device pose. See [Poses and coordinates](../coordinates.md#world) |
 
 <a id="assets"></a>

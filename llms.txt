@@ -1,6 +1,6 @@
 # Holoceive SDK
 
-> SDK 1.1.0 for web, Android, iOS and Unity. Track images and 3D objects, or start web world tracking with motion and camera access. Free is for development with a watermark. Pro covers commercial release for $39 per project per month, with $19 for the first month of the first project. Cloud recognition uses separate prepaid image and object packs.
+> SDK 1.1.1 for web, Android, iOS and Unity. Track images and 3D objects, or start web world tracking with motion and camera access. Free is for development with a watermark. Pro covers commercial release for $39 per project per month, with $19 for the first month of the first project. Cloud recognition uses separate prepaid image and object packs.
 
 Packages: npm @holoceive/sdk · Maven com.holoceive:holoceive-sdk (repository https://engine.holoceive.com/maven) · Swift package https://github.com/holoceive/holoceive-ar-sdk (library HoloceiveSDK) · Unity com.holoceive.sdk (npm registry, scope com.holoceive). Command-line tool: npm holoceive. MCP server: npm holoceive-mcp.
 

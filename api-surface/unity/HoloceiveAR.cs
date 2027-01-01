@@ -1,4 +1,4 @@
-// Public API of the Holoceive SDK 1.1.0 for Unity (package com.holoceive.sdk), generated from the package's sources:
+// Public API of the Holoceive SDK 1.1.1 for Unity (package com.holoceive.sdk), generated from the package's sources:
 // every public type and member with its signature, default values and doc comments; bodies are stubs (`throw null`).
 // Poses are column-major 4x4 from the target to the OpenCV camera of the frame (+X right, +Y down, +Z forward), in metres.
 // HoloceiveARFoundationCamera is in the assembly Holoceive.AR.ARFoundation (needs AR Foundation); everything else in Holoceive.AR.

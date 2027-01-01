@@ -2,7 +2,7 @@
 
 # Requirements and supported devices
 
-Minimum OS and engine versions, CPU architectures, build tools, what each feature additionally needs, what we tested on, and what we have not measured.
+Check supported browsers, Android and iOS versions, Unity build settings, camera access and WebAssembly requirements before integrating the SDK.
 
 The values on this page come from the SDK's package manifests and build scripts. Browser versions are derived from the web features the SDK uses (by feature support, not individually tested) unless the [Tested on](#tested) list names them.
 

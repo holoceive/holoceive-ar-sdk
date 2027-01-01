@@ -2,7 +2,7 @@
 
 # Cloud Image Targets
 
-Register up to 50,000 pictures in a cloud collection; the SDK asks our recognition service which one is in the camera view and then tracks it on the device.
+Test cloud image recognition with your prints. Register up to 50,000 images per collection, upload a CSV and track matches on the device.
 
 **Cloud Image Targets** are for picture libraries that are too large to load into an app: cards, catalogues, book pages, packaging series. You register up to 50,000 pictures in a **cloud collection**. While no picture of the collection is being tracked, the SDK sends a camera frame now and then to our recognition service, which answers which picture is in view. From then on the device tracks that picture like any [image target](image-targets.md): offline, with the same tracking states, hold and grace.
 

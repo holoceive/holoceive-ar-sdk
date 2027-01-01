@@ -16,11 +16,11 @@ You do not need it to start: the app can pass pictures with their printed widths
 
 ## Install
 
-1. Download [holoceive_target-1.1.0-py3-none-any.whl](https://sdk.holoceive.com/downloads/holoceive-target/holoceive_target-1.1.0-py3-none-any.whl). SHA-256: `8287d6c73a3edd21f6a15f375893fbfe39a0100e96b085144cfe982162739444`
+1. Download [holoceive_target-1.1.1-py3-none-any.whl](https://sdk.holoceive.com/downloads/holoceive-target/holoceive_target-1.1.1-py3-none-any.whl). SHA-256: `7712cf97b6af6588c921da6abde1871ad160ab7406b549332a483663fcd81ffd`
 2. Install it in the folder you downloaded it to. It also installs NumPy and Pillow:
 
 ```sh
-python3 -m pip install holoceive_target-1.1.0-py3-none-any.whl
+python3 -m pip install holoceive_target-1.1.1-py3-none-any.whl
 holoceive-target --version
 ```
 

@@ -27,7 +27,7 @@ Use Free to develop and test on-device image tracking. Pro covers commercial rel
 
 ## Free and Pro
 
-Free covers development, testing and demos with a watermark. When sales open, a person can subscribe in [Projects](https://sdk.holoceive.com/dashboard/projects) to publish with a Pro-compatible build. Pro renews at **$39 per project per month**. The first month of your first project costs **$19**. Additional projects start at $39. Prices exclude tax. See [pricing](https://sdk.holoceive.com/pricing).
+Free covers development, testing and demos with a watermark. The account owner can subscribe in [Projects](https://sdk.holoceive.com/dashboard/projects) to publish with a Pro-compatible build. Pro renews at **$39 per project per month**. The first month of your first project costs **$19**. Additional projects start at $39. Prices exclude tax. See [pricing](https://sdk.holoceive.com/pricing).
 
 - The SDK obtains a pass online. On a compatible Pro build it is valid for up to 24 hours and never past the end of the paid period. Renewal starts halfway through its lifetime. After cancellation, the current paid period remains available. Use Projects to manage or cancel before the next renewal.
 - Until it has one, `state()` reports the draw state `watermark` and the error `PASS_REQUIRED`, whose message names the reason: no pass yet, the pass expired, or it was issued for another app ID or web host. With the watermark nothing is tracked. See [Error codes](errors.md).

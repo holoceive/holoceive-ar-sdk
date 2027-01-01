@@ -5,6 +5,12 @@ All notable changes to the Holoceive SDK packages are listed here. Versions foll
 
 ## Unreleased
 
+## 1.1.1
+
+- Reset frame state when switching cameras so late recognition results cannot attach to the new feed.
+- Fix image target recovery after interruptions and object tracking when the model origin is far from the object.
+- Reduce work during image resizing and model setup. Improve cancellation of downloads on iOS.
+
 ## 1.1.0
 
 - Track the camera in the browser with `startWorldTracking` and receive a pose for each processed frame.

@@ -8,21 +8,21 @@ Web world tracking uses the camera and motion sensors on a compatible phone.
 
 ## Status
 
-Version **1.1.0**. Track small sets of pictures on the device. For a larger catalogue, use
+Version **1.1.1**. Track small sets of pictures on the device. For a larger catalogue, use
 [Cloud Image Targets](docs/cloud-image-targets.md). Use [Cloud Object Targets](docs/object-targets.md)
 for textured 3D models. The [web guide](docs/getting-started/web.md#world) includes an example that
 places content without a printed target.
 
 | Package | Install |
 |---|---|
-| Web, `@holoceive/sdk` | npm: `npm install @holoceive/sdk@1.1.0` |
-| Android, `com.holoceive:holoceive-sdk:1.1.0` | Maven repository `https://engine.holoceive.com/maven` (see [Android](#android)) |
-| iOS, `HoloceiveSDK` | Swift Package Manager: `https://github.com/holoceive/holoceive-ar-sdk`, exact version `1.1.0` |
-| Unity, `com.holoceive.sdk` | npm registry as a scoped registry (see [Unity](#unity)), or Package Manager > + > Add package from tarball with [`com.holoceive.sdk-1.1.0.tgz`](https://github.com/holoceive/holoceive-ar-sdk/releases/download/v1.1.0/com.holoceive.sdk-1.1.0.tgz) |
+| Web, `@holoceive/sdk` | npm: `npm install @holoceive/sdk@1.1.1` |
+| Android, `com.holoceive:holoceive-sdk:1.1.1` | Maven repository `https://engine.holoceive.com/maven` (see [Android](#android)) |
+| iOS, `HoloceiveSDK` | Swift Package Manager: `https://github.com/holoceive/holoceive-ar-sdk`, exact version `1.1.1` |
+| Unity, `com.holoceive.sdk` | npm registry as a scoped registry (see [Unity](#unity)), or Package Manager > + > Add package from tarball with [`com.holoceive.sdk-1.1.1.tgz`](https://github.com/holoceive/holoceive-ar-sdk/releases/download/v1.1.1/com.holoceive.sdk-1.1.1.tgz) |
 | Command-line tool `holoceive`, MCP server `holoceive-mcp` | npm: `npm install -g holoceive`; the MCP server `holoceive-mcp` (see [AGENTS.md](AGENTS.md#cli)) |
 
 The files of the release (the xcframework zip, the npm and Unity tarballs, the web engine files, the target tool) are
-attached to the [GitHub release v1.1.0](https://github.com/holoceive/holoceive-ar-sdk/releases/tag/v1.1.0) with their
+attached to the [GitHub release v1.1.1](https://github.com/holoceive/holoceive-ar-sdk/releases/tag/v1.1.1) with their
 SHA-256 in `RELEASE.json`. Every quick start below is a region of an example that `npm run check:api` compiles against
 the declared API in [`api-surface/`](api-surface) (Swift: a static check here, the compiler on a Mac).
 
@@ -42,7 +42,7 @@ engine. Full page: [`examples/web-script`](examples/web-script/README.md).
 
 <!-- snippet: examples/web-script/index.html#quickstart -->
 ```html check
-<script type="importmap">{"imports": {"@holoceive/sdk": "https://cdn.jsdelivr.net/npm/@holoceive/sdk@1.1.0/holoceive_sdk.js", "@holoceive/sdk/three": "https://cdn.jsdelivr.net/npm/@holoceive/sdk@1.1.0/holoceive_three.js"}}</script>
+<script type="importmap">{"imports": {"@holoceive/sdk": "https://cdn.jsdelivr.net/npm/@holoceive/sdk@1.1.1/holoceive_sdk.js", "@holoceive/sdk/three": "https://cdn.jsdelivr.net/npm/@holoceive/sdk@1.1.1/holoceive_three.js"}}</script>
 <script type="module">
 import { HoloceiveAR, ImageTarget, Collection } from '@holoceive/sdk';
 import { createCameraLoop } from '@holoceive/sdk/three';
@@ -61,7 +61,7 @@ createCameraLoop(document.querySelector('video'), ar);
 ### Web (npm)
 
 ```bash
-npm install @holoceive/sdk@1.1.0
+npm install @holoceive/sdk@1.1.1
 ```
 
 <!-- snippet: examples/web-vite/src/main.js#quickstart -->
@@ -89,7 +89,7 @@ if (env.VITE_HOLOCEIVE_COLLECTION_ID) await ar.startObjectTracking(Collection.id
 // settings.gradle.kts: dependencyResolutionManagement { repositories { google(); mavenCentral()
 //     maven("https://engine.holoceive.com/maven") { content { includeGroup("com.holoceive") } } } }
 // app/build.gradle.kts; frames come from ARCore
-dependencies { implementation("com.holoceive:holoceive-sdk:1.1.0"); implementation("com.google.ar:core:1.57.0") }
+dependencies { implementation("com.holoceive:holoceive-sdk:1.1.1"); implementation("com.google.ar:core:1.57.0") }
 ```
 
 <!-- snippet: examples/android/app/src/main/java/com/example/holoceive/quickstart/ArSampleActivity.java#quickstart -->
@@ -106,7 +106,7 @@ ar.setListener(new HoloceiveAR.Listener() {
 
 ### iOS
 
-Xcode > File > Add Package Dependencies... > `https://github.com/holoceive/holoceive-ar-sdk`, exact version `1.1.0`,
+Xcode > File > Add Package Dependencies... > `https://github.com/holoceive/holoceive-ar-sdk`, exact version `1.1.1`,
 library `HoloceiveSDK`.
 
 <!-- snippet: examples/ios/QuickStart/ArSample.swift#quickstart -->
@@ -124,7 +124,7 @@ if !info("HoloceiveCollectionId").isEmpty { try ar.startObjectTracking(collectio
 ### Unity
 
 In `Packages/manifest.json` add the scoped registry `{"name": "npmjs", "url": "https://registry.npmjs.org",
-"scopes": ["com.holoceive"]}` and the dependency `"com.holoceive.sdk": "1.1.0"` ([full
+"scopes": ["com.holoceive"]}` and the dependency `"com.holoceive.sdk": "1.1.1"` ([full
 manifest](examples/unity/Packages/manifest.json); or install the release tarball, see [`unity/`](unity/README.md)).
 Then:
 

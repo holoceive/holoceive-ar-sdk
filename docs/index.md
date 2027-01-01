@@ -12,7 +12,7 @@ Get started with the guides and API references for Web, Android, iOS and Unity.
 |---|---|---|
 | [3D object tracking](object-targets.md) | A textured GLB, or an OBJ with a texture image | Recognize the object in the cloud and track it on the device |
 | [Image tracking](image-targets.md) | A printed or displayed image and its physical width | Recognize and track the image on the device |
-| [World tracking](getting-started/web.md#world) | A phone with a camera and motion sensors | Estimate the camera pose on the web |
+| [World tracking](world-tracking.md) | A phone with a camera and motion sensors | Estimate the camera pose on the web |
 
 **[Cloud image recognition (Beta)](cloud-image-targets.md)** searches large image collections on the server. Tracking then runs on the device. Cloud image and object recognition share a daily development allowance.
 
@@ -71,6 +71,6 @@ The development key shows a watermark. For commercial use, register your app and
 ## Targets
 
 - **Image targets:** give the SDK a picture with its printed width, a registered target id, or a collection id that you can change without an app release. See [On-device Image Targets](image-targets.md).
-- **Objects:** register an object by uploading a textured 3D model (.obj with its texture, or .glb) with its real size in the dashboard or with `POST /api/v1/objects`. No training step. See [Cloud Object Targets](object-targets.md).
+- **Objects:** register an object by uploading a textured 3D model (.obj with its texture, or .glb) with its real size in the dashboard or with `POST /api/v1/objects`. You do not have to train a model yourself. See [Cloud Object Targets](object-targets.md).
 
 When something goes wrong, every platform reports the same [error codes](errors.md), each with a message that says what to do.

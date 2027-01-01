@@ -2,7 +2,7 @@
 
 # Build with an AI agent
 
-Choose a prompt for your project and decide which tasks to give your coding agent.
+Set up the Holoceive CLI and MCP server for an AI coding agent. Copy a prompt, choose an AR example and review the steps that need your approval.
 
 Choose a tracking target on the home page and copy the matching prompt. Your agent inspects the project files to find the right platform guide. You approve sign-in, accept the terms and make any payments yourself.
 

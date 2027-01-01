@@ -10,13 +10,13 @@ Track an image target, an object and a collection in an iOS app with HoloceiveAR
 
 The SDK is the Swift package product `HoloceiveSDK` (iOS 15 or later, arm64).
 
-Add the package in Xcode (File → Add Package Dependencies, the URL `https://github.com/holoceive/holoceive-ar-sdk`, exact version 1.1.0) or in XcodeGen's `project.yml`:
+Add the package in Xcode (File → Add Package Dependencies, the URL `https://github.com/holoceive/holoceive-ar-sdk`, exact version 1.1.1) or in XcodeGen's `project.yml`:
 
 ```yaml
 packages:
   HoloceiveSDK:
     url: https://github.com/holoceive/holoceive-ar-sdk
-    exactVersion: 1.1.0
+    exactVersion: 1.1.1
 targets:
   YourApp:
     dependencies:

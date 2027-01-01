@@ -12,7 +12,7 @@ Register a textured GLB or OBJ at its real size. The server finds the physical o
 
 **Before you start: you need a textured model.** Registration needs a 3D model that carries the real object's colour texture (an OBJ with its texture image, or a GLB with the texture embedded), because tracking works on the object's colours. An untextured CAD model, such as the CAD a Vuforia Model Target is generated from, is refused (`invalid_model`: the texture image is missing). Get a textured model first: a photogrammetry or 3D scan of the real object, or the CAD with a texture that matches the real object's printing and colours.
 
-Object tracking needs only a textured 3D model of the object. There is no training step and nothing is added to your app's size, so every supported device can use it, including the browser.
+The server prepares reference views from the textured 3D model. You do not have to train a model yourself or bundle it with the app. See [what the SDK sends](what-the-sdk-sends.md) for the camera data used during search and rechecks.
 
 1. You register the object by uploading its 3D model with its real size. Registration takes about a minute.
 2. When your app starts tracking the object, the SDK downloads a small device bundle for it from our service. On Android, iOS and Unity it keeps the bundle on the device and downloads it again only when the object changes, for example after you correct its size, or after you update the SDK. On the Web it downloads the bundle once per page visit.

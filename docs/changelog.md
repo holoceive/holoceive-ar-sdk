@@ -4,6 +4,25 @@
 
 Read Holoceive AR SDK release notes for Web, Unity, iOS and Android. Find platform setup guides, sample projects and the release files on GitHub.
 
+<a id="v1-1-1"></a>
+
+## 1.1.1
+
+- Switching cameras clears stale tracking state and late recognition results.
+- Image targets recover more reliably after an interruption. Object tracking handles models with an origin far from the object.
+- Web image resizing and model setup take less work. iOS downloads respond to cancellation between chunks.
+
+<a id="v1-1-0"></a>
+
+## 1.1.0 · 2026-12-30 (UTC)
+
+- [WebAR world tracking](world-tracking.md) uses the phone camera and motion sensors. The cube example shows how to place content and handle tracking loss.
+- [Cloud Image Targets](cloud-image-targets.md) can now identify a picture in a cloud collection for on-device tracking. This feature is in beta.
+- [Pro project passes](licensing.md) check the app or web host and the engine build before activating commercial use.
+- Web image tracking can use a single thread on pages without cross-origin isolation.
+
+[Download the 1.1.0 release](https://github.com/holoceive/holoceive-ar-sdk/releases/tag/v1.1.0) · [Browse the 1.1.0 examples](https://github.com/holoceive/holoceive-ar-sdk/tree/v1.1.0/examples)
+
 <a id="v1-0-1"></a>
 
 ## 1.0.1 · 2026-12-26 (UTC)
