@@ -1,0 +1,43 @@
+name: Publish npm packages
+run-name: npm ${{ inputs.request }}
+on:
+  workflow_dispatch:
+    inputs:
+      request:
+        description: Unique release request
+        required: true
+        type: string
+      manifest:
+        description: Approved commit, versions, expiry and SHA-256 checksums
+        required: true
+        type: string
+permissions: {}
+concurrency:
+  group: sdk-npm-production
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'holoceive/holoceive-ar-sdk' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    environment: npm-production
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check release operator
+        env:
+          RELEASE_OPERATOR: ${{ vars.NPM_RELEASE_ACTOR_ID }}
+        run: test -n "$RELEASE_OPERATOR" && test "$RELEASE_OPERATOR" = "$GITHUB_ACTOR_ID"
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.x'
+          package-manager-cache: false
+      - name: Verify release and publish using OIDC
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_MANIFEST: ${{ inputs.manifest }}
+        run: python3 -I .github/npm_publish.py
